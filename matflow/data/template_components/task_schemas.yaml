@@ -583,6 +583,30 @@
           condition:
             value.equal_to: precompiled
 
+- objective: sample_texture
+  doc: >
+    Build and sample an ODF from weighted unimodal, uniform and fibre components
+    using Python MTEX. The `mtexfibre: fit` component is unsupported by this
+    implementation; use the MATLAB implementation for that component.
+  method: from_model_ODF
+  implementation: mtex_python
+  inputs:
+    - parameter: num_orientations
+    - parameter: crystal_symmetry
+    - parameter: specimen_symmetry
+    - parameter: ODF_components
+  outputs:
+    - parameter: orientations
+  actions:
+    - script: <<script:mtex/sample_texture_model_ODF.py>>
+      script_data_in: direct
+      script_data_out: direct
+      script_exe: python_script
+      environments:
+        - scope:
+            type: any
+          environment: python_env
+
 - objective: visualise_orientations
   doc: Visualise crystal orientations.
   method: pole_figure
@@ -1928,6 +1952,61 @@
           condition:
             value.equal_to: precompiled
 
+- objective: sample_orientations
+  doc: >
+    Randomly select orientations from a CTF file using Python MTEX (mtex>=1.0).
+    Inputs and outputs are passed directly to and from the Python script.
+  method: from_CTF_file
+  implementation: mtex_python
+  inputs:
+    - parameter: CTF_file_path
+    - parameter: specimen_symmetry
+    - parameter: EBSD_phase
+    - parameter: num_orientations
+    - parameter: EBSD_reference_frame_transformation
+      default_value: euler_to_spatial
+    - parameter: EBSD_rotation
+      default_value: null
+  outputs:
+    - parameter: orientations
+  actions:
+    - script: <<script:mtex/sample_orientations_EBSD.py>>
+      script_data_in: direct
+      script_data_out: direct
+      script_exe: python_script
+      environments:
+        - scope:
+            type: any
+          environment: python_env
+
+- objective: sample_orientations
+  doc: >
+    Randomly select orientations from a CRC file using Python MTEX (mtex>=1.0).
+    A CPR file with the same stem must be beside the CRC file.
+    Inputs and outputs are passed directly to and from the Python script.
+  method: from_CRC_file
+  implementation: mtex_python
+  inputs:
+    - parameter: CRC_file_path
+    - parameter: specimen_symmetry
+    - parameter: EBSD_phase
+    - parameter: num_orientations
+    - parameter: EBSD_reference_frame_transformation
+      default_value: euler_to_spatial
+    - parameter: EBSD_rotation
+      default_value: null
+  outputs:
+    - parameter: orientations
+  actions:
+    - script: <<script:mtex/sample_orientations_EBSD.py>>
+      script_data_in: direct
+      script_data_out: direct
+      script_exe: python_script
+      environments:
+        - scope:
+            type: any
+          environment: python_env
+
 - objective: sample_texture
   doc: Get sample of crystal orientations by generation from a random model.
   method: random
@@ -1997,6 +2076,28 @@
         - path: inputs.execution_mode
           condition:
             value.equal_to: precompiled
+
+- objective: sample_texture
+  doc: >
+    Generate random orientations, estimate their ODF, and sample that ODF using
+    Python MTEX.
+  method: random
+  implementation: mtex_python
+  inputs:
+    - parameter: specimen_symmetry
+    - parameter: num_orientations
+    - parameter: crystal_symmetry
+  outputs:
+    - parameter: orientations
+  actions:
+    - script: <<script:mtex/sample_texture_random.py>>
+      script_data_in: direct
+      script_data_out: direct
+      script_exe: python_script
+      environments:
+        - scope:
+            type: any
+          environment: python_env
 
 - objective: generate_rve
   method: from_damask_input_files

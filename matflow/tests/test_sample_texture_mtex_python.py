@@ -22,6 +22,16 @@ from matflow.data.scripts.mtex.sample_texture_EBSD import (
     EBSDRotation,
     sample_texture_EBSD,
 )
+from matflow.data.scripts.mtex.sample_orientations_EBSD import (
+    sample_orientations_EBSD,
+)
+from matflow.data.scripts.mtex.sample_texture_model_ODF import (
+    sample_texture_model_ODF,
+)
+from matflow.data.scripts.mtex.sample_texture_ODF_text import (
+    sample_texture_ODF_text,
+)
+from matflow.data.scripts.mtex.sample_texture_random import sample_texture_random
 
 
 @pytest.fixture(params=["ctf", "crc"])
@@ -75,6 +85,19 @@ def sample_file(path: Path, **kwargs) -> dict:
     )
 
 
+def sample_orientations_file(path: Path, **kwargs) -> dict:
+    path_key = "CTF_file_path" if path.suffix == ".ctf" else "CRC_file_path"
+    return sample_orientations_EBSD(
+        **{
+            path_key: path,
+            "specimen_symmetry": "cubic",
+            "EBSD_phase": "Al",
+            "num_orientations": 1,
+            **kwargs,
+        }
+    )
+
+
 def read_sampling_progress(workflow_path: Path) -> list[str]:
     submissions = workflow_path / "artifacts" / "submissions"
     return [
@@ -108,6 +131,74 @@ def test_read_sampling_progress(tmp_path: Path, log_name: str) -> None:
     ]
 
 
+def test_sample_orientations_from_ctf_and_crc(
+    ebsd_file: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("MATFLOW_RUN_RANDOM_SEED", "1234")
+    first = sample_orientations_file(ebsd_file)["orientations"]
+    repeated = sample_orientations_file(ebsd_file)["orientations"]
+
+    orientations = Orientations(**first)
+    assert orientations.data.shape == (1, 4)
+    np.testing.assert_array_equal(first["data"], repeated["data"])
+    np.testing.assert_allclose(np.linalg.norm(orientations.data, axis=1), 1)
+
+    source = mtex.loadEBSD(
+        ebsd_file,
+        interface="ctf" if ebsd_file.suffix == ".ctf" else "crc",
+        grid=False,
+        eulerCorrection=None,
+    )["Al"].orientations
+    expected = np.array(source.data, dtype=float, copy=True).reshape(source.size, 4)
+    expected[:, 1:] *= -1
+    assert any(np.allclose(orientations.data[0], row) for row in expected)
+    assert orientations.unit_cell_alignment == UnitCellAlignment(
+        x=LatticeDirection.A, y=LatticeDirection.B, z=LatticeDirection.C
+    )
+
+
+@pytest.mark.parametrize(
+    "kwargs, match",
+    [
+        ({"CTF_file_path": "one.ctf", "CRC_file_path": "one.crc"}, "exactly one"),
+        ({"num_orientations": 0}, "positive integer"),
+        ({"num_orientations": True}, "positive integer"),
+    ],
+)
+def test_sample_orientations_invalid_inputs(
+    ebsd_file: Path, kwargs: dict, match: str
+) -> None:
+    with pytest.raises(ValueError, match=match):
+        sample_orientations_file(ebsd_file, **kwargs)
+
+
+def test_sample_orientations_requires_file_path() -> None:
+    with pytest.raises(ValueError, match="exactly one"):
+        sample_orientations_EBSD("cubic", "Al", 1)
+
+
+def test_sample_orientations_rejects_oversampling(ebsd_file: Path) -> None:
+    with pytest.raises(ValueError, match="containing only 2"):
+        sample_orientations_file(ebsd_file, num_orientations=3)
+
+
+@pytest.mark.parametrize("file_type", ["CTF", "CRC"])
+def test_sample_orientations_python_schema(file_type: str) -> None:
+    schema_name = f"sample_orientations_from_{file_type}_file_mtex_python"
+    schema = mf.task_schemas.get(schema_name)
+    assert schema.outputs[0].parameter.typ == "orientations"
+    action = schema.actions[0]
+    assert set(action.script_data_in) == {
+        f"inputs.{file_type}_file_path",
+        "inputs.specimen_symmetry",
+        "inputs.EBSD_phase",
+        "inputs.num_orientations",
+        "inputs.EBSD_reference_frame_transformation",
+        "inputs.EBSD_rotation",
+    }
+    assert action.script_data_out == {"outputs.orientations": {"format": "direct"}}
+
+
 @pytest.mark.parametrize("phase", ["Al", "Mg"])
 def test_sample_texture_real_readers(
     ebsd_file: Path, monkeypatch: pytest.MonkeyPatch, phase: str
@@ -134,6 +225,133 @@ def test_sample_texture_real_readers(
     monkeypatch.setenv("MATFLOW_RUN_RANDOM_SEED", "5678")
     third = sample_file(ebsd_file, EBSD_phase=phase)["orientations"]
     assert not np.allclose(first["data"], third["data"])
+
+
+def test_sample_texture_random_python(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("MATFLOW_RUN_RANDOM_SEED", "1234")
+    first = sample_texture_random("cubic", "1", 4)["orientations"]
+    repeated = sample_texture_random("cubic", "1", 4)["orientations"]
+
+    orientations = Orientations(**first)
+    assert orientations.data.shape == (4, 4)
+    np.testing.assert_array_equal(first["data"], repeated["data"])
+    np.testing.assert_allclose(np.linalg.norm(orientations.data, axis=1), 1)
+
+
+def test_sample_texture_model_odf_python(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("MATFLOW_RUN_RANDOM_SEED", "1234")
+    components = [
+        {
+            "type": "unimodal",
+            "component_fraction": 0.2,
+            "modal_orientation_HKL": [0, 0, 1],
+            "modal_orientation_UVW": [1, 0, 0],
+            "halfwidth": 10,
+        },
+        {
+            "type": "unimodal",
+            "component_fraction": 0.2,
+            "modal_orientation_euler": [0, 0, 10],
+            "halfwidth": 10,
+        },
+        {"type": "uniform", "component_fraction": 0.2},
+        {
+            "type": "fibre",
+            "component_fraction": 0.2,
+            "mtexfibre": "alpha",
+            "halfwidth": 10,
+        },
+        {
+            "type": "fibre",
+            "component_fraction": 0.2,
+            "fibreCrystalDir": [0, 0, 1],
+            "fibreSpecimenDir": "x",
+            "halfwidth": 10,
+        },
+    ]
+    result = sample_texture_model_ODF(4, "cubic", "1", components)
+
+    orientations = Orientations(**result["orientations"])
+    assert orientations.data.shape == (4, 4)
+    np.testing.assert_allclose(np.linalg.norm(orientations.data, axis=1), 1)
+
+
+def test_sample_texture_model_odf_rejects_fit_fibre(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setenv("MATFLOW_RUN_RANDOM_SEED", "1234")
+    with pytest.raises(ValueError, match="mtexfibre 'fit' is not supported"):
+        sample_texture_model_ODF(
+            1,
+            "cubic",
+            "1",
+            [
+                {
+                    "type": "fibre",
+                    "component_fraction": 1.0,
+                    "mtexfibre": "fit",
+                    "halfwidth": 10,
+                }
+            ],
+        )
+
+
+def test_sample_texture_odf_text_python(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("MATFLOW_RUN_RANDOM_SEED", "1234")
+    path = tmp_path / "odf.txt"
+    np.savetxt(
+        path,
+        np.array(
+            [
+                [0, 0, 0, 1],
+                [0, 45, 0, 0.8],
+                [45, 45, 0, 0.6],
+                [90, 45, 45, 0.4],
+                [180, 90, 90, 0.2],
+            ]
+        ),
+    )
+    result = sample_texture_ODF_text(path, "cubic", "1", 4)["orientations"]
+
+    orientations = Orientations(**result)
+    assert orientations.data.shape == (4, 4)
+    np.testing.assert_allclose(np.linalg.norm(orientations.data, axis=1), 1)
+
+
+@pytest.mark.parametrize(
+    "schema_name, inputs",
+    [
+        (
+            "sample_texture_random_mtex_python",
+            {"crystal_symmetry", "specimen_symmetry", "num_orientations"},
+        ),
+        (
+            "sample_texture_from_model_ODF_mtex_python",
+            {
+                "crystal_symmetry",
+                "specimen_symmetry",
+                "num_orientations",
+                "ODF_components",
+            },
+        ),
+        (
+            "sample_texture_from_ODF_text_file_mtex_python",
+            {
+                "crystal_symmetry",
+                "specimen_symmetry",
+                "num_orientations",
+                "ODF_text_file_path",
+            },
+        ),
+    ],
+)
+def test_sample_texture_python_schemas(schema_name: str, inputs: set[str]) -> None:
+    schema = mf.task_schemas.get(schema_name)
+    action = schema.actions[0]
+    assert {path.removeprefix("inputs.") for path in action.script_data_in} == inputs
+    assert action.script_data_out == {"outputs.orientations": {"format": "direct"}}
 
 
 @pytest.mark.parametrize(
