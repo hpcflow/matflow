@@ -475,7 +475,7 @@ def test_sample_texture_schema(file_type: str, sampling_method: str) -> None:
         f"  - schema: sample_texture_from_{file_type}_file_mtex_python\n"
         "    inputs:\n"
         f"      {file_type}_file_path: texture.{file_type.lower()}\n"
-        "      specimen_symmetry: cubic\n"
+        "      specimen_symmetry: '1'\n"
         "      EBSD_phase: Al\n"
         "      num_orientations: 12\n"
         f"      sampling_method: {sampling_method}\n"
