@@ -1,4 +1,22 @@
 
+<a name="v0.6.0a6"></a>
+## [v0.6.0a6](https://github.com/hpcflow/matflow/compare/v0.6.0a5...v0.6.0a6) - 2026.12.02
+
+### ✨ Features
+
+* update CP fitting analysis notebook
+* add convergence check and best parameters to LM fitting
+* test foramble PR [#18](https://github.com/hpcflow/matflow/issues/18) to support bounded CP parameter fitting
+
+### 🐛 Bug Fixes
+
+* apply specified perturbations correctly and use consistent clipping/reversal at bounds
+
+### 👷 Build changes
+
+* update binary download links file [skip ci]
+
+
 <a name="v0.6.0a5"></a>
 ## [v0.6.0a5](https://github.com/hpcflow/matflow/compare/v0.6.0a4...v0.6.0a5) - 2026.11.24
 
