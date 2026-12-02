@@ -11,7 +11,7 @@ tasks:
     inputs:
       CTF_file_path: <<demo_data_file:texture_Al.ctf>>
       EBSD_reference_frame_transformation: convertEuler2SpatialReferenceFrame
-      specimen_symmetry: cubic
+      specimen_symmetry: "1"
       EBSD_phase: Al
       EBSD_rotation: null
       num_orientations: 1000

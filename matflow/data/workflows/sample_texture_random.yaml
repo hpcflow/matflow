@@ -6,7 +6,7 @@ doc:
 tasks:
   - schema: sample_texture_random_mtex
     inputs:
-      specimen_symmetry: cubic
+      specimen_symmetry: "1"
       num_orientations: 1000
       crystal_symmetry: cubic
 
