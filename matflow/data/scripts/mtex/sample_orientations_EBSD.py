@@ -54,9 +54,7 @@ def sample_orientations_EBSD(
             raise ValueError(
                 "EBSD_rotation.euler_angles_deg must contain three finite angles."
             )
-        if EBSD_rotation.get("keep_XY", False) and EBSD_rotation.get(
-            "keep_euler", False
-        ):
+        if EBSD_rotation.get("keep_XY", False) and EBSD_rotation.get("keep_euler", False):
             raise ValueError("EBSD_rotation cannot set both keep_XY and keep_euler.")
         rotation = mtex.rotation.byEuler(*(angles * mtex.degree))
         ebsd = ebsd.rotate(
