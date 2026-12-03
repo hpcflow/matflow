@@ -582,7 +582,21 @@ fieldValues
 }
 
 
-def write_circle_squash_system_files(path):
+def write_circle_squash_system_files(
+    path, end_time=None, delta_t=None, write_interval=None
+):
     output_dir = Path(path).parent
     for filename, contents in FILES.items():
+        if filename == 'controlDict':
+            replacements = (
+                ('endTime         5e-6;', end_time),
+                ('deltaT          1e-10;', delta_t),
+                ('writeInterval   1.0e-8;', write_interval),
+            )
+            for original, value in replacements:
+                if value is not None:
+                    key = original.split()[0]
+                    contents = contents.replace(
+                        original, f"{key:<16}{value};"
+                    )
         (output_dir / filename).write_bytes(contents.encode("utf-8"))

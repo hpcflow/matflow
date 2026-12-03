@@ -3339,6 +3339,12 @@
     - parameter: boundary_field
     - parameter: peak_velocity
     - parameter: velocity_radius
+    - parameter: end_time
+      default_value: 5e-6
+    - parameter: delta_t
+      default_value: 1e-10
+    - parameter: write_interval
+      default_value: 1e-8
   actions:
     - environments:
         - scope:
@@ -3361,7 +3367,7 @@
           from_inputs: [peak_velocity, velocity_radius]
           script: <<script:openfoam/write_circle_squash_initial_velocity.py>>
         - input_file: open_foam_system_files
-          from_inputs: []
+          from_inputs: [end_time, delta_t, write_interval]
           script: <<script:openfoam/write_circle_squash_system_files.py>>
         - input_file: open_foam_constant_files
           from_inputs: []
@@ -3396,6 +3402,12 @@
     - parameter: VE_origin
     - parameter: boundary
     - parameter: boundary_field
+    - parameter: end_time
+      default_value: 9e-8
+    - parameter: delta_t
+      default_value: 1e-12
+    - parameter: write_interval
+      default_value: 1e-9
   actions:
     - environments:
         - scope:
@@ -3418,7 +3430,7 @@
           from_inputs: []
           script: <<script:openfoam/write_fifty_grains_initial_velocity.py>>
         - input_file: open_foam_system_files
-          from_inputs: []
+          from_inputs: [end_time, delta_t, write_interval]
           script: <<script:openfoam/write_system_files.py>>
         - input_file: open_foam_constant_files
           from_inputs: []
