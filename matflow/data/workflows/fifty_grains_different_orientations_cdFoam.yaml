@@ -2,6 +2,7 @@ doc:
   - >
     Run an OpenFOAM crystal-plasticity simulation using the Fifty Grain Cases
     different orientations case configuration.
+    https://github.com/micmog/crystaldynamicsFoam/tree/895876cb282e682023f7ee72339e3a6c44f7c223/tutorials/crystaldynamicsFoam/Fifty_Grain_Cases/Grains_Case_different_orientations
   - >
     The tutorial's initial phase fields are read from MatFlow's configured local
     demo-data directory and generated independently of the source tutorial tree.
