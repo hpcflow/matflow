@@ -13,6 +13,7 @@ doc:
     The volume-element origin and mesh boundaries are supplied separately, as
     the tutorial volume element representation does not include a geometric
     origin.
+  - This demo should use 12 cores for the OpenFOAM task.
 
 tasks:
   - schema: generate_volume_element_from_voronoi

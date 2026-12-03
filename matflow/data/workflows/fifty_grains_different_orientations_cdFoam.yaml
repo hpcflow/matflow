@@ -9,6 +9,7 @@ doc:
   - >
     The case's default GrainProperties template is used unless materials are
     supplied.
+  - This demo should use 12 cores for the OpenFOAM task.
 
 tasks:
   - schema: generate_volume_element_from_fifty_grain_tutorial
