@@ -1,20 +1,17 @@
 name: Release
-concurrency: release
+concurrency:
+  group: release
+  cancel-in-progress: false
 
 on:
-  pull_request_target:
+  push:
     branches: [{{ release_branch }}, {{ pre_release_branch }}]
-    types: [closed]
 
 jobs:
   release:
     uses: hpcflow/github-support/.github/workflows/release-impl.yml@main
     with:
       {% raw %}gh-run-attempt: ${{ github.run_attempt }}
-      pr-merged: ${{ github.event.pull_request.merged }}
-      pr-title: ${{ github.event.pull_request.title }}
-      pr-base-ref: ${{ github.event.pull_request.base.ref }}
-      pr-head-ref: ${{ github.event.pull_request.head.ref }}
       {% endraw %}pre_release_branch: {{ pre_release_branch }}
       release_branch: {{ release_branch }}
       app_name: {{ app_name }}
@@ -35,3 +32,4 @@ jobs:
     permissions:
       id-token: write
       contents: write
+      pull-requests: read

@@ -1,20 +1,17 @@
 name: Release
-concurrency: release
+concurrency:
+  group: release
+  cancel-in-progress: false
 
 on:
-  pull_request_target:
+  push:
     branches: [main, develop]
-    types: [closed]
 
 jobs:
   release:
     uses: hpcflow/github-support/.github/workflows/release-impl.yml@main
     with:
       gh-run-attempt: ${{ github.run_attempt }}
-      pr-merged: ${{ github.event.pull_request.merged }}
-      pr-title: ${{ github.event.pull_request.title }}
-      pr-base-ref: ${{ github.event.pull_request.base.ref }}
-      pr-head-ref: ${{ github.event.pull_request.head.ref }}
       pre_release_branch: develop
       release_branch: main
       app_name: MatFlow
@@ -35,3 +32,4 @@ jobs:
     permissions:
       id-token: write
       contents: write
+      pull-requests: read
