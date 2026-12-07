@@ -32,6 +32,14 @@ matflow test --file test_sample_texture_mtex_python.py --file test_plot_orientat
 The sampling test module also needs Python MTEX to check the MATLAB output.
 A configured but invalid MATLAB environment is treated as an error.
 
+## Release trigger
+
+Releases use pushes to protected `develop` and `main`. The shared workflow checks
+the exact commit's merged PR, preserves `[skip release]`, and builds from a fixed
+release commit. Direct and generated bot pushes do not release. Merge the shared
+implementation first, then the template/callers on both release branches. Normal
+reruns remain disabled; the existing manual recovery workflow is unchanged.
+
 ## Recovering an unpublished stable release
 
 The manually maintained `release-recovery.yml.in` template and its generated
