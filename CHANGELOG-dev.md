@@ -1,4 +1,20 @@
 
+<a name="v0.6.0a7"></a>
+## [v0.6.0a7](https://github.com/hpcflow/matflow/compare/v0.6.0a6...v0.6.0a7) - 2026.12.07
+
+### ✨ Features
+
+* bump hpcflow version to 0.5.0a3
+
+### 🐛 Bug Fixes
+
+* trigger releases from accepted branch pushes
+
+### 👷 Build changes
+
+* update binary download links file [skip ci]
+
+
 <a name="v0.6.0a6"></a>
 ## [v0.6.0a6](https://github.com/hpcflow/matflow/compare/v0.6.0a5...v0.6.0a6) - 2026.12.02
 
