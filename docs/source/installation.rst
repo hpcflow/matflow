@@ -114,4 +114,3 @@
 
     .. literalinclude:: environments_template_windows.yaml
       :language: YAML
-
