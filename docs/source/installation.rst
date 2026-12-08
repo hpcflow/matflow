@@ -9,15 +9,15 @@
     ############
 
     There are two ways of using {{ app_name }}:
-    
+
     * The {{ app_name }} command-line interface (CLI)
     * The {{ app_name }} Python package
 
     Both of these options allow workflows to be designed and executed. The {{ app_name }} CLI
-    is recommended for beginners and strongly recommended if you want to 
+    is recommended for beginners and strongly recommended if you want to
     run {{ app_name }} on a cluster. The Python package allows workflows to be
-    designed and explored via the Python API and is recommended for users 
-    comfortable working with Python. If you are interested in contributing to 
+    designed and explored via the Python API and is recommended for users
+    comfortable working with Python. If you are interested in contributing to
     the development of {{ app_name }}, the Python package is the place to start.
 
     The CLI and the Python package can be used simultaneously.
@@ -115,24 +115,3 @@
     .. literalinclude:: environments_template_windows.yaml
       :language: YAML
 
-    Tips for SLURM
-    ***************
-
-    {{ app_name }} currently has a fault such that it doesn't select a SLURM partition
-    based on the resources requested in your workflow file.
-    As such, users must manually define this in their workflow files e.g.
-
-    .. code-block:: yaml
-
-      resources:
-        any:
-          scheduler_args:
-            directives:
-              --time: 00:30:00
-              --partition: serial
-
-    Note also that for many SLURM schedulers, a time limit must also be specified as shown above.
-
-    A `default time limit and partition <https://github.com/hpcflow/matflow-configs/blob/main/manchester-CSF3.yaml#L21-L25>`_
-    can be set in the config file, which will be used for tasks which don't have this set explicitly
-    in a ``resources`` block like the example above.
