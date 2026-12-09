@@ -1,4 +1,12 @@
 
+<a name="v0.6.0a10"></a>
+## [v0.6.0a10](https://github.com/hpcflow/matflow/compare/v0.6.0a9...v0.6.0a10) - 2026.12.09
+
+### 🐛 Bug Fixes
+
+* load RVE_extrusion_EBSD demo in plane strain
+
+
 <a name="v0.6.0a9"></a>
 ## [v0.6.0a9](https://github.com/hpcflow/matflow/compare/v0.6.0a8...v0.6.0a9) - 2026.12.09
 
