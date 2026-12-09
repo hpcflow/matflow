@@ -59,8 +59,12 @@ def _load_EBSD_map(
 
     ebsd_map.calc_quat_array()
 
-    ebsd_map.find_boundaries(misori_tol=ebsd_boundary_tol)
-    ebsd_map.find_grains(min_grain_size=ebsd_min_grain_size)
+    # In DefDAP >= 1.0, grain boundaries and grains are generated data. Calling
+    # `find_boundaries`/`find_grains` directly does not store the result, and the
+    # first access to `data.grains` regenerates them with the default arguments, so
+    # `misori_tol` and `min_grain_size` must be passed through `data.generate`:
+    ebsd_map.data.generate("grain_boundaries", misori_tol=ebsd_boundary_tol)
+    ebsd_map.data.generate("grains", min_grain_size=ebsd_min_grain_size)
     ebsd_map.calc_grain_av_oris()
 
     return ebsd_map
@@ -74,7 +78,7 @@ def _load_DIC_map(
     dic_map = hrdic.Map(Path(root_path).joinpath(dic_filename))
     if dic_crop is not None:
         dic_map.set_crop(
-            left=dic_crop[0], right=dic_crop[1], bottom=dic_crop[2], top=dic_crop[3]
+            left=dic_crop[0], right=dic_crop[1], top=dic_crop[2], bottom=dic_crop[3]
         )
     if dic_scale is not None:
         dic_map.set_scale(dic_scale)
@@ -95,9 +99,12 @@ def _link_EBSD_DIC_maps(
     ebsd_map.frame.set_homog_points(ebsd_homog_points)
     dic_map.link_ebsd_map(ebsd_map, transform_type=transform_type)
 
-    return dic_map.find_grains(
-        min_grain_size=dic_min_grain_size, algorithm=find_grains_algorithm
+    # Generate (rather than call `find_grains` directly) so the grain image and the
+    # grain list used for the orientations below come from the same grain finding:
+    dic_map.data.generate(
+        "grains", min_grain_size=dic_min_grain_size, algorithm=find_grains_algorithm
     )
+    return np.array(dic_map.data.grains)
 
 
 def _get_DIC_image(

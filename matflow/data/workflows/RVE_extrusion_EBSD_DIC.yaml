@@ -1,8 +1,18 @@
 doc:
   - >
     A workflow to generate a volume element from EBSD and DIC data that is extruded in the
-    z-direction. The volume element is modified to include a buffer zone, and uniaxial
-    tension is simulated using DAMASK.
+    z-direction. The volume element is modified to include a buffer zone, and tension
+    along x is simulated using DAMASK.
+  - >
+    The volume element is loaded in plane strain: stretched along x, with zero strain
+    along z and zero stress along y. The soft "Air" buffer on the z faces lets the
+    microstructure region thin freely, so it still deforms in uniaxial tension, but the
+    solver does not have to satisfy a zero-stress condition through the soft layer,
+    which makes a uniaxial load case converge very slowly.
+  - >
+    DAMASK's grid solver distributes the volume element along z, so the number of MPI
+    processes (cores) must not exceed the number of cells in z: 12 here (depth 8 plus
+    the two 2-cell buffers).
   - "Note: this is a work-in-progress, and material parameters may need to be updated."
 
 tasks:
@@ -67,11 +77,11 @@ tasks:
 
   - schema: simulate_VE_loading_damask
     inputs:
-      load_case::uniaxial:
+      load_case::plane_strain:
         total_time: 30
         num_increments: 30
         target_def_grad_rate: 1.0e-4
-        direction: x
+        direction: xz # load along x, zero strain along z (Air-buffered faces), zero stress along y
       homogenization:
         SX:
           mechanical:
