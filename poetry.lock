@@ -1546,14 +1546,14 @@ numpy = ">=1.21.2"
 
 [[package]]
 name = "hpcflow"
-version = "0.4.0a17"
+version = "0.5.0a3"
 description = "Computational workflow management"
 optional = false
 python-versions = "<3.14,>=3.10"
 groups = ["main"]
 files = [
-    {file = "hpcflow-0.4.0a17-py3-none-any.whl", hash = "sha256:c1d8b0eda2d9127ca590bcdffde803e3adbb152b042296019eafac4f1f395b5e"},
-    {file = "hpcflow-0.4.0a17.tar.gz", hash = "sha256:418ce61eed78b8828264eadfbafcd74e39af833c31e660ad7961cfb006d9c088"},
+    {file = "hpcflow-0.5.0a3-py3-none-any.whl", hash = "sha256:b146617260ac8b97f0e2646c7b4cd7d230ea642218c8a02793b9d7fef3b32248"},
+    {file = "hpcflow-0.5.0a3.tar.gz", hash = "sha256:55c2aad7a02c0a02a8d4222b5544f94c49dc0d41d68cd974a39e1decbc8cf020"},
 ]
 
 [package.dependencies]
@@ -5739,4 +5739,4 @@ test = ["pytest"]
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.10,<3.14"
-content-hash = "ae6e6d188e57393c441d6ec8166168c9e2f7da84e929aeff46e5fd360cf08000"
+content-hash = "da49534a541d5c91fb1c825c5cb96dde4613654da555b7c1d75ae572750f1577"
