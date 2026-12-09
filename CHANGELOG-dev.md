@@ -1,4 +1,16 @@
 
+<a name="v0.6.0a11"></a>
+## [v0.6.0a11](https://github.com/hpcflow/matflow/compare/v0.6.0a10...v0.6.0a11) - 2026.12.09
+
+### 🐛 Bug Fixes
+
+* port load_microstructure_EBSD to the DefDAP 1.x API
+
+### 👷 Build changes
+
+* update binary download links file [skip ci]
+
+
 <a name="v0.6.0a10"></a>
 ## [v0.6.0a10](https://github.com/hpcflow/matflow/compare/v0.6.0a9...v0.6.0a10) - 2026.12.09
 
