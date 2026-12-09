@@ -1,3 +1,5 @@
+from typing import TypedDict
+
 from PyInstaller.utils.hooks import collect_data_files, collect_submodules
 
 hiddenimports = [
@@ -12,7 +14,15 @@ hiddenimports = [
 ]
 hiddenimports += collect_submodules("matflow.subset_simulation")
 
-py_include_kwargs = dict(include_py_files=True, excludes=("**/__pycache__",))
+
+class _PythonDataOptions(TypedDict):
+    include_py_files: bool
+    excludes: tuple[str, ...]
+
+
+py_include_kwargs: _PythonDataOptions = dict(
+    include_py_files=True, excludes=("**/__pycache__",)
+)
 datas = (
     collect_data_files("matflow.data.data_manifests")
     + collect_data_files("matflow.data.scripts", **py_include_kwargs)
