@@ -1,4 +1,5 @@
 from functools import partial
+from pathlib import Path
 
 from matplotlib import pyplot as plt
 import pytest
@@ -19,6 +20,26 @@ from matflow.subset_simulation.subset_simulation import (
     weakest_link_performance_coarse,
     weakest_link_performance_fine,
 )
+
+
+def test_digilab_template_resolves_bundled_scripts(tmp_path: Path) -> None:
+    app = mf.app
+    builtin = app.load_demo_workflow("digilab")
+    copied_dir = Path(app.copy_demo_workflow("digilab", dst=tmp_path))
+    assert copied_dir == tmp_path / "digilab"
+    copied = app.WorkflowTemplate.from_file(copied_dir)
+    assert copied.script_base_dir == copied_dir
+
+    for template in (builtin, copied):
+        base_dir = template.script_base_dir
+        assert base_dir is not None
+        assert (base_dir / "digilab.yaml").is_file()
+        assert [
+            action.get_snippet_script_path(action.script, base_dir=base_dir)
+            for task in template.tasks
+            for schema in task.schemas
+            for action in schema.actions
+        ] == [base_dir / "simulate.py", base_dir / "train_recommend.py"]
 
 
 @pytest.mark.demo_workflows

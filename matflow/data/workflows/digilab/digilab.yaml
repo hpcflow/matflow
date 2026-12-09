@@ -2,7 +2,7 @@ template_components:
   task_schemas:
     - objective: simulate
       inputs:
-        - parameter: x          
+        - parameter: x
       outputs:
         - parameter: y
       actions:
@@ -10,7 +10,7 @@ template_components:
             - scope:
                 type: any
               environment: digilab_env
-          script: <<script:digilab/simulate.py>>
+          script: <<script:simulate.py>>
           script_data_in: direct
           script_data_out: direct
           script_exe: python_script
@@ -25,16 +25,16 @@ template_components:
             - scope:
                 type: any
               environment: digilab_env
-          script: <<script:digilab/train_recommend.py>>
+          script: <<script:train_recommend.py>>
           script_data_in: direct
           script_data_out: direct
-          script_exe: python_script 
-          requires_dir: true       
+          script_exe: python_script
+          requires_dir: true
 
 loops:
-  - tasks: 
-    - simulate
-    - train_model
+  - tasks:
+      - simulate
+      - train_model
     num_iterations: 2
 
 tasks:

@@ -18,7 +18,7 @@ datas = (
     + collect_data_files("matflow.data.scripts", **py_include_kwargs)
     + collect_data_files("matflow.data.jinja_templates", **py_include_kwargs)
     + collect_data_files("matflow.data.template_components")
-    + collect_data_files("matflow.data.workflows")
+    + collect_data_files("matflow.data.workflows", **py_include_kwargs)
     + collect_data_files("matflow.tests", **py_include_kwargs)
     + collect_data_files("matflow.tests.data")
 )
