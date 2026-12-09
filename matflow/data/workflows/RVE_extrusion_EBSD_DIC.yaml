@@ -23,9 +23,11 @@ tasks:
       scaling_factor: 0.5
       DIC:
         filename: dic_data.txt
-        crop: [15, 28, 30, 15] # optional
+        crop: [15, 28, 30, 15] # optional: pixels removed from [left, right, top, bottom]
         scale: 1.328e-2 # microns per pixel, optional
         min_grain_size: 20 # optional
+        # (x, y) in pixels of the *cropped* DIC map (DefDAP convention): if `crop` is
+        # changed, these points must be shifted to match, or the registration is offset
         homog_points:
           - [452, 322]
           - [200, 417]

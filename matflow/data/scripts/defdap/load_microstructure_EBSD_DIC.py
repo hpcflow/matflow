@@ -95,6 +95,8 @@ def _link_EBSD_DIC_maps(
     transform_type: str,
     find_grains_algorithm: str,
 ) -> NDArray:
+    # DIC homologous points are coordinates in the *cropped* DIC map (DefDAP
+    # convention), so they must have been picked with the same `crop`:
     dic_map.frame.set_homog_points(dic_homog_points)
     ebsd_map.frame.set_homog_points(ebsd_homog_points)
     dic_map.link_ebsd_map(ebsd_map, transform_type=transform_type)
