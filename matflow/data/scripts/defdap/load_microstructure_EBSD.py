@@ -35,14 +35,18 @@ def _load_EBSD_map(
     ebsd_map = ebsd.Map(Path(root_path).joinpath(ebsd_filename))
 
     # check for non-indexed points
-    if np.count_nonzero(ebsd_map.phaseArray == 0) != 0:
+    if np.count_nonzero(ebsd_map.data.phase == 0) != 0:
         raise ValueError("EBSD map contains non-indexed points.")
 
-    ebsd_map.buildQuatArray()
+    ebsd_map.calc_quat_array()
 
-    ebsd_map.findBoundaries(boundDef=ebsd_boundary_tol)
-    ebsd_map.findGrains(minGrainSize=ebsd_min_grain_size)
-    ebsd_map.calcGrainAvOris()
+    # In DefDAP >= 1.0, grain boundaries and grains are generated data. Calling
+    # `find_boundaries`/`find_grains` directly does not store the result, and the
+    # first access to `data.grains` regenerates them with the default arguments, so
+    # `misori_tol` and `min_grain_size` must be passed through `data.generate`:
+    ebsd_map.data.generate("grain_boundaries", misori_tol=ebsd_boundary_tol)
+    ebsd_map.data.generate("grains", min_grain_size=ebsd_min_grain_size)
+    ebsd_map.calc_grain_av_oris()
 
     return ebsd_map
 
@@ -53,20 +57,20 @@ def _get_EBSD_image(ebsd_map: ebsd.Map, scaling_factor: float) -> dict:
 
     # Transformation orientations from EBSD orientation reference frame
     # to EBSD spatial reference frame
-    frame_transform = Quat.fromAxisAngle(np.array((1, 0, 0)), np.pi)
+    frame_transform = Quat.from_axis_angle(np.array((1, 0, 0)), np.pi)
 
-    if ebsd_map.crystalSym == "hexagonal":
+    if ebsd_map.crystal_sym == "hexagonal":
         # Convert hex convention from y // a2 of EBSD map to x // a1 for DAMASK
-        hex_transform = Quat.fromAxisAngle(np.array([0, 0, 1]), -np.pi / 6)
+        hex_transform = Quat.from_axis_angle(np.array([0, 0, 1]), -np.pi / 6)
         for i, grain in enumerate(ebsd_map):
-            grain_quats[i] = (hex_transform * grain.refOri * frame_transform).quatCoef
+            grain_quats[i] = (hex_transform * grain.ref_ori * frame_transform).quat_coef
 
     else:
         for i, grain in enumerate(ebsd_map):
-            grain_quats[i] = (grain.refOri * frame_transform).quatCoef
+            grain_quats[i] = (grain.ref_ori * frame_transform).quat_coef
 
     # Filter out -2 (too small grains) values in the grain image
-    grain_image = ebsd_map.grains
+    grain_image = np.array(ebsd_map.data.grains)
     _remove_small_grain_points(grain_image)
 
     # scale down image if needed
@@ -82,7 +86,7 @@ def _get_EBSD_image(ebsd_map: ebsd.Map, scaling_factor: float) -> dict:
     uniq, inv = np.unique(grain_image.reshape(-1, order="C"), return_inverse=True)
     grain_quats = grain_quats[uniq]
     grain_image = np.reshape(inv, grain_image.shape, order="C")
-    grain_phases = np.array([grain.phaseID.item() for grain in ebsd_map])[uniq]
+    grain_phases = np.array([int(grain.phase_id) for grain in ebsd_map])[uniq]
 
     EBSD_image = {
         "orientations": {
