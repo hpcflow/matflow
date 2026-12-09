@@ -1,4 +1,23 @@
 
+<a name="v0.6.0a9"></a>
+## [v0.6.0a9](https://github.com/hpcflow/matflow/compare/v0.6.0a8...v0.6.0a9) - 2026.12.09
+
+### ✨ Features
+
+* add a bundled first-run elasticity demo
+* add initial scripts for OpenFOAM CP input files
+
+### 🐛 Bug Fixes
+
+* bundle Rich Unicode tables in PyInstaller builds
+* include demo support scripts in frozen MatFlow builds
+
+### 👷 Build changes
+
+* require PyInstaller 6.22.3 or later
+* bump PyInstaller to 6.22.3
+
+
 <a name="v0.6.0a8"></a>
 ## [v0.6.0a8](https://github.com/hpcflow/matflow/compare/v0.6.0a7...v0.6.0a8) - 2026.12.09
 
