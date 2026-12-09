@@ -1,6 +1,6 @@
 [tool.poetry]
 name = "matflow"
-version = "0.6.0a7"
+version = "0.6.0a8"
 description = "Computational workflows for materials science"
 authors = ["aplowman <adam.plowman@manchester.ac.uk>"]
 license = "MIT"
@@ -20,7 +20,7 @@ pytest = {version = "^9.0.2", optional = true}
 matplotlib = "^3.7"
 typing-extensions = "^4.12.2"
 skops = "^0.13.0"
-hpcflow = "0.5.0a3"
+hpcflow = "0.5.0"
 
 [tool.poetry.group.dev.dependencies]
 pylint = "^2.12.2"
@@ -48,7 +48,7 @@ papermill = "^2.5.0"
 ipykernel = "^6.25.1"
 
 [tool.poetry.group.pyinstaller.dependencies]
-pyinstaller = "^6.12.0"
+pyinstaller = "^6.22.3"
 
 [tool.poetry.group.typecheck]
 optional = true
@@ -66,7 +66,7 @@ hook-dirs = "matflow.__pyinstaller:get_hook_dirs"
 
 [tool.commitizen]
 name = "cz_customize"
-version = "0.6.0a7"
+version = "0.6.0a8"
 tag_format = "v$version"
 version_files = [ 
     "pyproject.toml:version",
