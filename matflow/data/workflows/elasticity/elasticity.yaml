@@ -1,0 +1,51 @@
+name: elasticity
+resources:
+  any:
+    scheduler: direct
+    num_cores: 1
+
+template_components:
+  parameters:
+    - type: demo_youngs_modulus_gpa
+    - type: demo_strain_max
+    - type: demo_count
+    - type: demo_strain
+    - type: demo_stress_mpa
+    - type: demo_fitted_modulus_gpa
+  task_schemas:
+    - objective: elastic_response
+      inputs:
+        - parameter: demo_youngs_modulus_gpa
+        - parameter: demo_strain_max
+        - parameter: demo_count
+      outputs:
+        - parameter: demo_strain
+        - parameter: demo_stress_mpa
+      actions:
+        - script: <<script:elastic_response.py>>
+          script_data_in: direct
+          script_data_out: direct
+          script_exe: python_script
+          environments:
+            - environment: python_env
+    - objective: estimate_modulus
+      inputs:
+        - parameter: demo_strain
+        - parameter: demo_stress_mpa
+      outputs:
+        - parameter: demo_fitted_modulus_gpa
+      actions:
+        - script: <<script:estimate_modulus.py>>
+          script_data_in: direct
+          script_data_out: direct
+          script_exe: python_script
+          environments:
+            - environment: python_env
+
+tasks:
+  - schema: elastic_response
+    inputs:
+      demo_youngs_modulus_gpa: 70
+      demo_strain_max: 0.002
+      demo_count: 3
+  - schema: estimate_modulus
