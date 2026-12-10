@@ -145,7 +145,16 @@
 - type: DIC
   _validation:
     - path: []
-      doc: Digital image correlation data descriptor.
+      doc: >
+        Digital image correlation (DIC) data descriptor. Keys: `filename` (DaVis text
+        export), `crop` (optional; pixels to remove from the [left, right, top, bottom]
+        of the DIC map), `scale` (optional; micrometres per DIC pixel), `homog_points`
+        (list of (x, y) DIC pixel coordinates of features also identified in the EBSD
+        map, in the same order as the EBSD `homog_points`) and `min_grain_size`
+        (optional; only used by the `floodfill` grain-finding algorithm). Following
+        DefDAP, `homog_points` are coordinates in the *cropped* DIC map: if `crop` is
+        changed, the points must be shifted (or picked again) to match, otherwise the
+        EBSD-DIC registration is silently offset.
       condition:
         and:
           - value.is_instance: [dict]
@@ -154,7 +163,12 @@
 - type: EBSD
   _validation:
     - path: []
-      doc: Electron backscatter diffraction data descriptor.
+      doc: >
+        Electron backscatter diffraction (EBSD) data descriptor. Keys: `filename`,
+        `boundary_tol` (optional; misorientation in degrees defining grain boundaries),
+        `min_grain_size` (optional; in EBSD pixels) and, for registration with a DIC
+        map, `homog_points` (list of (x, y) EBSD pixel coordinates, in the same order as
+        the DIC `homog_points`).
       condition:
         and:
           - value.is_instance: [dict]
