@@ -1,10 +1,95 @@
 doc:
   - >
-    A workflow to generate a volume element from EBSD and DIC data that is extruded in the
-    z-direction. The volume element is modified to include a buffer zone, and uniaxial
-    tension is simulated using DAMASK.
-  - "Note: this is a work-in-progress, and material parameters may need to be updated."
+    Builds a crystal plasticity volume element on the grid of a DIC map: the EBSD
+    grains are registered onto the DIC map, the grain map is extruded through the
+    thickness, surrounded with buffer zones, and tension along x is simulated with
+    DAMASK. Use it to simulate the same region, at the same resolution, as a DIC
+    measurement. The measured DIC strain is *not* used by the simulation (neither as a
+    boundary condition nor for comparison); only the DIC grid and its registration to
+    the EBSD map are. The result is a 2-D map extruded in depth, so it carries no
+    information about the grains below the surface.
+  - "**What it does**"
+  - |
+    1. ``load_microstructure_EBSD_DIC`` (DefDAP): reads the EBSD map and finds its
+       grains, reads the DIC map, crops it, registers the two maps with the homologous
+       points, transfers the EBSD grains onto the DIC grid (``warp``) and downsamples
+       the grain map by ``scaling_factor``.
+    2. ``generate_volume_element_extrusion``: extrudes the grain map ``depth`` voxels
+       along z; ``image_axes`` sets which image axis becomes which model axis.
+    3. ``modify_VE_add_buffer_zones``: adds a stiff isotropic frame (``Ti_iso``) on the
+       x and y faces and a very soft ``Air`` layer on the z faces.
+    4. ``simulate_VE_loading_damask``: plane-strain loading with DAMASK's grid solver,
+       followed by post-processing.
+    5. ``visualise_VE_VTK`` (twice): VTK files of the volume element before and after
+       the buffer zones are added.
+  - "**Inputs to set for your own data**"
+  - |
+    - ``root_path``: the folder containing both data files.
+    - ``DIC.filename``: the DIC displacement field exported from DaVis as text.
+      ``crop`` (optional) removes pixels from the [left, right, top, bottom] of the
+      map, ``scale`` (optional) is in micrometres per DIC pixel, and ``min_grain_size``
+      is only used by the ``floodfill`` algorithm.
+    - ``DIC.homog_points`` and ``EBSD.homog_points``: (x, y) pixel coordinates of the
+      same features in the two maps, in the same order. The DIC points are in the
+      *cropped* DIC map (DefDAP convention): if ``crop`` changes, the points must be
+      shifted to match, or the registration is silently offset. Picking them on the
+      image recorded with the DIC (e.g. BSE or speckle pattern) rather than on the
+      strain map gives the most precise registration.
+    - ``transform_type``: ``affine`` (default) needs at least 3 point pairs.
+    - ``find_grains_algorithm``: ``warp`` (default) transfers the EBSD grains onto the
+      DIC grid; ``floodfill`` finds grains in the DIC map itself.
+    - ``EBSD.filename``: an Oxford Instruments ``.crc``/``.cpr`` map, given without
+      the extension, fully indexed. ``boundary_tol`` (degrees) and ``min_grain_size``
+      (EBSD pixels) control grain finding.
+    - EBSD reference frame: orientations are converted with a 180° rotation about x,
+      the usual Oxford Instruments convention (and a further -30° about z for hexagonal
+      phases, to put x parallel to a1). Check this against your acquisition: if the
+      map or its frame differ, the orientations will be wrong even though the grain
+      map looks right. ``flip_vert`` is not used.
+    - ``image_axes``: ``["y", "x"]`` puts image rows along model y and image columns
+      along model x, so model x is the horizontal axis of the DIC map.
+    - ``phase_label`` and ``damask_phases``: the phase must match the material
+      measured (lattice, elastic constants, slip systems and hardening parameters).
+    - ``load_case``: ``direction`` takes two letters, the loading axis then the
+      zero-strain axis (the third axis is stress-free). Choose the loading axis to
+      match the test in image axes and keep z as the zero-strain axis (see below). The
+      sign and size of ``target_def_grad_rate`` (or ``target_def_grad``) set tension
+      or compression and the strain reached; match them to the experiment if the
+      simulation is to be compared with the DIC strain.
+    - ``buffer_sizes`` and ``depth``: buffer thickness on each face and the extrusion
+      depth, in voxels.
+    - Resources: DAMASK's grid solver distributes the model along z, so the number of
+      MPI processes (cores) must not exceed the number of cells in z, ``depth`` plus
+      the two z buffers (8 + 2 + 2 = 12 here).
+  - "**Why plane strain**"
+  - >
+    The box is stretched along x, held at zero strain along z and left stress-free
+    along y. The soft ``Air`` layers on the z faces let the microstructure region thin
+    freely, so the region itself is in uniaxial tension (in this demo the transverse
+    stresses stay below 1 % of the axial stress), but the solver does not have to
+    satisfy a zero-stress condition through the soft layer, which makes a uniaxial load
+    case converge very slowly.
+  - "**Outputs**"
+  - |
+    - ``VE_response`` from ``simulate_VE_loading_damask``:
 
+      - ``phase_data``: volume-averaged Cauchy stress (``sigma``) and strain
+        (``epsilon_U^2(F)``) of the measured phase at every increment, i.e. the
+        stress-strain curve of the sample region only;
+      - ``field_data``: stress, strain, orientation and displacement fields at
+        increments 10, 20 and 30, plus the grain and phase maps of the whole volume
+        element (buffers included);
+      - ``grain_data``: grain-averaged stress, strain and orientation at the same
+        increments.
+
+    - VTK files of the volume element from the two ``visualise_VE_VTK`` tasks.
+    - Change the increments saved in ``VE_response_data``; the phase name used there
+      must match ``phase_label``.
+  - "**Known issues**"
+  - >
+    The demo data are a cubic Ni-superalloy dataset simulated with hcp Ti parameters,
+    so the demo shows how the workflow runs, not how this material behaves; the demo
+    data are to be replaced with a Ti dataset (hpcflow/matflow#641).
 tasks:
   - schema: load_microstructure_EBSD_DIC
     inputs:
@@ -13,9 +98,11 @@ tasks:
       scaling_factor: 0.5
       DIC:
         filename: dic_data.txt
-        crop: [15, 28, 30, 15] # optional
+        crop: [15, 28, 30, 15] # optional: pixels removed from [left, right, top, bottom]
         scale: 1.328e-2 # microns per pixel, optional
         min_grain_size: 20 # optional
+        # (x, y) in pixels of the *cropped* DIC map (DefDAP convention): if `crop` is
+        # changed, these points must be shifted to match, or the registration is offset
         homog_points:
           - [452, 322]
           - [200, 417]
@@ -67,11 +154,11 @@ tasks:
 
   - schema: simulate_VE_loading_damask
     inputs:
-      load_case::uniaxial:
+      load_case::plane_strain:
         total_time: 30
         num_increments: 30
         target_def_grad_rate: 1.0e-4
-        direction: x
+        direction: xz # load along x, zero strain along z (Air-buffered faces), zero stress along y
       homogenization:
         SX:
           mechanical:
