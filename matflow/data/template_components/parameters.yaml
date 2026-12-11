@@ -151,9 +151,11 @@
       doc:
         description: >
           The symmetry of the specimen to sample, as understood by MTEX `specimenSymmetry`.
+          MTEX specimen symmetry is at most orthorhombic; use `1` when no specimen
+          symmetry is assumed.
         examples:
           - >
-            `cubic`
+            `1`
           - >
             `orthorhombic`
       condition: { value.is_instance: [str] }
