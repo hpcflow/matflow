@@ -5,6 +5,7 @@ import importlib
 import json
 import re
 from pathlib import Path
+from shutil import copyfile
 from textwrap import dedent
 from typing import TYPE_CHECKING
 
@@ -148,16 +149,17 @@ def copy_all_demo_workflows(app: BaseApp):
     """Load WorkflowTemplate objects and copy template files from all builtin demo
     template files to the reference source directory (adjacent to the workflows.rst file
     within which they are included)."""
-    return {
-        name: {
+    demos = {}
+    for name in app.list_demo_workflows():
+        file_path = f"demo_workflow_{name}"
+        with app.get_demo_workflow_template_file(name, doc=False) as source:
+            copyfile(source, Path("reference") / file_path)
+        demos[name] = {
             "obj": app.load_demo_workflow(name),
-            "file_path": f"demo_workflow_{name}",
-            "file_name": app.copy_demo_workflow(
-                name, dst=Path(f"reference/demo_workflow_{name}"), doc=False
-            ),
+            "file_path": file_path,
+            "file_name": source.name,
         }
-        for name in app.list_demo_workflows()
-    }
+    return demos
 
 
 def prepare_API_reference_stub(app: BaseApp):

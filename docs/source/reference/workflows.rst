@@ -11,10 +11,14 @@ Demo workflows
       {{ app_package_name }} demo-workflow copy WORKFLOW_NAME DESTINATION
 
    where :code:`WORKFLOW_NAME` is the name of one of the demo workflows, and :code:`DESTINATION` is the
-   target copy location, which can be a directory (e.g. :code:`"."` for the current
-   working directory, or a full file path).
+   target copy location. For a single-file template, the destination can be a directory
+   (e.g. :code:`"."` for the current working directory) or a full file path.
 
-   In the Python API, we can copy a demo workflow template file like this:
+   For a directory template such as :code:`digilab`, the command copies the whole
+   template directory, including its scripts, under the destination. Pass the copied
+   directory to :code:`{{ app_package_name }} make`.
+
+   In the Python API, we can copy a demo workflow template like this:
 
    .. code-block:: python
 
