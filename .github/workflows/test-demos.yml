@@ -144,6 +144,7 @@ jobs:
           result=$(poetry run matflow env info source_file -n python_env)
           echo "env_source_file=$result" >> "$GITHUB_OUTPUT"
 
+      # Keep interpreters, virtual environments and uv caches out of pytest artifacts.
       - name: Run demo workflows
         env:
           HPCFLOW_REF: ${{ inputs.hpcflow-ref }}
@@ -154,7 +155,8 @@ jobs:
           if [ -n "$HPCFLOW_REF" ]; then
             poetry run matflow test --demo-workflows --configure-python-env \
               --provision-damask --editable "$GITHUB_WORKSPACE" \
-              --editable "$GITHUB_WORKSPACE/.ci-hpcflow"
+              --editable "$GITHUB_WORKSPACE/.ci-hpcflow" \
+              --provisioning-root "$RUNNER_TEMP/matflow-provisioning"
           else
             poetry run matflow test --with-env-source "$ENV_SOURCE_FILE" --demo-workflows
           fi
