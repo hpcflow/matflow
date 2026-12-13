@@ -8,6 +8,7 @@ hiddenimports = [
     "matflow.data.jinja_templates",
     "matflow.data.template_components",
     "matflow.data.workflows",
+    "matflow.data.env_impl",
     "matflow.param_classes",
     "matflow.tests.data",
     "matflow.pytest_plugin",
@@ -28,6 +29,7 @@ datas = (
     + collect_data_files("matflow.data.scripts", **py_include_kwargs)
     + collect_data_files("matflow.data.jinja_templates", **py_include_kwargs)
     + collect_data_files("matflow.data.template_components")
+    + collect_data_files("matflow.data.env_impl")
     + collect_data_files("matflow.data.workflows", **py_include_kwargs)
     + collect_data_files("matflow.tests", **py_include_kwargs)
     + collect_data_files("matflow.tests.data")

@@ -22,14 +22,15 @@ from matflow.subset_simulation.subset_simulation import (
 
 
 @pytest.mark.demo_workflows
-def test_damask_input_files(tmp_path, save_fig, reference_array_data):
+def test_damask_input_files(
+    tmp_path, save_fig, reference_array_data, damask_environments
+):
     """Test submission and check the stress-strain curve from a simple DAMASK workflow,
     with specific input files provided.
 
-    Note this test must be run with a `--with-env-source /path/to/envs.yaml` option that
-    points to an environment file with definitions for:
-     - `damask_env`
-     - `damask_parse_env`
+    Pass `--provision-damask` to provision DAMASK 3.1.0 and its parser, or use
+    `--with-env-source /path/to/envs.yaml` to supply definitions for `damask_env`
+    and `damask_parse_env`.
 
     """
     mf.print_envs()

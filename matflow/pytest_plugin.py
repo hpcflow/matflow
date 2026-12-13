@@ -59,6 +59,22 @@ def pytest_addoption(parser: pytest.Parser):
         ),
     )
     parser.addoption(
+        "--provision-damask",
+        action="store_true",
+        help="Provision DAMASK 3.1.0 and its parser for the DAMASK demo regression.",
+    )
+    parser.addoption(
+        "--editable",
+        action="append",
+        default=[],
+        metavar="PATH",
+        help="Install a Python project editable in provisioned environments; repeat for multiple projects.",
+    )
+    parser.addoption(
+        "--provisioning-root",
+        help="Optional installation/cache directory to reuse between test sessions.",
+    )
+    parser.addoption(
         "--fig-dir",
         action="store",
         default=None,

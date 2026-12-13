@@ -7,6 +7,12 @@ env:
 
 on:
   workflow_dispatch: # manual invocation
+    inputs:
+      hpcflow-ref:
+        description: "Optional HPCFlow ref to test editable environment provisioning"
+        required: false
+        type: string
+        default: ""
   pull_request:
     types: [opened, synchronize]
     branches: [main, develop]
@@ -54,6 +60,7 @@ jobs:
           retention-days: 1
 
   test-demo-workflows:
+    timeout-minutes: 45
     needs: cache-app-data
     permissions:
       # No write permission
@@ -85,6 +92,20 @@ jobs:
         run: |
           poetry install --without dev,pyinstaller
 
+      - name: Checkout provisioning SDK
+        if: inputs.hpcflow-ref != ''
+        uses: actions/checkout@v6
+        with:
+          repository: hpcflow/hpcflow
+          ref: ${{ inputs.hpcflow-ref }}
+          path: .ci-hpcflow
+
+      - name: Install editable provisioning SDK
+        if: inputs.hpcflow-ref != ''
+        run: |
+          poetry run pip install --no-deps --editable .ci-hpcflow
+          poetry run pip check
+
       - name: Download prepared app data
         uses: actions/download-artifact@v6
         with:
@@ -115,6 +136,7 @@ jobs:
           poetry run matflow test --file test_sample_texture_mtex_python.py --file test_plot_orientations_mtex_python.py --integration --configure-python-env
 
       - name: Install necessary MatFlow environments
+        if: inputs.hpcflow-ref == ''
         id: configure_envs
         run: |
           poetry run matflow env setup python-all --use-current
@@ -122,12 +144,20 @@ jobs:
           result=$(poetry run matflow env info source_file -n python_env)
           echo "env_source_file=$result" >> "$GITHUB_OUTPUT"
 
-      - name: Run demo workflows       
+      - name: Run demo workflows
         env:
+          HPCFLOW_REF: ${{ inputs.hpcflow-ref }}
+          ENV_SOURCE_FILE: ${{ steps.configure_envs.outputs.env_source_file }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PYTHONUNBUFFERED: ok
         run: |
-          poetry run matflow test --with-env-source ${{ steps.configure_envs.outputs.env_source_file }} --demo-workflows
+          if [ -n "$HPCFLOW_REF" ]; then
+            poetry run matflow test --demo-workflows --configure-python-env \
+              --provision-damask --editable "$GITHUB_WORKSPACE" \
+              --editable "$GITHUB_WORKSPACE/.ci-hpcflow"
+          else
+            poetry run matflow test --with-env-source "$ENV_SOURCE_FILE" --demo-workflows
+          fi
 
       - name: Upload all pytest temp dirs
         if: always()
