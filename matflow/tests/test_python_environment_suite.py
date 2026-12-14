@@ -1,4 +1,4 @@
-"""Explicit, locked provisioning covers each former Python-all role."""
+"""Catalogue discovery and locked provisioning cover MatFlow's Python roles."""
 
 from importlib.resources import files
 import json
@@ -14,10 +14,10 @@ from hpcflow.sdk.environments import plan_environments
 from hpcflow.sdk.environments.provisioners import UVProvisioner
 
 
-def test_python_suite_selects_every_role_without_version_ambiguity():
-    plans = plan_environments(mf.app, "builtin://python-suite.yaml")
+def test_all_python_discovers_builtin_roles_without_native_tools():
+    plans = plan_environments(mf.app, python_only=True)
     by_name = {plan.name: plan for plan in plans}
-    assert set(by_name) == {
+    assert {
         "python_env",
         "damask_parse_env",
         "sklearn_env",
@@ -25,7 +25,8 @@ def test_python_suite_selects_every_role_without_version_ambiguity():
         "defdap_env",
         "gmsh_env",
         "moose_processing_env",
-    }
+    } <= by_name.keys()
+    assert {"dream_3D_env", "damask_env"}.isdisjoint(by_name)
     assert all(isinstance(plan.provider, UVProvisioner) for plan in plans)
     assert all(plan.provider.verify_application for plan in plans)
     assert by_name["python_env"].prefix == by_name["sklearn_env"].prefix
@@ -38,7 +39,9 @@ def test_python_suite_selects_every_role_without_version_ambiguity():
 
 
 def test_scientific_checks_cover_the_imports_used_by_task_scripts():
-    plans = plan_environments(mf.app, "builtin://python-suite.yaml")
+    plans = plan_environments(
+        mf.app, names=["gmsh_env", "sklearn_env", "moose_processing_env"]
+    )
     by_name = {plan.name: plan for plan in plans}
     assert "gmsh" in by_name["gmsh_env"].implementation["check_imports"]
     assert (

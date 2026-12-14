@@ -39,14 +39,17 @@ stable DAMASK and cannot be substituted into these legacy environments unchanged
 Lock resolution and wheel availability do not establish that all workflow scripts
 support these legacy APIs; complete workflow testing is still required.
 
-`pyproject.toml` is the authoring source. Its scientific environment extras are mutually exclusive.
-`uv.lock` records the cross-platform resolution and artifact hashes. The six flat,
-hashed exports are what HPCFlow provisions; provisioning does not solve dependencies.
+[`pyproject.toml`](./pyproject.toml) is the authoring source. Its scientific
+environment extras are mutually exclusive for resolution. [`uv.lock`](./uv.lock)
+records the cross-platform resolution and artifact hashes. The flat, hashed
+requirements exports are what HPCFlow provisions; provisioning does not solve
+dependencies. Do not edit the generated lock or exports by hand.
 
-## Regenerate
+## Maintain the locks
 
-First install the MatFlow and HPCFlow versions whose runtime requirements are
-being reviewed, then run from the MatFlow repository root:
+Run the generator from the MatFlow repository root, using the Python environment
+with the MatFlow and HPCFlow versions you intend to provision (including their
+updated package metadata if their requirements changed):
 
 ```console
 python tools/update_environment_locks.py --uv /path/to/uv-0.13.14
@@ -54,21 +57,78 @@ python tools/update_environment_locks.py --uv /path/to/uv-0.13.14
 
 The tool reads installed distribution metadata, excludes the application/SDK and
 optional test dependencies, and updates the third-party roots in `pyproject.toml`.
-It refreshes `uv.lock` and exports all eight locks. Python/platform markers remain
-intact. Review the changed dependencies and run candidate-wheel provisioning tests
-before committing. SDK-bump PR automation runs this tool after updating HPCFlow.
-It is a maintenance operation, never part of runtime provisioning.
+It refreshes `uv.lock` and exports all the requirements files listed in the
+script, retaining Python/platform markers and hashes. The Python 3.12.12 passed
+to `uv lock` is the interpreter running resolution, not the managed default or
+the only version resolved: `requires-python` defines the resolution range.
+SDK-bump PR automation runs this tool after updating HPCFlow.
 
-To intentionally upgrade other dependencies, use `uv lock --upgrade` in this
-directory and rerun the export tool. Keep the Python versions in `catalogue.yaml`
-(`python` and `python_versions`) consistent with `requires-python` in this project. The application versions do not need bumping here:
-provisioning binds them automatically and release validation checks compatibility.
+### Change an existing environment or dependency
+
+- For a dependency needed by MatFlow or HPCFlow itself, change that project's
+  runtime requirements and reinstall it before running the generator. Do not
+  edit the UV project's generated base `dependencies` list directly.
+- For a dependency needed only by an environment's tasks, edit its entry in
+  `[project.optional-dependencies]`. If the environment currently shares an
+  export with other roles, check whether those roles need the dependency too.
+  If not, give that environment its own extra and export.
+- For an intentional transitive upgrade, run `uv lock --upgrade-package NAME`
+  with the pinned uv in this directory, then rerun the generator from the
+  repository root. Reserve `uv lock --upgrade` for deliberate broad refreshes.
+  If the current constraints prevent the upgrade, update the owning requirement.
+
+### Add an environment or version
+
+1. Reuse an existing installation when it already contains the required stack.
+   Otherwise add an extra with the direct requirements to `pyproject.toml`,
+   add it to the existing `[tool.uv]` `conflicts` group for separate stacks, and
+   add its filename-to-extra mapping in
+   [`tools/update_environment_locks.py`](../../../../tools/update_environment_locks.py).
+2. In [`catalogue.yaml`](../catalogue.yaml), link the environment or variant to
+   the installation. For a new installation, set `requirements`, the exact
+   managed `python` version, supported `python_versions`, and `check_imports`
+   for the modules used by its tasks. If a name has multiple variants, choose
+   its default deliberately.
+3. Regenerate the locks. A new Python-only role is discovered by `--all-python`
+   automatically; there is no separate list to update.
+
+### Add or change a Python interpreter
+
+- For a new minor version, extend `requires-python` in the UV project and review
+  Python markers and dependency constraints in the owning projects and extras.
+  Check existing minors as well as the new one. A successful universal resolution
+  does not mean every stack works on every interpreter.
+- Add the minor to an installation's `python_versions` only after verifying that
+  stack. Pin `python` to an exact patch release available from the SDK's pinned uv
+  on the supported targets. Prefer the newer managed interpreter when validated;
+  keep the older pin and document the blocker when a stack cannot move. A patch
+  upgrade within an existing minor does not itself require widening
+  `requires-python`. Change the generator's `--python` argument if its pinned
+  interpreter is no longer in the resolution range.
+
+### Validate and commit
+
+1. Review the input, universal lock and export diffs. Check intended pins and
+   markers for each advertised Python minor and investigate unrelated churn.
+   Rerun the generator with the same application metadata and uv version to
+   confirm no further changes.
+2. Check that the selected artifacts are wheels on each advertised target
+   (currently Windows x64 and Linux x64/glibc 2.28). Then actually provision
+   affected stacks in a fresh root with the supported interpreters on the
+   affected platforms. Use `--wheel PATH` for unpublished application/SDK
+   candidates, and run representative workflows or native probes where relevant.
+   A dry-run or a wheel-availability check is not a runtime test. For a supported
+   non-default interpreter, exercise `--use-current` in a disposable environment.
+3. Inspect `matflow env provision --all-python --dry-run` to confirm default
+   selection and grouping. Multiple groups are fine when locks conflict.
+   Commit the authoring changes, catalogue, `uv.lock`, and affected hashed
+   exports together. Record any platform or workflow validation still pending.
 
 ## Scientific Python environments
 
 `formable_env` and `defdap_env` retain the names used by existing task schemas.
-Their version specifiers identify the pinned library versions. Each uses a separate
-installation and verifies the specific submodules used by its MatFlow task scripts,
+Their version specifiers identify the pinned library versions. Each has its own
+lock export and verifies the specific submodules used by its MatFlow task scripts,
 plus the matching application installation. These locks do not change the DAMASK
 stacks or the base Python export.
 
@@ -206,14 +266,14 @@ Python version) use managed installations. Application packages are not installe
 into the current environment; it must already provide MatFlow and HPCFlow.
 `uv pip check` then checks the whole environment, including unrelated packages.
 
-`matflow env provision --source builtin://python-suite.yaml --all` remains an
-explicit selection of seven roles with fixed scientific library/stack versions.
+Use positional names for a subset, with `--specifier KEY VALUE` to select a
+specific variant of a named environment.
 
 `sklearn_env` shares `matflow-python` with `python_env`; the base lock already pins
 scikit-learn 1.10.0 through the application's dependencies. Its import checks
 include `sklearn.gaussian_process` and `skops.io`. The Gmsh and PyVista environments
 use dedicated extras and exports. `moose_processing_env` identifies its PyVista
-version via `pyvista_version`, not the Proteus solver version. The suite does not
+version via `pyvista_version`, not the Proteus solver version. `--all-python` does not
 provision native solvers or DREAM.3D. A successful import does not establish all
 scientific results or cluster shared-library availability.
 
@@ -228,7 +288,7 @@ Existing registrations may point elsewhere. Bare invocation prints help.
 Use positional names (`matflow env provision gmsh_env moose_processing_env`).
 Use `--source FILE_OR_URL` for a catalogue/selection manifest, and `--all` to
 explicitly select all its entries. The complete built-in catalogue includes native
-software requiring variables; the Python-suite selection is the Python-only path.
+software requiring variables; `--all-python` is the Python-only path.
 Old positional source arguments must move to `--source`.
 
 `default: true` is a per-variant catalogue tag. DAMASK and its parser explicitly
