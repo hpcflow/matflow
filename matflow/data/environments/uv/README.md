@@ -1,9 +1,11 @@
 # MatFlow Python environment locks
 
 Generated with UV **0.13.14** for **CPython 3.12 and 3.13** (`requires-python =
-">=3.12,<3.14"`). Managed environments use CPython 3.12.12. Each catalogue
-installation lists its supported versions in `python_versions`; these are used by
-`--use-current` (see below). The DAMASK 3.0.0a7/a3 parser locks are 3.12-only,
+">=3.12,<3.14"`). Managed installations use the newest supported interpreter:
+CPython 3.13.18, or 3.12.12 for the legacy parsers (the catalogue `python` field).
+Each catalogue installation lists its supported versions in `python_versions`;
+these are used by `--use-current` (see below). All 3.13 pins have binary wheels for
+Windows x64 and Linux x64/glibc 2.28. The DAMASK 3.0.0a7/a3 parser locks are 3.12-only,
 because those parsers need NumPy < 2, which has no 3.13 wheels. The universal locks
 use `python_full_version` markers where pins differ: on 3.13, NumPy 2.5.5 and
 numcodecs 0.13.1 replace NumPy 1.26.4 and numcodecs 0.12.1, and DefDAP uses pandas
@@ -187,9 +189,9 @@ now raise migration errors. Add `--dry-run` to inspect the plan.
 
 Environments share as few installations as their locks allow. Locks are compatible
 when every package resolves to the same version for the target interpreter; the
-plan finds the fewest compatible groups and merges each group's lock. On Python
-3.12, DefDAP's pandas 3.0.6 conflicts with DAMASK 3.1.0's pandas 2.3.3, so two
-installations are created; on 3.13 a single installation suffices. Each plan entry
+plan finds the fewest compatible groups and merges each group's lock. On 3.13
+(the managed default) a single installation suffices; on 3.12, DefDAP's pandas
+3.0.6 conflicts with DAMASK 3.1.0's pandas 2.3.3, so two would be needed. Each plan entry
 lists the environments in its group under `shared_by`.
 
 `--use-current` installs into the active virtual or conda environment instead of
