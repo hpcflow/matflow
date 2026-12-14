@@ -1,0 +1,18 @@
+# Explicit Python-only selections replacing the former python-all configurator.
+# This does not provision external solvers or guarantee every scientific example.
+schema_version: 1
+catalogue: builtin://catalogue.yaml
+environments:
+  python_env: {}
+  sklearn_env:
+    specifiers: {version: "1.10.0"}
+  gmsh_env:
+    specifiers: {version: "4.15.2"}
+  moose_processing_env:
+    specifiers: {pyvista_version: "0.49.3"}
+  damask_parse_env:
+    specifiers: {version: "3.1.0"}
+  formable_env:
+    specifiers: {version: "0.1.22"}
+  defdap_env:
+    specifiers: {version: "1.3.1"}

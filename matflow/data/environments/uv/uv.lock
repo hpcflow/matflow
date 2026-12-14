@@ -2,18 +2,20 @@ version = 1
 revision = 5
 requires-python = "==3.12.12"
 resolution-markers = [
-    "extra != 'extra-26-matflow-provisioning-locks-damask-3-1-0' and extra != 'extra-26-matflow-provisioning-locks-damask-a3' and extra != 'extra-26-matflow-provisioning-locks-damask-a7' and extra != 'extra-26-matflow-provisioning-locks-defdap' and extra == 'extra-26-matflow-provisioning-locks-formable'",
-    "sys_platform == 'win32' and extra != 'extra-26-matflow-provisioning-locks-damask-3-1-0' and extra != 'extra-26-matflow-provisioning-locks-damask-a3' and extra != 'extra-26-matflow-provisioning-locks-damask-a7' and extra == 'extra-26-matflow-provisioning-locks-defdap' and extra != 'extra-26-matflow-provisioning-locks-formable'",
-    "sys_platform == 'emscripten' and extra != 'extra-26-matflow-provisioning-locks-damask-3-1-0' and extra != 'extra-26-matflow-provisioning-locks-damask-a3' and extra != 'extra-26-matflow-provisioning-locks-damask-a7' and extra == 'extra-26-matflow-provisioning-locks-defdap' and extra != 'extra-26-matflow-provisioning-locks-formable'",
-    "sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'extra-26-matflow-provisioning-locks-damask-3-1-0' and extra != 'extra-26-matflow-provisioning-locks-damask-a3' and extra != 'extra-26-matflow-provisioning-locks-damask-a7' and extra == 'extra-26-matflow-provisioning-locks-defdap' and extra != 'extra-26-matflow-provisioning-locks-formable'",
-    "sys_platform == 'win32' and extra != 'extra-26-matflow-provisioning-locks-damask-3-1-0' and extra != 'extra-26-matflow-provisioning-locks-damask-a3' and extra == 'extra-26-matflow-provisioning-locks-damask-a7' and extra != 'extra-26-matflow-provisioning-locks-defdap' and extra != 'extra-26-matflow-provisioning-locks-formable'",
-    "sys_platform == 'emscripten' and extra != 'extra-26-matflow-provisioning-locks-damask-3-1-0' and extra != 'extra-26-matflow-provisioning-locks-damask-a3' and extra == 'extra-26-matflow-provisioning-locks-damask-a7' and extra != 'extra-26-matflow-provisioning-locks-defdap' and extra != 'extra-26-matflow-provisioning-locks-formable'",
-    "sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'extra-26-matflow-provisioning-locks-damask-3-1-0' and extra != 'extra-26-matflow-provisioning-locks-damask-a3' and extra == 'extra-26-matflow-provisioning-locks-damask-a7' and extra != 'extra-26-matflow-provisioning-locks-defdap' and extra != 'extra-26-matflow-provisioning-locks-formable'",
-    "sys_platform == 'win32' and extra != 'extra-26-matflow-provisioning-locks-damask-3-1-0' and extra == 'extra-26-matflow-provisioning-locks-damask-a3' and extra != 'extra-26-matflow-provisioning-locks-damask-a7' and extra != 'extra-26-matflow-provisioning-locks-defdap' and extra != 'extra-26-matflow-provisioning-locks-formable'",
-    "sys_platform == 'emscripten' and extra != 'extra-26-matflow-provisioning-locks-damask-3-1-0' and extra == 'extra-26-matflow-provisioning-locks-damask-a3' and extra != 'extra-26-matflow-provisioning-locks-damask-a7' and extra != 'extra-26-matflow-provisioning-locks-defdap' and extra != 'extra-26-matflow-provisioning-locks-formable'",
-    "sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'extra-26-matflow-provisioning-locks-damask-3-1-0' and extra == 'extra-26-matflow-provisioning-locks-damask-a3' and extra != 'extra-26-matflow-provisioning-locks-damask-a7' and extra != 'extra-26-matflow-provisioning-locks-defdap' and extra != 'extra-26-matflow-provisioning-locks-formable'",
-    "extra == 'extra-26-matflow-provisioning-locks-damask-3-1-0' and extra != 'extra-26-matflow-provisioning-locks-damask-a3' and extra != 'extra-26-matflow-provisioning-locks-damask-a7' and extra != 'extra-26-matflow-provisioning-locks-defdap' and extra != 'extra-26-matflow-provisioning-locks-formable'",
-    "extra != 'extra-26-matflow-provisioning-locks-damask-3-1-0' and extra != 'extra-26-matflow-provisioning-locks-damask-a3' and extra != 'extra-26-matflow-provisioning-locks-damask-a7' and extra != 'extra-26-matflow-provisioning-locks-defdap' and extra != 'extra-26-matflow-provisioning-locks-formable'",
+    "extra != 'extra-26-matflow-provisioning-locks-damask-3-1-0' and extra != 'extra-26-matflow-provisioning-locks-damask-a3' and extra != 'extra-26-matflow-provisioning-locks-damask-a7' and extra != 'extra-26-matflow-provisioning-locks-defdap' and extra != 'extra-26-matflow-provisioning-locks-formable' and extra != 'extra-26-matflow-provisioning-locks-gmsh' and extra == 'extra-26-matflow-provisioning-locks-moose-processing'",
+    "extra != 'extra-26-matflow-provisioning-locks-damask-3-1-0' and extra != 'extra-26-matflow-provisioning-locks-damask-a3' and extra != 'extra-26-matflow-provisioning-locks-damask-a7' and extra != 'extra-26-matflow-provisioning-locks-defdap' and extra != 'extra-26-matflow-provisioning-locks-formable' and extra == 'extra-26-matflow-provisioning-locks-gmsh' and extra != 'extra-26-matflow-provisioning-locks-moose-processing'",
+    "extra != 'extra-26-matflow-provisioning-locks-damask-3-1-0' and extra != 'extra-26-matflow-provisioning-locks-damask-a3' and extra != 'extra-26-matflow-provisioning-locks-damask-a7' and extra != 'extra-26-matflow-provisioning-locks-defdap' and extra == 'extra-26-matflow-provisioning-locks-formable' and extra != 'extra-26-matflow-provisioning-locks-gmsh' and extra != 'extra-26-matflow-provisioning-locks-moose-processing'",
+    "sys_platform == 'win32' and extra != 'extra-26-matflow-provisioning-locks-damask-3-1-0' and extra != 'extra-26-matflow-provisioning-locks-damask-a3' and extra != 'extra-26-matflow-provisioning-locks-damask-a7' and extra == 'extra-26-matflow-provisioning-locks-defdap' and extra != 'extra-26-matflow-provisioning-locks-formable' and extra != 'extra-26-matflow-provisioning-locks-gmsh' and extra != 'extra-26-matflow-provisioning-locks-moose-processing'",
+    "sys_platform == 'emscripten' and extra != 'extra-26-matflow-provisioning-locks-damask-3-1-0' and extra != 'extra-26-matflow-provisioning-locks-damask-a3' and extra != 'extra-26-matflow-provisioning-locks-damask-a7' and extra == 'extra-26-matflow-provisioning-locks-defdap' and extra != 'extra-26-matflow-provisioning-locks-formable' and extra != 'extra-26-matflow-provisioning-locks-gmsh' and extra != 'extra-26-matflow-provisioning-locks-moose-processing'",
+    "sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'extra-26-matflow-provisioning-locks-damask-3-1-0' and extra != 'extra-26-matflow-provisioning-locks-damask-a3' and extra != 'extra-26-matflow-provisioning-locks-damask-a7' and extra == 'extra-26-matflow-provisioning-locks-defdap' and extra != 'extra-26-matflow-provisioning-locks-formable' and extra != 'extra-26-matflow-provisioning-locks-gmsh' and extra != 'extra-26-matflow-provisioning-locks-moose-processing'",
+    "sys_platform == 'win32' and extra != 'extra-26-matflow-provisioning-locks-damask-3-1-0' and extra != 'extra-26-matflow-provisioning-locks-damask-a3' and extra == 'extra-26-matflow-provisioning-locks-damask-a7' and extra != 'extra-26-matflow-provisioning-locks-defdap' and extra != 'extra-26-matflow-provisioning-locks-formable' and extra != 'extra-26-matflow-provisioning-locks-gmsh' and extra != 'extra-26-matflow-provisioning-locks-moose-processing'",
+    "sys_platform == 'emscripten' and extra != 'extra-26-matflow-provisioning-locks-damask-3-1-0' and extra != 'extra-26-matflow-provisioning-locks-damask-a3' and extra == 'extra-26-matflow-provisioning-locks-damask-a7' and extra != 'extra-26-matflow-provisioning-locks-defdap' and extra != 'extra-26-matflow-provisioning-locks-formable' and extra != 'extra-26-matflow-provisioning-locks-gmsh' and extra != 'extra-26-matflow-provisioning-locks-moose-processing'",
+    "sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'extra-26-matflow-provisioning-locks-damask-3-1-0' and extra != 'extra-26-matflow-provisioning-locks-damask-a3' and extra == 'extra-26-matflow-provisioning-locks-damask-a7' and extra != 'extra-26-matflow-provisioning-locks-defdap' and extra != 'extra-26-matflow-provisioning-locks-formable' and extra != 'extra-26-matflow-provisioning-locks-gmsh' and extra != 'extra-26-matflow-provisioning-locks-moose-processing'",
+    "sys_platform == 'win32' and extra != 'extra-26-matflow-provisioning-locks-damask-3-1-0' and extra == 'extra-26-matflow-provisioning-locks-damask-a3' and extra != 'extra-26-matflow-provisioning-locks-damask-a7' and extra != 'extra-26-matflow-provisioning-locks-defdap' and extra != 'extra-26-matflow-provisioning-locks-formable' and extra != 'extra-26-matflow-provisioning-locks-gmsh' and extra != 'extra-26-matflow-provisioning-locks-moose-processing'",
+    "sys_platform == 'emscripten' and extra != 'extra-26-matflow-provisioning-locks-damask-3-1-0' and extra == 'extra-26-matflow-provisioning-locks-damask-a3' and extra != 'extra-26-matflow-provisioning-locks-damask-a7' and extra != 'extra-26-matflow-provisioning-locks-defdap' and extra != 'extra-26-matflow-provisioning-locks-formable' and extra != 'extra-26-matflow-provisioning-locks-gmsh' and extra != 'extra-26-matflow-provisioning-locks-moose-processing'",
+    "sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'extra-26-matflow-provisioning-locks-damask-3-1-0' and extra == 'extra-26-matflow-provisioning-locks-damask-a3' and extra != 'extra-26-matflow-provisioning-locks-damask-a7' and extra != 'extra-26-matflow-provisioning-locks-defdap' and extra != 'extra-26-matflow-provisioning-locks-formable' and extra != 'extra-26-matflow-provisioning-locks-gmsh' and extra != 'extra-26-matflow-provisioning-locks-moose-processing'",
+    "extra == 'extra-26-matflow-provisioning-locks-damask-3-1-0' and extra != 'extra-26-matflow-provisioning-locks-damask-a3' and extra != 'extra-26-matflow-provisioning-locks-damask-a7' and extra != 'extra-26-matflow-provisioning-locks-defdap' and extra != 'extra-26-matflow-provisioning-locks-formable' and extra != 'extra-26-matflow-provisioning-locks-gmsh' and extra != 'extra-26-matflow-provisioning-locks-moose-processing'",
+    "extra != 'extra-26-matflow-provisioning-locks-damask-3-1-0' and extra != 'extra-26-matflow-provisioning-locks-damask-a3' and extra != 'extra-26-matflow-provisioning-locks-damask-a7' and extra != 'extra-26-matflow-provisioning-locks-defdap' and extra != 'extra-26-matflow-provisioning-locks-formable' and extra != 'extra-26-matflow-provisioning-locks-gmsh' and extra != 'extra-26-matflow-provisioning-locks-moose-processing'",
 ]
 conflicts = [[
     { package = "matflow-provisioning-locks", extra = "damask-3-1-0" },
@@ -21,6 +23,8 @@ conflicts = [[
     { package = "matflow-provisioning-locks", extra = "damask-a7" },
     { package = "matflow-provisioning-locks", extra = "defdap" },
     { package = "matflow-provisioning-locks", extra = "formable" },
+    { package = "matflow-provisioning-locks", extra = "gmsh" },
+    { package = "matflow-provisioning-locks", extra = "moose-processing" },
 ]]
 
 [[package]]
@@ -469,6 +473,21 @@ wheels = [
 ]
 
 [[package]]
+name = "cyclopts"
+version = "5.7.6"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "attrs" },
+    { name = "docstring-parser" },
+    { name = "rich" },
+    { name = "rich-rst" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/b0/81/e81f34bbf1d23d13166e7824a1291fb3dbcce30fd05a20fde1d2923bf65e/cyclopts-5.7.6.tar.gz", hash = "sha256:15ac2481bf797fe04f0fcd6d28fff48932586818c9e1fb80feaf31ea03950105", size = 264279, upload-time = "2026-12-13T16:41:42.235Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/4a/dd/7d48672ff4fabc8fe51e05575cf47b75cbef640c6fed37f1f9cdd1028ab6/cyclopts-5.7.6-py3-none-any.whl", hash = "sha256:739ee42152431ec39e1611e3d36f75338a4a217fd78891c0aed95985a62eea7b", size = 307427, upload-time = "2026-12-13T16:41:40.645Z" },
+]
+
+[[package]]
 name = "damask"
 version = "3.0.0a3.post2"
 source = { registry = "https://pypi.org/simple" }
@@ -478,12 +497,12 @@ resolution-markers = [
     "sys_platform != 'emscripten' and sys_platform != 'win32'",
 ]
 dependencies = [
-    { name = "h5py", marker = "extra == 'extra-26-matflow-provisioning-locks-damask-a3' or extra == 'extra-26-matflow-provisioning-locks-damask-3-1-0' and (extra == 'extra-26-matflow-provisioning-locks-damask-a7' or extra == 'extra-26-matflow-provisioning-locks-defdap' or extra == 'extra-26-matflow-provisioning-locks-formable') or extra == 'extra-26-matflow-provisioning-locks-damask-a7' and (extra == 'extra-26-matflow-provisioning-locks-defdap' or extra == 'extra-26-matflow-provisioning-locks-formable') or extra == 'extra-26-matflow-provisioning-locks-defdap' and extra == 'extra-26-matflow-provisioning-locks-formable'" },
-    { name = "matplotlib", marker = "extra == 'extra-26-matflow-provisioning-locks-damask-a3' or extra == 'extra-26-matflow-provisioning-locks-damask-3-1-0' and (extra == 'extra-26-matflow-provisioning-locks-damask-a7' or extra == 'extra-26-matflow-provisioning-locks-defdap' or extra == 'extra-26-matflow-provisioning-locks-formable') or extra == 'extra-26-matflow-provisioning-locks-damask-a7' and (extra == 'extra-26-matflow-provisioning-locks-defdap' or extra == 'extra-26-matflow-provisioning-locks-formable') or extra == 'extra-26-matflow-provisioning-locks-defdap' and extra == 'extra-26-matflow-provisioning-locks-formable'" },
-    { name = "pandas", version = "3.0.6", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-26-matflow-provisioning-locks-damask-a3' or extra == 'extra-26-matflow-provisioning-locks-damask-3-1-0' and (extra == 'extra-26-matflow-provisioning-locks-damask-a7' or extra == 'extra-26-matflow-provisioning-locks-defdap' or extra == 'extra-26-matflow-provisioning-locks-formable') or extra == 'extra-26-matflow-provisioning-locks-damask-a7' and (extra == 'extra-26-matflow-provisioning-locks-defdap' or extra == 'extra-26-matflow-provisioning-locks-formable') or extra == 'extra-26-matflow-provisioning-locks-defdap' and extra == 'extra-26-matflow-provisioning-locks-formable'" },
-    { name = "pyaml", marker = "extra == 'extra-26-matflow-provisioning-locks-damask-a3' or extra == 'extra-26-matflow-provisioning-locks-damask-3-1-0' and (extra == 'extra-26-matflow-provisioning-locks-damask-a7' or extra == 'extra-26-matflow-provisioning-locks-defdap' or extra == 'extra-26-matflow-provisioning-locks-formable') or extra == 'extra-26-matflow-provisioning-locks-damask-a7' and (extra == 'extra-26-matflow-provisioning-locks-defdap' or extra == 'extra-26-matflow-provisioning-locks-formable') or extra == 'extra-26-matflow-provisioning-locks-defdap' and extra == 'extra-26-matflow-provisioning-locks-formable'" },
-    { name = "scipy", marker = "extra == 'extra-26-matflow-provisioning-locks-damask-a3' or extra == 'extra-26-matflow-provisioning-locks-damask-3-1-0' and (extra == 'extra-26-matflow-provisioning-locks-damask-a7' or extra == 'extra-26-matflow-provisioning-locks-defdap' or extra == 'extra-26-matflow-provisioning-locks-formable') or extra == 'extra-26-matflow-provisioning-locks-damask-a7' and (extra == 'extra-26-matflow-provisioning-locks-defdap' or extra == 'extra-26-matflow-provisioning-locks-formable') or extra == 'extra-26-matflow-provisioning-locks-defdap' and extra == 'extra-26-matflow-provisioning-locks-formable'" },
-    { name = "vtk", marker = "extra == 'extra-26-matflow-provisioning-locks-damask-a3' or extra == 'extra-26-matflow-provisioning-locks-damask-3-1-0' and (extra == 'extra-26-matflow-provisioning-locks-damask-a7' or extra == 'extra-26-matflow-provisioning-locks-defdap' or extra == 'extra-26-matflow-provisioning-locks-formable') or extra == 'extra-26-matflow-provisioning-locks-damask-a7' and (extra == 'extra-26-matflow-provisioning-locks-defdap' or extra == 'extra-26-matflow-provisioning-locks-formable') or extra == 'extra-26-matflow-provisioning-locks-defdap' and extra == 'extra-26-matflow-provisioning-locks-formable'" },
+    { name = "h5py", marker = "extra == 'extra-26-matflow-provisioning-locks-damask-a3' or extra == 'extra-26-matflow-provisioning-locks-damask-3-1-0' and (extra == 'extra-26-matflow-provisioning-locks-damask-a7' or extra == 'extra-26-matflow-provisioning-locks-defdap' or extra == 'extra-26-matflow-provisioning-locks-formable' or extra == 'extra-26-matflow-provisioning-locks-gmsh' or extra == 'extra-26-matflow-provisioning-locks-moose-processing') or extra == 'extra-26-matflow-provisioning-locks-damask-a7' and (extra == 'extra-26-matflow-provisioning-locks-defdap' or extra == 'extra-26-matflow-provisioning-locks-formable' or extra == 'extra-26-matflow-provisioning-locks-gmsh' or extra == 'extra-26-matflow-provisioning-locks-moose-processing') or extra == 'extra-26-matflow-provisioning-locks-defdap' and (extra == 'extra-26-matflow-provisioning-locks-formable' or extra == 'extra-26-matflow-provisioning-locks-gmsh' or extra == 'extra-26-matflow-provisioning-locks-moose-processing') or extra == 'extra-26-matflow-provisioning-locks-formable' and (extra == 'extra-26-matflow-provisioning-locks-gmsh' or extra == 'extra-26-matflow-provisioning-locks-moose-processing') or extra == 'extra-26-matflow-provisioning-locks-gmsh' and extra == 'extra-26-matflow-provisioning-locks-moose-processing'" },
+    { name = "matplotlib", marker = "extra == 'extra-26-matflow-provisioning-locks-damask-a3' or extra == 'extra-26-matflow-provisioning-locks-damask-3-1-0' and (extra == 'extra-26-matflow-provisioning-locks-damask-a7' or extra == 'extra-26-matflow-provisioning-locks-defdap' or extra == 'extra-26-matflow-provisioning-locks-formable' or extra == 'extra-26-matflow-provisioning-locks-gmsh' or extra == 'extra-26-matflow-provisioning-locks-moose-processing') or extra == 'extra-26-matflow-provisioning-locks-damask-a7' and (extra == 'extra-26-matflow-provisioning-locks-defdap' or extra == 'extra-26-matflow-provisioning-locks-formable' or extra == 'extra-26-matflow-provisioning-locks-gmsh' or extra == 'extra-26-matflow-provisioning-locks-moose-processing') or extra == 'extra-26-matflow-provisioning-locks-defdap' and (extra == 'extra-26-matflow-provisioning-locks-formable' or extra == 'extra-26-matflow-provisioning-locks-gmsh' or extra == 'extra-26-matflow-provisioning-locks-moose-processing') or extra == 'extra-26-matflow-provisioning-locks-formable' and (extra == 'extra-26-matflow-provisioning-locks-gmsh' or extra == 'extra-26-matflow-provisioning-locks-moose-processing') or extra == 'extra-26-matflow-provisioning-locks-gmsh' and extra == 'extra-26-matflow-provisioning-locks-moose-processing'" },
+    { name = "pandas", version = "3.0.6", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-26-matflow-provisioning-locks-damask-a3' or extra == 'extra-26-matflow-provisioning-locks-damask-3-1-0' and (extra == 'extra-26-matflow-provisioning-locks-damask-a7' or extra == 'extra-26-matflow-provisioning-locks-defdap' or extra == 'extra-26-matflow-provisioning-locks-formable' or extra == 'extra-26-matflow-provisioning-locks-gmsh' or extra == 'extra-26-matflow-provisioning-locks-moose-processing') or extra == 'extra-26-matflow-provisioning-locks-damask-a7' and (extra == 'extra-26-matflow-provisioning-locks-defdap' or extra == 'extra-26-matflow-provisioning-locks-formable' or extra == 'extra-26-matflow-provisioning-locks-gmsh' or extra == 'extra-26-matflow-provisioning-locks-moose-processing') or extra == 'extra-26-matflow-provisioning-locks-defdap' and (extra == 'extra-26-matflow-provisioning-locks-formable' or extra == 'extra-26-matflow-provisioning-locks-gmsh' or extra == 'extra-26-matflow-provisioning-locks-moose-processing') or extra == 'extra-26-matflow-provisioning-locks-formable' and (extra == 'extra-26-matflow-provisioning-locks-gmsh' or extra == 'extra-26-matflow-provisioning-locks-moose-processing') or extra == 'extra-26-matflow-provisioning-locks-gmsh' and extra == 'extra-26-matflow-provisioning-locks-moose-processing'" },
+    { name = "pyaml", marker = "extra == 'extra-26-matflow-provisioning-locks-damask-a3' or extra == 'extra-26-matflow-provisioning-locks-damask-3-1-0' and (extra == 'extra-26-matflow-provisioning-locks-damask-a7' or extra == 'extra-26-matflow-provisioning-locks-defdap' or extra == 'extra-26-matflow-provisioning-locks-formable' or extra == 'extra-26-matflow-provisioning-locks-gmsh' or extra == 'extra-26-matflow-provisioning-locks-moose-processing') or extra == 'extra-26-matflow-provisioning-locks-damask-a7' and (extra == 'extra-26-matflow-provisioning-locks-defdap' or extra == 'extra-26-matflow-provisioning-locks-formable' or extra == 'extra-26-matflow-provisioning-locks-gmsh' or extra == 'extra-26-matflow-provisioning-locks-moose-processing') or extra == 'extra-26-matflow-provisioning-locks-defdap' and (extra == 'extra-26-matflow-provisioning-locks-formable' or extra == 'extra-26-matflow-provisioning-locks-gmsh' or extra == 'extra-26-matflow-provisioning-locks-moose-processing') or extra == 'extra-26-matflow-provisioning-locks-formable' and (extra == 'extra-26-matflow-provisioning-locks-gmsh' or extra == 'extra-26-matflow-provisioning-locks-moose-processing') or extra == 'extra-26-matflow-provisioning-locks-gmsh' and extra == 'extra-26-matflow-provisioning-locks-moose-processing'" },
+    { name = "scipy", marker = "extra == 'extra-26-matflow-provisioning-locks-damask-a3' or extra == 'extra-26-matflow-provisioning-locks-damask-3-1-0' and (extra == 'extra-26-matflow-provisioning-locks-damask-a7' or extra == 'extra-26-matflow-provisioning-locks-defdap' or extra == 'extra-26-matflow-provisioning-locks-formable' or extra == 'extra-26-matflow-provisioning-locks-gmsh' or extra == 'extra-26-matflow-provisioning-locks-moose-processing') or extra == 'extra-26-matflow-provisioning-locks-damask-a7' and (extra == 'extra-26-matflow-provisioning-locks-defdap' or extra == 'extra-26-matflow-provisioning-locks-formable' or extra == 'extra-26-matflow-provisioning-locks-gmsh' or extra == 'extra-26-matflow-provisioning-locks-moose-processing') or extra == 'extra-26-matflow-provisioning-locks-defdap' and (extra == 'extra-26-matflow-provisioning-locks-formable' or extra == 'extra-26-matflow-provisioning-locks-gmsh' or extra == 'extra-26-matflow-provisioning-locks-moose-processing') or extra == 'extra-26-matflow-provisioning-locks-formable' and (extra == 'extra-26-matflow-provisioning-locks-gmsh' or extra == 'extra-26-matflow-provisioning-locks-moose-processing') or extra == 'extra-26-matflow-provisioning-locks-gmsh' and extra == 'extra-26-matflow-provisioning-locks-moose-processing'" },
+    { name = "vtk", marker = "extra == 'extra-26-matflow-provisioning-locks-damask-a3' or extra == 'extra-26-matflow-provisioning-locks-damask-3-1-0' and (extra == 'extra-26-matflow-provisioning-locks-damask-a7' or extra == 'extra-26-matflow-provisioning-locks-defdap' or extra == 'extra-26-matflow-provisioning-locks-formable' or extra == 'extra-26-matflow-provisioning-locks-gmsh' or extra == 'extra-26-matflow-provisioning-locks-moose-processing') or extra == 'extra-26-matflow-provisioning-locks-damask-a7' and (extra == 'extra-26-matflow-provisioning-locks-defdap' or extra == 'extra-26-matflow-provisioning-locks-formable' or extra == 'extra-26-matflow-provisioning-locks-gmsh' or extra == 'extra-26-matflow-provisioning-locks-moose-processing') or extra == 'extra-26-matflow-provisioning-locks-defdap' and (extra == 'extra-26-matflow-provisioning-locks-formable' or extra == 'extra-26-matflow-provisioning-locks-gmsh' or extra == 'extra-26-matflow-provisioning-locks-moose-processing') or extra == 'extra-26-matflow-provisioning-locks-formable' and (extra == 'extra-26-matflow-provisioning-locks-gmsh' or extra == 'extra-26-matflow-provisioning-locks-moose-processing') or extra == 'extra-26-matflow-provisioning-locks-gmsh' and extra == 'extra-26-matflow-provisioning-locks-moose-processing'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/98/0e/c06b7cb89814093833e2dce7dc9863419ff82b1169906c5a35d27adac82f/damask-3.0.0a3.post2.tar.gz", hash = "sha256:4f16234162f1b67270f152389e984e0e4eb421cb81063c3dfe7dbe28cb32a884", size = 78349, upload-time = "2021-04-22T10:22:28.869Z" }
 wheels = [
@@ -500,13 +519,13 @@ resolution-markers = [
     "sys_platform != 'emscripten' and sys_platform != 'win32'",
 ]
 dependencies = [
-    { name = "h5py", marker = "extra == 'extra-26-matflow-provisioning-locks-damask-a7' or extra == 'extra-26-matflow-provisioning-locks-damask-3-1-0' and (extra == 'extra-26-matflow-provisioning-locks-damask-a3' or extra == 'extra-26-matflow-provisioning-locks-defdap' or extra == 'extra-26-matflow-provisioning-locks-formable') or extra == 'extra-26-matflow-provisioning-locks-damask-a3' and (extra == 'extra-26-matflow-provisioning-locks-defdap' or extra == 'extra-26-matflow-provisioning-locks-formable') or extra == 'extra-26-matflow-provisioning-locks-defdap' and extra == 'extra-26-matflow-provisioning-locks-formable'" },
-    { name = "matplotlib", marker = "extra == 'extra-26-matflow-provisioning-locks-damask-a7' or extra == 'extra-26-matflow-provisioning-locks-damask-3-1-0' and (extra == 'extra-26-matflow-provisioning-locks-damask-a3' or extra == 'extra-26-matflow-provisioning-locks-defdap' or extra == 'extra-26-matflow-provisioning-locks-formable') or extra == 'extra-26-matflow-provisioning-locks-damask-a3' and (extra == 'extra-26-matflow-provisioning-locks-defdap' or extra == 'extra-26-matflow-provisioning-locks-formable') or extra == 'extra-26-matflow-provisioning-locks-defdap' and extra == 'extra-26-matflow-provisioning-locks-formable'" },
-    { name = "numpy", marker = "extra == 'extra-26-matflow-provisioning-locks-damask-a7' or extra == 'extra-26-matflow-provisioning-locks-damask-3-1-0' and (extra == 'extra-26-matflow-provisioning-locks-damask-a3' or extra == 'extra-26-matflow-provisioning-locks-defdap' or extra == 'extra-26-matflow-provisioning-locks-formable') or extra == 'extra-26-matflow-provisioning-locks-damask-a3' and (extra == 'extra-26-matflow-provisioning-locks-defdap' or extra == 'extra-26-matflow-provisioning-locks-formable') or extra == 'extra-26-matflow-provisioning-locks-defdap' and extra == 'extra-26-matflow-provisioning-locks-formable'" },
-    { name = "pandas", version = "3.0.6", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-26-matflow-provisioning-locks-damask-a7' or extra == 'extra-26-matflow-provisioning-locks-damask-3-1-0' and (extra == 'extra-26-matflow-provisioning-locks-damask-a3' or extra == 'extra-26-matflow-provisioning-locks-defdap' or extra == 'extra-26-matflow-provisioning-locks-formable') or extra == 'extra-26-matflow-provisioning-locks-damask-a3' and (extra == 'extra-26-matflow-provisioning-locks-defdap' or extra == 'extra-26-matflow-provisioning-locks-formable') or extra == 'extra-26-matflow-provisioning-locks-defdap' and extra == 'extra-26-matflow-provisioning-locks-formable'" },
-    { name = "pyyaml", marker = "extra == 'extra-26-matflow-provisioning-locks-damask-a7' or extra == 'extra-26-matflow-provisioning-locks-damask-3-1-0' and (extra == 'extra-26-matflow-provisioning-locks-damask-a3' or extra == 'extra-26-matflow-provisioning-locks-defdap' or extra == 'extra-26-matflow-provisioning-locks-formable') or extra == 'extra-26-matflow-provisioning-locks-damask-a3' and (extra == 'extra-26-matflow-provisioning-locks-defdap' or extra == 'extra-26-matflow-provisioning-locks-formable') or extra == 'extra-26-matflow-provisioning-locks-defdap' and extra == 'extra-26-matflow-provisioning-locks-formable'" },
-    { name = "scipy", marker = "extra == 'extra-26-matflow-provisioning-locks-damask-a7' or extra == 'extra-26-matflow-provisioning-locks-damask-3-1-0' and (extra == 'extra-26-matflow-provisioning-locks-damask-a3' or extra == 'extra-26-matflow-provisioning-locks-defdap' or extra == 'extra-26-matflow-provisioning-locks-formable') or extra == 'extra-26-matflow-provisioning-locks-damask-a3' and (extra == 'extra-26-matflow-provisioning-locks-defdap' or extra == 'extra-26-matflow-provisioning-locks-formable') or extra == 'extra-26-matflow-provisioning-locks-defdap' and extra == 'extra-26-matflow-provisioning-locks-formable'" },
-    { name = "vtk", marker = "extra == 'extra-26-matflow-provisioning-locks-damask-a7' or extra == 'extra-26-matflow-provisioning-locks-damask-3-1-0' and (extra == 'extra-26-matflow-provisioning-locks-damask-a3' or extra == 'extra-26-matflow-provisioning-locks-defdap' or extra == 'extra-26-matflow-provisioning-locks-formable') or extra == 'extra-26-matflow-provisioning-locks-damask-a3' and (extra == 'extra-26-matflow-provisioning-locks-defdap' or extra == 'extra-26-matflow-provisioning-locks-formable') or extra == 'extra-26-matflow-provisioning-locks-defdap' and extra == 'extra-26-matflow-provisioning-locks-formable'" },
+    { name = "h5py", marker = "extra == 'extra-26-matflow-provisioning-locks-damask-a7' or extra == 'extra-26-matflow-provisioning-locks-damask-3-1-0' and (extra == 'extra-26-matflow-provisioning-locks-damask-a3' or extra == 'extra-26-matflow-provisioning-locks-defdap' or extra == 'extra-26-matflow-provisioning-locks-formable' or extra == 'extra-26-matflow-provisioning-locks-gmsh' or extra == 'extra-26-matflow-provisioning-locks-moose-processing') or extra == 'extra-26-matflow-provisioning-locks-damask-a3' and (extra == 'extra-26-matflow-provisioning-locks-defdap' or extra == 'extra-26-matflow-provisioning-locks-formable' or extra == 'extra-26-matflow-provisioning-locks-gmsh' or extra == 'extra-26-matflow-provisioning-locks-moose-processing') or extra == 'extra-26-matflow-provisioning-locks-defdap' and (extra == 'extra-26-matflow-provisioning-locks-formable' or extra == 'extra-26-matflow-provisioning-locks-gmsh' or extra == 'extra-26-matflow-provisioning-locks-moose-processing') or extra == 'extra-26-matflow-provisioning-locks-formable' and (extra == 'extra-26-matflow-provisioning-locks-gmsh' or extra == 'extra-26-matflow-provisioning-locks-moose-processing') or extra == 'extra-26-matflow-provisioning-locks-gmsh' and extra == 'extra-26-matflow-provisioning-locks-moose-processing'" },
+    { name = "matplotlib", marker = "extra == 'extra-26-matflow-provisioning-locks-damask-a7' or extra == 'extra-26-matflow-provisioning-locks-damask-3-1-0' and (extra == 'extra-26-matflow-provisioning-locks-damask-a3' or extra == 'extra-26-matflow-provisioning-locks-defdap' or extra == 'extra-26-matflow-provisioning-locks-formable' or extra == 'extra-26-matflow-provisioning-locks-gmsh' or extra == 'extra-26-matflow-provisioning-locks-moose-processing') or extra == 'extra-26-matflow-provisioning-locks-damask-a3' and (extra == 'extra-26-matflow-provisioning-locks-defdap' or extra == 'extra-26-matflow-provisioning-locks-formable' or extra == 'extra-26-matflow-provisioning-locks-gmsh' or extra == 'extra-26-matflow-provisioning-locks-moose-processing') or extra == 'extra-26-matflow-provisioning-locks-defdap' and (extra == 'extra-26-matflow-provisioning-locks-formable' or extra == 'extra-26-matflow-provisioning-locks-gmsh' or extra == 'extra-26-matflow-provisioning-locks-moose-processing') or extra == 'extra-26-matflow-provisioning-locks-formable' and (extra == 'extra-26-matflow-provisioning-locks-gmsh' or extra == 'extra-26-matflow-provisioning-locks-moose-processing') or extra == 'extra-26-matflow-provisioning-locks-gmsh' and extra == 'extra-26-matflow-provisioning-locks-moose-processing'" },
+    { name = "numpy", marker = "extra == 'extra-26-matflow-provisioning-locks-damask-a7' or extra == 'extra-26-matflow-provisioning-locks-damask-3-1-0' and (extra == 'extra-26-matflow-provisioning-locks-damask-a3' or extra == 'extra-26-matflow-provisioning-locks-defdap' or extra == 'extra-26-matflow-provisioning-locks-formable' or extra == 'extra-26-matflow-provisioning-locks-gmsh' or extra == 'extra-26-matflow-provisioning-locks-moose-processing') or extra == 'extra-26-matflow-provisioning-locks-damask-a3' and (extra == 'extra-26-matflow-provisioning-locks-defdap' or extra == 'extra-26-matflow-provisioning-locks-formable' or extra == 'extra-26-matflow-provisioning-locks-gmsh' or extra == 'extra-26-matflow-provisioning-locks-moose-processing') or extra == 'extra-26-matflow-provisioning-locks-defdap' and (extra == 'extra-26-matflow-provisioning-locks-formable' or extra == 'extra-26-matflow-provisioning-locks-gmsh' or extra == 'extra-26-matflow-provisioning-locks-moose-processing') or extra == 'extra-26-matflow-provisioning-locks-formable' and (extra == 'extra-26-matflow-provisioning-locks-gmsh' or extra == 'extra-26-matflow-provisioning-locks-moose-processing') or extra == 'extra-26-matflow-provisioning-locks-gmsh' and extra == 'extra-26-matflow-provisioning-locks-moose-processing'" },
+    { name = "pandas", version = "3.0.6", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-26-matflow-provisioning-locks-damask-a7' or extra == 'extra-26-matflow-provisioning-locks-damask-3-1-0' and (extra == 'extra-26-matflow-provisioning-locks-damask-a3' or extra == 'extra-26-matflow-provisioning-locks-defdap' or extra == 'extra-26-matflow-provisioning-locks-formable' or extra == 'extra-26-matflow-provisioning-locks-gmsh' or extra == 'extra-26-matflow-provisioning-locks-moose-processing') or extra == 'extra-26-matflow-provisioning-locks-damask-a3' and (extra == 'extra-26-matflow-provisioning-locks-defdap' or extra == 'extra-26-matflow-provisioning-locks-formable' or extra == 'extra-26-matflow-provisioning-locks-gmsh' or extra == 'extra-26-matflow-provisioning-locks-moose-processing') or extra == 'extra-26-matflow-provisioning-locks-defdap' and (extra == 'extra-26-matflow-provisioning-locks-formable' or extra == 'extra-26-matflow-provisioning-locks-gmsh' or extra == 'extra-26-matflow-provisioning-locks-moose-processing') or extra == 'extra-26-matflow-provisioning-locks-formable' and (extra == 'extra-26-matflow-provisioning-locks-gmsh' or extra == 'extra-26-matflow-provisioning-locks-moose-processing') or extra == 'extra-26-matflow-provisioning-locks-gmsh' and extra == 'extra-26-matflow-provisioning-locks-moose-processing'" },
+    { name = "pyyaml", marker = "extra == 'extra-26-matflow-provisioning-locks-damask-a7' or extra == 'extra-26-matflow-provisioning-locks-damask-3-1-0' and (extra == 'extra-26-matflow-provisioning-locks-damask-a3' or extra == 'extra-26-matflow-provisioning-locks-defdap' or extra == 'extra-26-matflow-provisioning-locks-formable' or extra == 'extra-26-matflow-provisioning-locks-gmsh' or extra == 'extra-26-matflow-provisioning-locks-moose-processing') or extra == 'extra-26-matflow-provisioning-locks-damask-a3' and (extra == 'extra-26-matflow-provisioning-locks-defdap' or extra == 'extra-26-matflow-provisioning-locks-formable' or extra == 'extra-26-matflow-provisioning-locks-gmsh' or extra == 'extra-26-matflow-provisioning-locks-moose-processing') or extra == 'extra-26-matflow-provisioning-locks-defdap' and (extra == 'extra-26-matflow-provisioning-locks-formable' or extra == 'extra-26-matflow-provisioning-locks-gmsh' or extra == 'extra-26-matflow-provisioning-locks-moose-processing') or extra == 'extra-26-matflow-provisioning-locks-formable' and (extra == 'extra-26-matflow-provisioning-locks-gmsh' or extra == 'extra-26-matflow-provisioning-locks-moose-processing') or extra == 'extra-26-matflow-provisioning-locks-gmsh' and extra == 'extra-26-matflow-provisioning-locks-moose-processing'" },
+    { name = "scipy", marker = "extra == 'extra-26-matflow-provisioning-locks-damask-a7' or extra == 'extra-26-matflow-provisioning-locks-damask-3-1-0' and (extra == 'extra-26-matflow-provisioning-locks-damask-a3' or extra == 'extra-26-matflow-provisioning-locks-defdap' or extra == 'extra-26-matflow-provisioning-locks-formable' or extra == 'extra-26-matflow-provisioning-locks-gmsh' or extra == 'extra-26-matflow-provisioning-locks-moose-processing') or extra == 'extra-26-matflow-provisioning-locks-damask-a3' and (extra == 'extra-26-matflow-provisioning-locks-defdap' or extra == 'extra-26-matflow-provisioning-locks-formable' or extra == 'extra-26-matflow-provisioning-locks-gmsh' or extra == 'extra-26-matflow-provisioning-locks-moose-processing') or extra == 'extra-26-matflow-provisioning-locks-defdap' and (extra == 'extra-26-matflow-provisioning-locks-formable' or extra == 'extra-26-matflow-provisioning-locks-gmsh' or extra == 'extra-26-matflow-provisioning-locks-moose-processing') or extra == 'extra-26-matflow-provisioning-locks-formable' and (extra == 'extra-26-matflow-provisioning-locks-gmsh' or extra == 'extra-26-matflow-provisioning-locks-moose-processing') or extra == 'extra-26-matflow-provisioning-locks-gmsh' and extra == 'extra-26-matflow-provisioning-locks-moose-processing'" },
+    { name = "vtk", marker = "extra == 'extra-26-matflow-provisioning-locks-damask-a7' or extra == 'extra-26-matflow-provisioning-locks-damask-3-1-0' and (extra == 'extra-26-matflow-provisioning-locks-damask-a3' or extra == 'extra-26-matflow-provisioning-locks-defdap' or extra == 'extra-26-matflow-provisioning-locks-formable' or extra == 'extra-26-matflow-provisioning-locks-gmsh' or extra == 'extra-26-matflow-provisioning-locks-moose-processing') or extra == 'extra-26-matflow-provisioning-locks-damask-a3' and (extra == 'extra-26-matflow-provisioning-locks-defdap' or extra == 'extra-26-matflow-provisioning-locks-formable' or extra == 'extra-26-matflow-provisioning-locks-gmsh' or extra == 'extra-26-matflow-provisioning-locks-moose-processing') or extra == 'extra-26-matflow-provisioning-locks-defdap' and (extra == 'extra-26-matflow-provisioning-locks-formable' or extra == 'extra-26-matflow-provisioning-locks-gmsh' or extra == 'extra-26-matflow-provisioning-locks-moose-processing') or extra == 'extra-26-matflow-provisioning-locks-formable' and (extra == 'extra-26-matflow-provisioning-locks-gmsh' or extra == 'extra-26-matflow-provisioning-locks-moose-processing') or extra == 'extra-26-matflow-provisioning-locks-gmsh' and extra == 'extra-26-matflow-provisioning-locks-moose-processing'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/2e/ba/836afcbc51e832a4f1c1f763685389492c7529bd2bac5a8ed0029d01fb61/damask-3.0.0a7.post0.tar.gz", hash = "sha256:9087eea350593cf0eaad612bd050ded8aa5207cc4541d7d0c45bba67cd1437fa", size = 94256, upload-time = "2022-10-12T06:41:11.459Z" }
 wheels = [
@@ -541,8 +560,8 @@ resolution-markers = [
     "sys_platform != 'emscripten' and sys_platform != 'win32'",
 ]
 dependencies = [
-    { name = "damask", version = "3.0.0a3.post2", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-26-matflow-provisioning-locks-damask-a3' or extra == 'extra-26-matflow-provisioning-locks-damask-3-1-0' and (extra == 'extra-26-matflow-provisioning-locks-damask-a7' or extra == 'extra-26-matflow-provisioning-locks-defdap' or extra == 'extra-26-matflow-provisioning-locks-formable') or extra == 'extra-26-matflow-provisioning-locks-damask-a7' and (extra == 'extra-26-matflow-provisioning-locks-defdap' or extra == 'extra-26-matflow-provisioning-locks-formable') or extra == 'extra-26-matflow-provisioning-locks-defdap' and extra == 'extra-26-matflow-provisioning-locks-formable'" },
-    { name = "damask", version = "3.0.0a7.post0", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-26-matflow-provisioning-locks-damask-a7' or extra == 'extra-26-matflow-provisioning-locks-damask-3-1-0' and (extra == 'extra-26-matflow-provisioning-locks-damask-a3' or extra == 'extra-26-matflow-provisioning-locks-defdap' or extra == 'extra-26-matflow-provisioning-locks-formable') or extra == 'extra-26-matflow-provisioning-locks-damask-a3' and (extra == 'extra-26-matflow-provisioning-locks-defdap' or extra == 'extra-26-matflow-provisioning-locks-formable') or extra == 'extra-26-matflow-provisioning-locks-defdap' and extra == 'extra-26-matflow-provisioning-locks-formable'" },
+    { name = "damask", version = "3.0.0a3.post2", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-26-matflow-provisioning-locks-damask-a3' or extra == 'extra-26-matflow-provisioning-locks-damask-3-1-0' and (extra == 'extra-26-matflow-provisioning-locks-damask-a7' or extra == 'extra-26-matflow-provisioning-locks-defdap' or extra == 'extra-26-matflow-provisioning-locks-formable' or extra == 'extra-26-matflow-provisioning-locks-gmsh' or extra == 'extra-26-matflow-provisioning-locks-moose-processing') or extra == 'extra-26-matflow-provisioning-locks-damask-a7' and (extra == 'extra-26-matflow-provisioning-locks-defdap' or extra == 'extra-26-matflow-provisioning-locks-formable' or extra == 'extra-26-matflow-provisioning-locks-gmsh' or extra == 'extra-26-matflow-provisioning-locks-moose-processing') or extra == 'extra-26-matflow-provisioning-locks-defdap' and (extra == 'extra-26-matflow-provisioning-locks-formable' or extra == 'extra-26-matflow-provisioning-locks-gmsh' or extra == 'extra-26-matflow-provisioning-locks-moose-processing') or extra == 'extra-26-matflow-provisioning-locks-formable' and (extra == 'extra-26-matflow-provisioning-locks-gmsh' or extra == 'extra-26-matflow-provisioning-locks-moose-processing') or extra == 'extra-26-matflow-provisioning-locks-gmsh' and extra == 'extra-26-matflow-provisioning-locks-moose-processing'" },
+    { name = "damask", version = "3.0.0a7.post0", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-26-matflow-provisioning-locks-damask-a7' or extra == 'extra-26-matflow-provisioning-locks-damask-3-1-0' and (extra == 'extra-26-matflow-provisioning-locks-damask-a3' or extra == 'extra-26-matflow-provisioning-locks-defdap' or extra == 'extra-26-matflow-provisioning-locks-formable' or extra == 'extra-26-matflow-provisioning-locks-gmsh' or extra == 'extra-26-matflow-provisioning-locks-moose-processing') or extra == 'extra-26-matflow-provisioning-locks-damask-a3' and (extra == 'extra-26-matflow-provisioning-locks-defdap' or extra == 'extra-26-matflow-provisioning-locks-formable' or extra == 'extra-26-matflow-provisioning-locks-gmsh' or extra == 'extra-26-matflow-provisioning-locks-moose-processing') or extra == 'extra-26-matflow-provisioning-locks-defdap' and (extra == 'extra-26-matflow-provisioning-locks-formable' or extra == 'extra-26-matflow-provisioning-locks-gmsh' or extra == 'extra-26-matflow-provisioning-locks-moose-processing') or extra == 'extra-26-matflow-provisioning-locks-formable' and (extra == 'extra-26-matflow-provisioning-locks-gmsh' or extra == 'extra-26-matflow-provisioning-locks-moose-processing') or extra == 'extra-26-matflow-provisioning-locks-gmsh' and extra == 'extra-26-matflow-provisioning-locks-moose-processing'" },
     { name = "h5py" },
     { name = "numpy" },
     { name = "pandas", version = "3.0.6", source = { registry = "https://pypi.org/simple" } },
@@ -611,6 +630,15 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/0f/d5/c66da9b79e5bdb124974bfe172b4daf3c984ebd9c2a06e2b8a4dc7331c72/defusedxml-0.7.1.tar.gz", hash = "sha256:1bb3032db185915b62d7c6209c5a8792be6a32ab2fedacc84e01b52c51aa3e69", size = 75520, upload-time = "2021-03-08T10:59:26.269Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/07/6c/aa3f2f849e01cb6a001cd8554a88d4c77c5c1a31c95bdf1cf9301e6d9ef4/defusedxml-0.7.1-py2.py3-none-any.whl", hash = "sha256:a352e7e428770286cc899e2542b6cdaedb2b4953ff269a210103ec58f6198a61", size = 25604, upload-time = "2021-03-08T10:59:24.45Z" },
+]
+
+[[package]]
+name = "docstring-parser"
+version = "0.18.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/e0/4d/f332313098c1de1b2d2ff91cf2674415cc7cddab2ca1b01ae29774bd5fdf/docstring_parser-0.18.0.tar.gz", hash = "sha256:292510982205c12b1248696f44959db3cdd1740237a968ea1e2e7a900eeb2015", size = 29341, upload-time = "2026-04-14T04:09:19.867Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/a7/5f/ed01f9a3cdffbd5a008556fc7b2a08ddb1cc6ace7effa7340604b1d16699/docstring_parser-0.18.0-py3-none-any.whl", hash = "sha256:b3fcbed555c47d8479be0796ef7e19c2670d428d72e96da63f3a40122860374b", size = 22484, upload-time = "2026-04-14T04:09:18.638Z" },
 ]
 
 [[package]]
@@ -721,6 +749,17 @@ wheels = [
 ]
 
 [[package]]
+name = "gmsh"
+version = "4.15.2"
+source = { registry = "https://pypi.org/simple" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/19/a6/f3f74f53234c812ffa0191ce2aceb0811ea82bdf12867a73bebb03f28f7a/gmsh-4.15.2-py2.py3-none-macosx_10_15_x86_64.whl", hash = "sha256:9f5a97b6633e40be331cb777ab571cef96e6ff5979bb7b20aad2438724ca417b", size = 40171095, upload-time = "2026-03-24T19:33:46.37Z" },
+    { url = "https://files.pythonhosted.org/packages/3d/b4/0d25938ad62ea4db6bcbdecbc77c72d05d8a6a679abe4addcd86167ffd77/gmsh-4.15.2-py2.py3-none-macosx_12_0_arm64.whl", hash = "sha256:f6649b3e59f49272e7ee8ab282ecb4d1a6e0d627e86cf3e3b1a83fd07417e4f8", size = 36427761, upload-time = "2026-03-24T19:33:51.161Z" },
+    { url = "https://files.pythonhosted.org/packages/ab/d4/336becb1488ac4fbab205043987128839c8c62d54e2036b7e887bd009040/gmsh-4.15.2-py2.py3-none-manylinux_2_24_x86_64.whl", hash = "sha256:4076a948ce22625330d1413d4982e22b5c69fc2f0f7951f5df64c778cf54108c", size = 40006930, upload-time = "2026-03-24T19:33:55.549Z" },
+    { url = "https://files.pythonhosted.org/packages/78/e9/63c763c0d75544680800651d5ea8c7c3203ae4b5e054706f19a54021a7fb/gmsh-4.15.2-py2.py3-none-win_amd64.whl", hash = "sha256:7b36083bb410fa27c5d0e052929d1a9844a5b09169d66017b72b41aabd49d711", size = 42235999, upload-time = "2026-03-24T19:34:00.529Z" },
+]
+
+[[package]]
 name = "h11"
 version = "0.16.0"
 source = { registry = "https://pypi.org/simple" }
@@ -746,44 +785,6 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/51/d7/ab693274f1bd7e8c5f9fdd6c7003a88d59bedeaf8752716a55f532924fbb/h5py-3.16.0-cp312-cp312-musllinux_1_2_x86_64.whl", hash = "sha256:2b2c02b0a160faed5fb33f1ba8a264a37ee240b22e049ecc827345d0d9043074", size = 5419216, upload-time = "2026-03-06T13:48:13.322Z" },
     { url = "https://files.pythonhosted.org/packages/03/c1/0976b235cf29ead553e22f2fb6385a8252b533715e00d0ae52ed7b900582/h5py-3.16.0-cp312-cp312-win_amd64.whl", hash = "sha256:96b422019a1c8975c2d5dadcf61d4ba6f01c31f92bbde6e4649607885fe502d6", size = 3182868, upload-time = "2026-03-06T13:48:15.759Z" },
     { url = "https://files.pythonhosted.org/packages/14/d9/866b7e570b39070f92d47b0ff1800f0f8239b6f9e45f02363d7112336c1f/h5py-3.16.0-cp312-cp312-win_arm64.whl", hash = "sha256:39c2838fb1e8d97bcf1755e60ad1f3dd76a7b2a475928dc321672752678b96db", size = 2653286, upload-time = "2026-03-06T13:48:17.279Z" },
-]
-
-[[package]]
-name = "hpcflow"
-version = "0.5.0"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "aiohttp" },
-    { name = "click" },
-    { name = "colorama" },
-    { name = "fsspec" },
-    { name = "h5py" },
-    { name = "ipywidgets" },
-    { name = "jinja2" },
-    { name = "msgpack" },
-    { name = "numcodecs" },
-    { name = "numpy" },
-    { name = "paramiko" },
-    { name = "platformdirs" },
-    { name = "psutil" },
-    { name = "pyzmq" },
-    { name = "requests" },
-    { name = "reretry" },
-    { name = "rich" },
-    { name = "ruamel-yaml" },
-    { name = "scipy" },
-    { name = "termcolor" },
-    { name = "typing-extensions" },
-    { name = "tzdata" },
-    { name = "tzlocal" },
-    { name = "valida" },
-    { name = "watchdog" },
-    { name = "zarr" },
-    { name = "zstandard" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/41/2e/3beee3872cb593fbced6e4e65e322e9825f84906096d533ede077440c577/hpcflow-0.5.0.tar.gz", hash = "sha256:9b8df5b2e71520df39ef2e46e44faf9e41cef5f8c1d5d5807de0e97f56b2506c", size = 846205, upload-time = "2026-12-09T13:30:15.061Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/04/03/8c6e69709b92f3107e2aa55e074ec07d03b1e702c6d6f53c59bee8a818ab/hpcflow-0.5.0-py3-none-any.whl", hash = "sha256:a9d16f3965647c69e41bbdad75de5364075bcb4dfce54ba9b88d6250cf5cca37", size = 1007711, upload-time = "2026-12-09T13:30:13.749Z" },
 ]
 
 [[package]]
@@ -1071,7 +1072,7 @@ name = "jupyter-events"
 version = "0.12.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "jsonschema", extra = ["format-nongpl"], marker = "extra == 'extra-26-matflow-provisioning-locks-formable' or extra == 'extra-26-matflow-provisioning-locks-damask-3-1-0' and (extra == 'extra-26-matflow-provisioning-locks-damask-a3' or extra == 'extra-26-matflow-provisioning-locks-damask-a7' or extra == 'extra-26-matflow-provisioning-locks-defdap') or extra == 'extra-26-matflow-provisioning-locks-damask-a3' and (extra == 'extra-26-matflow-provisioning-locks-damask-a7' or extra == 'extra-26-matflow-provisioning-locks-defdap') or extra == 'extra-26-matflow-provisioning-locks-damask-a7' and extra == 'extra-26-matflow-provisioning-locks-defdap'" },
+    { name = "jsonschema", extra = ["format-nongpl"], marker = "extra == 'extra-26-matflow-provisioning-locks-formable' or extra == 'extra-26-matflow-provisioning-locks-damask-3-1-0' and (extra == 'extra-26-matflow-provisioning-locks-damask-a3' or extra == 'extra-26-matflow-provisioning-locks-damask-a7' or extra == 'extra-26-matflow-provisioning-locks-defdap' or extra == 'extra-26-matflow-provisioning-locks-gmsh' or extra == 'extra-26-matflow-provisioning-locks-moose-processing') or extra == 'extra-26-matflow-provisioning-locks-damask-a3' and (extra == 'extra-26-matflow-provisioning-locks-damask-a7' or extra == 'extra-26-matflow-provisioning-locks-defdap' or extra == 'extra-26-matflow-provisioning-locks-gmsh' or extra == 'extra-26-matflow-provisioning-locks-moose-processing') or extra == 'extra-26-matflow-provisioning-locks-damask-a7' and (extra == 'extra-26-matflow-provisioning-locks-defdap' or extra == 'extra-26-matflow-provisioning-locks-gmsh' or extra == 'extra-26-matflow-provisioning-locks-moose-processing') or extra == 'extra-26-matflow-provisioning-locks-defdap' and (extra == 'extra-26-matflow-provisioning-locks-gmsh' or extra == 'extra-26-matflow-provisioning-locks-moose-processing') or extra == 'extra-26-matflow-provisioning-locks-gmsh' and extra == 'extra-26-matflow-provisioning-locks-moose-processing'" },
     { name = "packaging" },
     { name = "python-json-logger" },
     { name = "pyyaml" },
@@ -1295,30 +1296,39 @@ wheels = [
 ]
 
 [[package]]
-name = "matflow"
-version = "0.6.0a11"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "hpcflow" },
-    { name = "matplotlib" },
-    { name = "numpy" },
-    { name = "skops" },
-    { name = "typing-extensions" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/f7/95/7998733845a9f35392990ffa90ef4935f3e2f82c1bf30f0f58d36c0e5676/matflow-0.6.0a11.tar.gz", hash = "sha256:5267caeb19b04927bd8ed4b7a5617c030a49b07aa63122cb45c847244e2eaac3", size = 242620, upload-time = "2026-12-09T15:21:41.155Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/a6/4a/b8e9e0286ab706735f4a5610b2ec354ebd34d2123ce5d89b4afb987a8840/matflow-0.6.0a11-py3-none-any.whl", hash = "sha256:a1722bf71fb9729aa5e490d9653ebafc39efb89cb4eaaf164c3e3d9c18401e24", size = 371433, upload-time = "2026-12-09T15:21:39.801Z" },
-]
-
-[[package]]
 name = "matflow-provisioning-locks"
 version = "0.0.0"
 source = { virtual = "." }
 dependencies = [
+    { name = "aiohttp" },
+    { name = "click" },
+    { name = "colorama" },
+    { name = "fsspec" },
     { name = "h5py" },
-    { name = "hpcflow" },
-    { name = "matflow" },
+    { name = "ipywidgets" },
+    { name = "jinja2" },
+    { name = "matplotlib" },
+    { name = "msgpack" },
+    { name = "numcodecs" },
     { name = "numpy" },
+    { name = "paramiko" },
+    { name = "platformdirs" },
+    { name = "psutil" },
+    { name = "pyzmq" },
+    { name = "requests" },
+    { name = "reretry" },
+    { name = "rich" },
+    { name = "ruamel-yaml" },
+    { name = "scipy" },
+    { name = "skops" },
+    { name = "termcolor" },
+    { name = "typing-extensions" },
+    { name = "tzdata" },
+    { name = "tzlocal" },
+    { name = "valida" },
+    { name = "watchdog" },
+    { name = "zarr" },
+    { name = "zstandard" },
 ]
 
 [package.optional-dependencies]
@@ -1340,9 +1350,18 @@ defdap = [
 formable = [
     { name = "formable" },
 ]
+gmsh = [
+    { name = "gmsh" },
+]
+moose-processing = [
+    { name = "pyvista" },
+]
 
 [package.metadata]
 requires-dist = [
+    { name = "aiohttp", specifier = ">=3.13.5,<4.0.0" },
+    { name = "click", specifier = ">=8.3.3,<9.0.0" },
+    { name = "colorama", specifier = ">=0.4.6,<0.5.0" },
     { name = "damask", marker = "extra == 'damask-3-1-0'", specifier = "==3.1.0" },
     { name = "damask", marker = "extra == 'damask-a3'", specifier = "==3.0.0a3.post2" },
     { name = "damask", marker = "extra == 'damask-a7'", specifier = "==3.0.0a7.post0" },
@@ -1351,12 +1370,40 @@ requires-dist = [
     { name = "damask-parse", marker = "extra == 'damask-a7'", specifier = "==0.2.24" },
     { name = "defdap", marker = "extra == 'defdap'", specifier = "==1.3.1" },
     { name = "formable", marker = "extra == 'formable'", specifier = "==0.1.22" },
-    { name = "h5py", specifier = ">=3.16,<4" },
-    { name = "hpcflow", specifier = "==0.5.0" },
-    { name = "matflow", specifier = "==0.6.0a11" },
-    { name = "numpy", specifier = "==1.26.4" },
+    { name = "fsspec", specifier = ">=2026.4.0,<2027.0.0" },
+    { name = "gmsh", marker = "extra == 'gmsh'", specifier = "==4.15.2" },
+    { name = "h5py", specifier = ">=3.16.0,<4.0.0" },
+    { name = "ipywidgets", specifier = ">=8.1.8,<9.0.0" },
+    { name = "jinja2", specifier = ">=3.1.6,<4.0.0" },
+    { name = "matplotlib", specifier = ">=3.7,<4.0" },
+    { name = "msgpack", specifier = ">=1.0.4,<2.0.0" },
+    { name = "numcodecs", marker = "python_full_version < '3.13'", specifier = "==0.12.1" },
+    { name = "numcodecs", marker = "python_full_version >= '3.13'", specifier = ">=0.13.1,<0.14.0" },
+    { name = "numpy", marker = "python_full_version < '3.13'", specifier = ">=1.26.4,<2.0.0" },
+    { name = "numpy", marker = "python_full_version >= '3.13'", specifier = ">=2.2.4,<3.0.0" },
+    { name = "paramiko", specifier = ">=3.2,<6.0" },
+    { name = "platformdirs", specifier = ">=4.9.6,<5.0.0" },
+    { name = "psutil", specifier = ">=5.9.4,<8.0.0" },
+    { name = "pyvista", marker = "extra == 'moose-processing'", specifier = "==0.49.3" },
+    { name = "pyzmq", specifier = ">=26.0.3,<28.0.0" },
+    { name = "requests", specifier = ">=2.33.1,<3.0.0" },
+    { name = "reretry", specifier = ">=0.11.8,<0.12.0" },
+    { name = "rich", specifier = ">=15.0.0,<16.0.0" },
+    { name = "ruamel-yaml", specifier = ">=0.18.17,<0.19.0" },
+    { name = "scipy", marker = "python_full_version < '3.10'", specifier = ">=1.13.1,<2.0.0" },
+    { name = "scipy", marker = "python_full_version >= '3.10'", specifier = ">=1.15.2,<2.0.0" },
+    { name = "skops", specifier = ">=0.13.0,<0.14.0" },
+    { name = "termcolor", specifier = ">=1.1,<4.0" },
+    { name = "tomli", marker = "python_full_version < '3.11'", specifier = ">=2,<3" },
+    { name = "typing-extensions", specifier = ">=4.12.2,<5.0.0" },
+    { name = "tzdata", specifier = ">=2025.2" },
+    { name = "tzlocal", specifier = ">=5.3,<6" },
+    { name = "valida", specifier = ">=0.7.5,<0.8.0" },
+    { name = "watchdog", specifier = ">=6.0.0,<7.0.0" },
+    { name = "zarr", specifier = "==2.17.2" },
+    { name = "zstandard", specifier = ">=0.25.0,<0.26.0" },
 ]
-provides-extras = ["damask-a7", "damask-a3", "damask-3-1-0", "formable", "defdap"]
+provides-extras = ["damask-a7", "damask-a3", "damask-3-1-0", "formable", "defdap", "gmsh", "moose-processing"]
 
 [[package]]
 name = "matplotlib"
@@ -1793,6 +1840,20 @@ wheels = [
 ]
 
 [[package]]
+name = "pooch"
+version = "1.9.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "packaging" },
+    { name = "platformdirs" },
+    { name = "requests" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/83/43/85ef45e8b36c6a48546af7b266592dc32d7f67837a6514d111bced6d7d75/pooch-1.9.0.tar.gz", hash = "sha256:de46729579b9857ffd3e741987a2f6d5e0e03219892c167c6578c0091fb511ed", size = 61788, upload-time = "2026-01-30T19:15:09.649Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/2a/2d/d4bf65e47cea8ff2c794a600c4fd1273a7902f268757c531e0ee9f18aa58/pooch-1.9.0-py3-none-any.whl", hash = "sha256:f265597baa9f760d25ceb29d0beb8186c243d6607b0f60b83ecf14078dbc703b", size = 67175, upload-time = "2026-01-30T19:15:08.36Z" },
+]
+
+[[package]]
 name = "prettytable"
 version = "3.19.0"
 source = { registry = "https://pypi.org/simple" }
@@ -1904,7 +1965,7 @@ name = "pyaml"
 version = "26.7.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "pyyaml", marker = "extra == 'extra-26-matflow-provisioning-locks-damask-a3' or extra == 'extra-26-matflow-provisioning-locks-damask-3-1-0' and (extra == 'extra-26-matflow-provisioning-locks-damask-a7' or extra == 'extra-26-matflow-provisioning-locks-defdap' or extra == 'extra-26-matflow-provisioning-locks-formable') or extra == 'extra-26-matflow-provisioning-locks-damask-a7' and (extra == 'extra-26-matflow-provisioning-locks-defdap' or extra == 'extra-26-matflow-provisioning-locks-formable') or extra == 'extra-26-matflow-provisioning-locks-defdap' and extra == 'extra-26-matflow-provisioning-locks-formable'" },
+    { name = "pyyaml", marker = "extra == 'extra-26-matflow-provisioning-locks-damask-a3' or extra == 'extra-26-matflow-provisioning-locks-damask-3-1-0' and (extra == 'extra-26-matflow-provisioning-locks-damask-a7' or extra == 'extra-26-matflow-provisioning-locks-defdap' or extra == 'extra-26-matflow-provisioning-locks-formable' or extra == 'extra-26-matflow-provisioning-locks-gmsh' or extra == 'extra-26-matflow-provisioning-locks-moose-processing') or extra == 'extra-26-matflow-provisioning-locks-damask-a7' and (extra == 'extra-26-matflow-provisioning-locks-defdap' or extra == 'extra-26-matflow-provisioning-locks-formable' or extra == 'extra-26-matflow-provisioning-locks-gmsh' or extra == 'extra-26-matflow-provisioning-locks-moose-processing') or extra == 'extra-26-matflow-provisioning-locks-defdap' and (extra == 'extra-26-matflow-provisioning-locks-formable' or extra == 'extra-26-matflow-provisioning-locks-gmsh' or extra == 'extra-26-matflow-provisioning-locks-moose-processing') or extra == 'extra-26-matflow-provisioning-locks-formable' and (extra == 'extra-26-matflow-provisioning-locks-gmsh' or extra == 'extra-26-matflow-provisioning-locks-moose-processing') or extra == 'extra-26-matflow-provisioning-locks-gmsh' and extra == 'extra-26-matflow-provisioning-locks-moose-processing'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/15/6a/acfdf17de0d6947b419da8696e02b781b18de2cf49e0472298b50e1f0711/pyaml-26.7.0.tar.gz", hash = "sha256:11cda3a796efc6dbce0d56836be56cfd26289dad07bcd78e9904086729929c93", size = 30669, upload-time = "2026-07-04T00:34:38.532Z" }
 wheels = [
@@ -1953,6 +2014,27 @@ wheels = [
 ]
 
 [[package]]
+name = "pyobjc-core"
+version = "13.1"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/36/5f/b14b6b66a38f628af7a0983728f8d7360f17b68075bcd86631872aa7bb71/pyobjc_core-13.1.tar.gz", hash = "sha256:fd73c9020389c325d2045992134a8d89f8f554b46084c8ff36fe05a54bc9996e", size = 1084546, upload-time = "2026-11-24T20:24:42.003Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/22/52/f8e991a89c6795045a608dcb04486efb1a0bb5b6ac7440b3d6be9414d746/pyobjc_core-13.1-cp312-cp312-macosx_10_13_universal2.whl", hash = "sha256:0882594c79adee620a30dcb9ef370dcc2d40c43d5039aa44432b2d36b5af00ff", size = 770376, upload-time = "2026-11-24T20:13:09.121Z" },
+]
+
+[[package]]
+name = "pyobjc-framework-cocoa"
+version = "13.1"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "pyobjc-core" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/8d/f9/20f550e334092a7e762fc9a9e8214ea4750b622c08b594c20782910daa31/pyobjc_framework_cocoa-13.1.tar.gz", hash = "sha256:2f373dedbfffc236ed2f6278b45ea5f053940e621a486b2e9f4d23a06b06ba22", size = 3135708, upload-time = "2026-11-24T20:25:04.293Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/4a/87/1d78863d3fbbaba5b3b04dc7316c598c95948eeced8c4acc3bb59e0bd9b0/pyobjc_framework_cocoa-13.1-cp312-cp312-macosx_10_13_universal2.whl", hash = "sha256:97c0be3d7142597a7d895fe5e79721e9d2500a472136c017f0cbf27b18d3dda1", size = 391700, upload-time = "2026-11-24T20:15:12.523Z" },
+]
+
+[[package]]
 name = "pyparsing"
 version = "3.3.3"
 source = { registry = "https://pypi.org/simple" }
@@ -1989,6 +2071,47 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/f5/b0/168030b0bfcc334cf09fa3313afdb888d892c8a0027324683d1de0ec277e/pytz-2026.6.tar.gz", hash = "sha256:3b0fc2727707663d6e517936f444fd8a8b240f1fc32f4bf7ee03274245945284", size = 318520, upload-time = "2026-10-29T09:05:47.011Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/b6/25/564f3fc5b70c1398d706c51f2b1470d0ea0b1b2f96fee67877b6f5bdf3b6/pytz-2026.6-py2.py3-none-any.whl", hash = "sha256:7fed3fee8fd6bd4a2b7b75a8d56021d0624127bf69bd5691f115db929ac570b3", size = 506321, upload-time = "2026-10-29T09:05:45.14Z" },
+]
+
+[[package]]
+name = "pyvista"
+version = "0.49.3"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "cyclopts" },
+    { name = "matplotlib" },
+    { name = "numpy" },
+    { name = "pillow" },
+    { name = "pooch" },
+    { name = "pyobjc-framework-cocoa", marker = "sys_platform == 'darwin'" },
+    { name = "pyvista-validation" },
+    { name = "scooby" },
+    { name = "typing-extensions" },
+    { name = "vtk" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/b5/ad/d7cea2587fd542de811e675bb894cb19503277c976cc1a550df4526113ad/pyvista-0.49.3.tar.gz", hash = "sha256:459490c04201ac9126cb73e5e6788fd10d9839f6e1d7f177b6ba7ffa448070d3", size = 2707287, upload-time = "2026-11-24T22:55:32.554Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/1d/9e/97a4cdf09ed21efe9c9af51bc19ddf6ab9ca7fb90ac926e1841e20ff54b8/pyvista-0.49.3-py3-none-any.whl", hash = "sha256:284f09c4b6d8cb2e2042f149a1deefef67adc09cab511535acdd11c1c74f1e63", size = 2734876, upload-time = "2026-11-24T22:55:30.674Z" },
+]
+
+[[package]]
+name = "pyvista-validation"
+version = "0.2.2"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "numpy" },
+    { name = "typing-extensions" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/b5/c5/d800d91bae144a71fbae31fcb6b3279c55179acf93639e3443ae87373782/pyvista_validation-0.2.2.tar.gz", hash = "sha256:af234130a3b34b3e1af49584d75b41fafc694752b2958b36e9dbfd9f188e6a0c", size = 554920, upload-time = "2026-09-06T08:42:14.076Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/4c/9f/6371ab13987d3655f11e1feef0fd3f8729dd3c1322a814e40e81e4a03d76/pyvista_validation-0.2.2-cp310-abi3-macosx_10_9_x86_64.whl", hash = "sha256:4ae9af24e888e4ffc941fc01529cc3a4668bd0de7066f98e41aa1d02a5e23d58", size = 83841, upload-time = "2026-09-06T08:42:03.68Z" },
+    { url = "https://files.pythonhosted.org/packages/17/a0/a71388af7e416ff100b3e6498e71b9c6d8f0b1f0576536e8ea27158bffc9/pyvista_validation-0.2.2-cp310-abi3-macosx_11_0_arm64.whl", hash = "sha256:8b7156dec1699d65501df65578d759dbab6ddfccd803213fc837fff0c2e41a92", size = 87934, upload-time = "2026-09-06T08:42:04.954Z" },
+    { url = "https://files.pythonhosted.org/packages/9e/38/84e7eba0dace65cc68edb0e2c18f7bd8363cf9de449290dc6e4420eebf22/pyvista_validation-0.2.2-cp310-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:1be12fb7dbc05035a58a3245a0fac018a6be41837be9ec90a0796db700bd7dfa", size = 293409, upload-time = "2026-09-06T08:42:06.153Z" },
+    { url = "https://files.pythonhosted.org/packages/75/e7/24d49960620aa770fc1fb527a019ec5a860e27c73bcd69c4bdfcc510c7a7/pyvista_validation-0.2.2-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:a45b633b89d843329db1608ba2bbed75d075ab63c5a7427c8dfa9ad9c23eadb4", size = 261436, upload-time = "2026-09-06T08:42:07.546Z" },
+    { url = "https://files.pythonhosted.org/packages/81/b8/c6d1c79a293a7c6927995ed77af01a1c77d16ad1b71bfbfd47922104ec6b/pyvista_validation-0.2.2-cp310-abi3-musllinux_1_2_aarch64.whl", hash = "sha256:aba7a1fc01ba9c762f14d1418329b2a462c881aa7a42b65b2088b6ab9fe8e530", size = 291065, upload-time = "2026-09-06T08:42:08.876Z" },
+    { url = "https://files.pythonhosted.org/packages/51/c9/1dd3831f373dfc0b3ba8fe3a8de0b17f4b8610df9f262f6904f20f7d507b/pyvista_validation-0.2.2-cp310-abi3-musllinux_1_2_x86_64.whl", hash = "sha256:672991acf11588de5ce4042cf4f1cc59d0f2b0e84bca792c3358fac6b07e2b38", size = 259212, upload-time = "2026-09-06T08:42:10.297Z" },
+    { url = "https://files.pythonhosted.org/packages/5b/8a/fe3dd14c804dc8bfade2d247f33fedaa3ebebf916f12cdd002203440b82b/pyvista_validation-0.2.2-cp310-abi3-win32.whl", hash = "sha256:6ba8b5f39a9c4e1f75c4dd9adc037cfeb5a50be9fdb93d787a34e98245bba51a", size = 68929, upload-time = "2026-09-06T08:42:11.649Z" },
+    { url = "https://files.pythonhosted.org/packages/21/fc/b98d6dbbd458eeb197b63486c64eb8ed3ef1216d4bf17c353d1153edca97/pyvista_validation-0.2.2-cp310-abi3-win_amd64.whl", hash = "sha256:9ee46b4177e6b8fcc5d750d9c471d30fa05f1384668a67cef0b19a700a797659", size = 74885, upload-time = "2026-09-06T08:42:12.861Z" },
 ]
 
 [[package]]
@@ -2132,6 +2255,19 @@ wheels = [
 ]
 
 [[package]]
+name = "rich-rst"
+version = "2.2.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "pygments" },
+    { name = "rich" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/cf/0e/faf7c7e36630561e3e9611730c47510cd972dd5fde8f95941ff78f76accd/rich_rst-2.2.0.tar.gz", hash = "sha256:b1e6a67f8f694a6f36035624bf73e2b1a0a4be13edaf3ba5e654d9758b61073a", size = 326270, upload-time = "2026-09-27T19:12:42.163Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/d1/4e/716b42bf066e180c1235783b46f095a5d871d05dca7006d2295aac29c491/rich_rst-2.2.0-py3-none-any.whl", hash = "sha256:1ea1c43813dc4a8d86475fce27ffb74e0ada3d4656c9f8130ba2a59868055fe9", size = 279274, upload-time = "2026-09-27T19:12:40.548Z" },
+]
+
+[[package]]
 name = "rpds-py"
 version = "2026.9.1"
 source = { registry = "https://pypi.org/simple" }
@@ -2262,6 +2398,15 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/65/94/7698add8f276dbab7a9de9fb6b0e02fc13ee61d51c7c3f85ac28b65e1239/scipy-1.17.1-cp312-cp312-musllinux_1_2_x86_64.whl", hash = "sha256:f590cd684941912d10becc07325a3eeb77886fe981415660d9265c4c418d0bea", size = 37625856, upload-time = "2026-02-23T00:19:00.307Z" },
     { url = "https://files.pythonhosted.org/packages/a2/84/dc08d77fbf3d87d3ee27f6a0c6dcce1de5829a64f2eae85a0ecc1f0daa73/scipy-1.17.1-cp312-cp312-win_amd64.whl", hash = "sha256:41b71f4a3a4cab9d366cd9065b288efc4d4f3c0b37a91a8e0947fb5bd7f31d87", size = 36549682, upload-time = "2026-02-23T00:19:07.67Z" },
     { url = "https://files.pythonhosted.org/packages/bc/98/fe9ae9ffb3b54b62559f52dedaebe204b408db8109a8c66fdd04869e6424/scipy-1.17.1-cp312-cp312-win_arm64.whl", hash = "sha256:f4115102802df98b2b0db3cce5cb9b92572633a1197c77b7553e5203f284a5b3", size = 24547340, upload-time = "2026-02-23T00:19:12.024Z" },
+]
+
+[[package]]
+name = "scooby"
+version = "0.12.1"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/5f/69/6a7c4845133ea0999d5a7a37499991871bb9d2402ba71a758b9c5c35cf49/scooby-0.12.1.tar.gz", hash = "sha256:c4e403160b809c57bbb457d11d6cd31bd2ac8c40929febe2ac08ac865e251fb3", size = 246560, upload-time = "2026-10-27T06:07:56.731Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/c2/03/0fe8dc08e063a85e5ec492baa827d1bc1fbea45cdbe54fe1899296d9da96/scooby-0.12.1-py3-none-any.whl", hash = "sha256:4e3e474a3542fd1d19d775cea70d19ce58a005102c0206955dddbbd33f07eb4e", size = 21928, upload-time = "2026-10-27T06:07:55.566Z" },
 ]
 
 [[package]]

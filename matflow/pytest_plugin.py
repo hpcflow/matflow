@@ -59,6 +59,11 @@ def pytest_addoption(parser: pytest.Parser):
         ),
     )
     parser.addoption(
+        "--provision-python-suite",
+        action="store_true",
+        help="Provision and smoke-test Gmsh/PyVista Python tools with --integration.",
+    )
+    parser.addoption(
         "--provision-damask",
         action="store_true",
         help="Provision DAMASK 3.1.0 and its parser for the DAMASK demo regression.",
@@ -69,6 +74,13 @@ def pytest_addoption(parser: pytest.Parser):
         default=[],
         metavar="PATH",
         help="Install a Python project editable in provisioned environments; repeat for multiple projects.",
+    )
+    parser.addoption(
+        "--wheel",
+        action="append",
+        default=[],
+        metavar="PATH",
+        help="Matching application/SDK candidate wheel for provisioned environments; repeat as needed.",
     )
     parser.addoption(
         "--provisioning-root",

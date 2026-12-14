@@ -37,6 +37,7 @@ def damask_environments(
         }
         if method == "uv":
             options["editable"] = pytestconfig.getoption("--editable")
+            options["wheels"] = pytestconfig.getoption("--wheel")
         attempts = []
         for attempt in ("first", "repeat"):
             print(f"Provisioning {name}: {attempt} (reports: {reports})", flush=True)

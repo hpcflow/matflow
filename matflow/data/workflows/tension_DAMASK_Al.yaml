@@ -3,6 +3,13 @@ doc:
     A simple crystal plasticity simulation using DAMASK. A volume element generated from a
     random voronoi tessellation is loaded uniaxially, using aluminium (Al) material
     parameters.
+
+environments:
+  damask_env:
+    version: 3.1.0
+  damask_parse_env:
+    version: 3.1.0
+
 tasks:
   - schema: generate_microstructure_seeds_from_random
     inputs:

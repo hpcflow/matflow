@@ -2,8 +2,12 @@ from hpcflow.sdk import app as sdk_app
 from hpcflow.sdk.config import ConfigOptions
 
 from matflow._version import __version__
+from matflow.environments.provisioners import (
+    DamaskDockerProvisioner,
+    Dream3DProvisioner,
+    MatlabProvisioner,
+)
 from matflow.encoders import get_encoders, get_decoders
-
 
 # provide access to app attributes:
 __getattr__ = sdk_app.get_app_attribute
@@ -37,6 +41,11 @@ app: sdk_app.App = sdk_app.App(
     scripts_dir="data.scripts",  # relative to root package
     jinja_templates_dir="data.jinja_templates",  # relative to root package
     workflows_dir="data.workflows",  # relative to root package
+    env_implementation_classes={
+        "damask-docker": DamaskDockerProvisioner,
+        "dream3d": Dream3DProvisioner,
+        "matlab-existing": MatlabProvisioner,
+    },
     config_options=config_options,
     remote_import_dir="github://hpcflow:matflow-configs@main",
     data_manifest_dir="matflow.data.data_manifests",

@@ -4,6 +4,7 @@ env:
   PYTEST_ARGS: ""
   POETRY_VERSION: "2.1.3"
   PYTHON_VERSION: "3.13"
+  PROVISIONING_ENABLED: ${{ inputs.hpcflow-ref != '' || github.head_ref == 'bump/hpcflow' }}
 
 on:
   workflow_dispatch: # manual invocation
@@ -136,13 +137,26 @@ jobs:
           poetry run matflow test --file test_sample_texture_mtex_python.py --file test_plot_orientations_mtex_python.py --integration --configure-python-env
 
       - name: Install necessary MatFlow environments
-        if: inputs.hpcflow-ref == ''
+        if: env.PROVISIONING_ENABLED != 'true'
         id: configure_envs
         run: |
           poetry run matflow env setup python-all --use-current
           poetry run matflow env setup damask --docker-image damaskmultiphysics/damask-grid:3.1.0 --option u ${{ env.UID }}:${{ env.GID }}
           result=$(poetry run matflow env info source_file -n python_env)
           echo "env_source_file=$result" >> "$GITHUB_OUTPUT"
+
+      - name: Build candidate wheels for provisioning
+        if: env.PROVISIONING_ENABLED == 'true'
+        env:
+          HPCFLOW_REF: ${{ inputs.hpcflow-ref }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/provisioning-wheels"
+          poetry build --format wheel --output "$RUNNER_TEMP/provisioning-wheels"
+          if [ -n "$HPCFLOW_REF" ]; then
+            (cd .ci-hpcflow && poetry build --format wheel --output "$RUNNER_TEMP/provisioning-wheels")
+          fi
+          poetry run pip install --no-deps --force-reinstall "$RUNNER_TEMP/provisioning-wheels/"*.whl
+          poetry run pip check
 
       # Keep interpreters, virtual environments and uv caches out of pytest artifacts.
       - name: Run demo workflows
@@ -152,10 +166,13 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PYTHONUNBUFFERED: ok
         run: |
-          if [ -n "$HPCFLOW_REF" ]; then
+          if [ "$PROVISIONING_ENABLED" = "true" ]; then
+            wheel_args=()
+            for wheel in "$RUNNER_TEMP/provisioning-wheels/"*.whl; do
+              wheel_args+=(--wheel "$wheel")
+            done
             poetry run matflow test --demo-workflows --configure-python-env \
-              --provision-damask --editable "$GITHUB_WORKSPACE" \
-              --editable "$GITHUB_WORKSPACE/.ci-hpcflow" \
+              --provision-damask "${wheel_args[@]}" \
               --provisioning-root "$RUNNER_TEMP/matflow-provisioning"
           else
             poetry run matflow test --with-env-source "$ENV_SOURCE_FILE" --demo-workflows

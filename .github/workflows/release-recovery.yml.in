@@ -59,6 +59,14 @@ jobs:
       pyinstaller_dir: {{ pyinstaller_dir }}
       pypi-url: {{ PYPI_URL }}
       repository: {{ org }}/{{ repo }}
+      provisioning_validation: |
+        if [ -f matflow/data/environments/catalogue.yaml ]; then
+          poetry run matflow test --file demo_workflows/test_demo_workflows.py \
+            --demo-workflows --configure-python-env --provision-damask \
+            --wheel "$CANDIDATE_WHEEL" \
+            --basetemp "$RUNNER_TEMP/provisioning-validation" \
+            --provisioning-root "$RUNNER_TEMP/provisioning-installations"
+        fi
       version_file: {{ version_file }}
       website_source_org: {{ website_source_org }}
       website_source_repo: {{ website_source_repo }}

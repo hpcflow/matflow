@@ -55,3 +55,21 @@ existing release commit, and skips version/tag changes and pushes to the MatFlow
 repository. It still publishes packages, binaries, and the documentation website.
 Do not use it for a version already published to either GitHub or PyPI; that
 requires inspecting and completing the remaining publication steps separately.
+
+## Release provisioning gate
+
+The normal and recovery release callers and their templates request the shared release workflow's
+optional `provisioning_validation` hook. It tests the just-built MatFlow wheel and
+the installed, published HPCFlow version through `test_damask_input_files`, before
+GitHub or PyPI publication. Candidate packages are installed without re-resolving
+scientific dependencies. Their exact wheel hashes are recorded in provisioning
+and embedded in the workflow submission. The shared hook must be deployed before
+this caller is merged.
+
+Demo CI also builds candidate wheels when an explicit HPCFlow ref is selected, and
+on `bump/hpcflow` PRs. Those checks exercise application wheels rather than editable
+checkouts. Managed installations stay outside the uploaded pytest directories.
+
+Recovery runs the provisioning check for tags containing the environments catalogue;
+historical tags without provisioning support skip that check. Existing confirmation
+and unpublished-version checks still apply.

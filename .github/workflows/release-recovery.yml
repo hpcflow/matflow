@@ -59,6 +59,14 @@ jobs:
       pyinstaller_dir: pyinstaller
       pypi-url: https://upload.pypi.org/legacy/
       repository: hpcflow/matflow
+      provisioning_validation: |
+        if [ -f matflow/data/environments/catalogue.yaml ]; then
+          poetry run matflow test --file demo_workflows/test_demo_workflows.py \
+            --demo-workflows --configure-python-env --provision-damask \
+            --wheel "$CANDIDATE_WHEEL" \
+            --basetemp "$RUNNER_TEMP/provisioning-validation" \
+            --provisioning-root "$RUNNER_TEMP/provisioning-installations"
+        fi
       version_file: matflow/_version.py
       website_source_org: hpcflow
       website_source_repo: docs.matflow.io
