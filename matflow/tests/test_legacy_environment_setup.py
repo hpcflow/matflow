@@ -17,7 +17,7 @@ from matflow.cli import add_to_env_setup_CLI
 @pytest.mark.parametrize(
     "configure,kwargs,target",
     [
-        (env_configure_python_all, {"use_current": True}, "python-suite.yaml"),
+        (env_configure_python_all, {"use_current": True}, "--all-python"),
         (
             env_configure_dream3d,
             {"pipeline_runner_path": "missing/PipelineRunner.exe", "use_current": True},
@@ -51,7 +51,7 @@ def test_retired_api_fails_before_validation_or_external_effects(
 @pytest.mark.parametrize(
     "name,arguments,target",
     [
-        ("python-all", ["--use-current"], "python-suite.yaml"),
+        ("python-all", ["--use-current"], "--all-python"),
         ("dream3d", ["--pipeline-runner-path", "missing.exe"], "dream3d_source"),
         ("matlab", ["--path", "missing/MATLAB"], "matlab_runtime_path"),
         ("damask", ["--docker-archive", "missing.tar"], "digest-pinned"),

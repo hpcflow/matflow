@@ -1,6 +1,8 @@
 # Built-in environment catalogue for MatFlow.
 #
-# Python locks contain only third-party dependencies for Python 3.12.12.
+# Python locks contain only third-party dependencies. Managed environments use
+# Python 3.12.12; python_versions lists the interpreters each lock was resolved and
+# validated for, e.g. for `env provision --use-current` in an existing environment.
 # MatFlow/HPCFlow versions are bound from the submitting installation; candidate
 # wheels can be provided before publication. See uv/README.md for regeneration.
 # DAMASK solver images use Docker locally or Apptainer/Singularity on Linux HPC.
@@ -17,6 +19,7 @@ installations:
     implementations:
       uv:
         python: "3.12.12"
+        python_versions: ["3.12", "3.13"]
         requirements: uv/python.txt
         verify_application: true
         check_imports: [numpy, h5py, sklearn.gaussian_process, skops.io]
@@ -25,6 +28,7 @@ installations:
     implementations:
       uv:
         python: "3.12.12"
+        python_versions: ["3.12", "3.13"]
         requirements: uv/gmsh.txt
         verify_application: true
         check_imports: [numpy, h5py, gmsh]
@@ -33,6 +37,7 @@ installations:
     implementations:
       uv:
         python: "3.12.12"
+        python_versions: ["3.12", "3.13"]
         requirements: uv/moose-processing.txt
         verify_application: true
         check_imports: [numpy, h5py, pyvista, pyvista.core.utilities, vtkmodules.vtkIOExodus]
@@ -41,6 +46,7 @@ installations:
     implementations:
       uv:
         python: "3.12.12"
+        python_versions: ["3.12", "3.13"]
         requirements: uv/formable.txt
         verify_application: true
         check_imports:
@@ -55,6 +61,7 @@ installations:
     implementations:
       uv:
         python: "3.12.12"
+        python_versions: ["3.12", "3.13"]
         requirements: uv/defdap.txt
         verify_application: true
         check_imports: [numpy, h5py, defdap.ebsd, defdap.hrdic, defdap.quat]
@@ -63,6 +70,7 @@ installations:
     implementations:
       uv:
         python: "3.12.12"
+        python_versions: ["3.12", "3.13"]
         requirements: uv/damask-3.1.0.txt
         verify_application: true
         check_imports: [numpy, h5py, damask, damask_parse]
@@ -72,6 +80,8 @@ installations:
     implementations:
       uv:
         python: "3.12.12"
+        # The legacy parsers need NumPy < 2, which has no Python 3.13 wheels.
+        python_versions: ["3.12"]
         requirements: uv/damask-3.0.0a7.txt
         verify_application: true
         check_imports: [numpy, h5py, damask, damask_parse]
@@ -83,6 +93,8 @@ installations:
     implementations:
       uv:
         python: "3.12.12"
+        # The legacy parsers need NumPy < 2, which has no Python 3.13 wheels.
+        python_versions: ["3.12"]
         requirements: uv/damask-3.0.0a3.txt
         verify_application: true
         check_imports: [numpy, h5py, damask, damask_parse]

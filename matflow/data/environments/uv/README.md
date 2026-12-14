@@ -1,6 +1,13 @@
 # MatFlow Python environment locks
 
-Generated with UV **0.13.14** for **CPython 3.12.12**. These locks contain only
+Generated with UV **0.13.14** for **CPython 3.12 and 3.13** (`requires-python =
+">=3.12,<3.14"`). Managed environments use CPython 3.12.12. Each catalogue
+installation lists its supported versions in `python_versions`; these are used by
+`--use-current` (see below). The DAMASK 3.0.0a7/a3 parser locks are 3.12-only,
+because those parsers need NumPy < 2, which has no 3.13 wheels. The universal locks
+use `python_full_version` markers where pins differ: on 3.13, NumPy 2.5.5 and
+numcodecs 0.13.1 replace NumPy 1.26.4 and numcodecs 0.12.1, and DefDAP uses pandas
+2.3.3. These locks contain only
 third-party dependencies. MatFlow and HPCFlow are installed separately at the exact
 versions of the submitting installation, without resolving dependencies again.
 Provisioning records the selected wheel filenames and SHA-256 hashes. Release
@@ -51,8 +58,8 @@ before committing. SDK-bump PR automation runs this tool after updating HPCFlow.
 It is a maintenance operation, never part of runtime provisioning.
 
 To intentionally upgrade other dependencies, use `uv lock --upgrade` in this
-directory and rerun the export tool. Keep the Python version in `catalogue.yaml`
-consistent with this project. The application versions do not need bumping here:
+directory and rerun the export tool. Keep the Python versions in `catalogue.yaml`
+(`python` and `python_versions`) consistent with `requires-python` in this project. The application versions do not need bumping here:
 provisioning binds them automatically and release validation checks compatibility.
 
 ## Scientific Python environments
@@ -171,13 +178,34 @@ when changing a class's provisioning policy. MatFlow's frozen hook includes its
 implementation module and the separate catalogue/lock data package.
 
 
-## Explicit Python suite
+## All Python environments
 
-`matflow env provision --source builtin://python-suite.yaml --all --dry-run` selects seven roles
-with explicit scientific library/stack versions. Remove `--dry-run` to provision;
-use positional names to select a subset. The former `env_configure_python_all` and
-`env setup python-all` now provide migration errors rather than registering the
-current interpreter under every role name.
+`matflow env provision --all-python` provisions every catalogue environment whose
+implementation is a pure-Python (UV) installation, using the default versions. It
+replaces the former `env_configure_python_all` and `env setup python-all`, which
+now raise migration errors. Add `--dry-run` to inspect the plan.
+
+Environments share as few installations as their locks allow. Locks are compatible
+when every package resolves to the same version for the target interpreter; the
+plan finds the fewest compatible groups and merges each group's lock. On Python
+3.12, DefDAP's pandas 3.0.6 conflicts with DAMASK 3.1.0's pandas 2.3.3, so two
+installations are created; on 3.13 a single installation suffices. Each plan entry
+lists the environments in its group under `shared_by`.
+
+`--use-current` installs into the active virtual or conda environment instead of
+creating managed installations. It runs `uv pip install --require-hashes` with the
+merged lock; it never removes packages, but may upgrade or downgrade them. It is
+refused for base interpreters and standalone executables, and requires the
+interpreter's version to be in each installation's `python_versions`. Without
+`--all-python`, `--use-current` applies to the named Python environments, and fails
+if their locks conflict. With `--all-python`, the largest compatible group uses the
+current environment, while other groups (and environments not supporting the current
+Python version) use managed installations. Application packages are not installed
+into the current environment; it must already provide MatFlow and HPCFlow.
+`uv pip check` then checks the whole environment, including unrelated packages.
+
+`matflow env provision --source builtin://python-suite.yaml --all` remains an
+explicit selection of seven roles with fixed scientific library/stack versions.
 
 `sklearn_env` shares `matflow-python` with `python_env`; the base lock already pins
 scikit-learn 1.10.0 through the application's dependencies. Its import checks

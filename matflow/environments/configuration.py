@@ -36,12 +36,12 @@ def env_configure_python_all(
     setup: str | list[str] | None = None,
     use_current: bool = True,
 ) -> list[Environment]:
-    """Removed bulk configurator; provision explicitly selected Python roles."""
+    """Removed bulk configurator; provision the locked Python environments instead."""
     raise NotImplementedError(
-        "env_configure_python_all has been removed. Use matflow env provision "
-        "--source builtin://python-suite.yaml --all to provision the explicitly selected Python roles. "
-        "Use positional names without --all for a subset, or a custom selection manifest for other versions; "
-        "use --editable PATH for development checkouts."
+        "env_configure_python_all has been removed. Use matflow env provision --all-python "
+        "to provision every Python environment from locked dependencies, adding --use-current "
+        "to install them into the active virtual or conda environment. Use positional names "
+        "for a subset, and --editable PATH for development checkouts."
     )
 
 

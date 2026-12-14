@@ -1,7 +1,7 @@
 [project]
 name = "matflow-provisioning-locks"
 version = "0.0.0"
-requires-python = "==3.12.12"
+requires-python = ">=3.12,<3.14"
 dependencies = [
     "aiohttp<4.0.0,>=3.13.5",
     "click<9.0.0,>=8.3.3",
