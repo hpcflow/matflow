@@ -21,11 +21,18 @@ jobs:
       pyinstaller_dir: pyinstaller
       pypi-url: https://upload.pypi.org/legacy/
       repository: hpcflow/matflow
-      provisioning_validation: >-
-        poetry run matflow test --file demo_workflows/test_demo_workflows.py --demo-workflows
-        --configure-python-env --provision-damask --wheel "$CANDIDATE_WHEEL"
-        --basetemp "$RUNNER_TEMP/provisioning-validation"
-        --provisioning-root "$RUNNER_TEMP/provisioning-installations"
+      provisioning_validation: |
+        config_dir="$RUNNER_TEMP/provisioning-config"
+        root="$RUNNER_TEMP/provisioning-installations"
+        poetry run matflow --config-dir "$config_dir" env provision damask_env \
+          --specifier version 3.1.0 --method docker --root "$root"
+        poetry run matflow --config-dir "$config_dir" env provision damask_parse_env \
+          --specifier version 3.1.0 --root "$root" --wheel "$CANDIDATE_WHEEL"
+        source_file=$(poetry run matflow --config-dir "$config_dir" env info source_file -n damask_env)
+        test -f "$source_file"
+        poetry run matflow test --file demo_workflows/test_demo_workflows.py \
+          --demo-workflows --configure-python-env --with-env-source "$source_file" \
+          --basetemp "$RUNNER_TEMP/provisioning-validation"
       version_file: matflow/_version.py
       website_source_org: hpcflow
       website_source_repo: docs.matflow.io

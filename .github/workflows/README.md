@@ -66,9 +66,13 @@ scientific dependencies. Their exact wheel hashes are recorded in provisioning
 and embedded in the workflow submission. The shared hook must be deployed before
 this caller is merged.
 
-Demo CI also builds candidate wheels when an explicit HPCFlow ref is selected, and
-on `bump/hpcflow` PRs. Those checks exercise application wheels rather than editable
-checkouts. Managed installations stay outside the uploaded pytest directories.
+Demo CI and both release hooks provision DAMASK and its parser with the public
+`matflow env provision` CLI in an isolated configuration, then supply the
+registered environment file to the demo test via `--with-env-source`. Demo CI
+builds an HPCFlow wheel from source when the locked HPCFlow dependency is a Git
+commit or an explicit HPCFlow ref is selected; otherwise provisioning fetches
+the published HPCFlow release from PyPI. Managed installations stay outside
+the uploaded pytest directories.
 
 Recovery runs the provisioning check for tags containing the environments catalogue;
 historical tags without provisioning support skip that check. Existing confirmation

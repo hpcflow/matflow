@@ -17,6 +17,12 @@ def test_damask_policy_is_selected_from_the_catalogue(version):
     assert isinstance(plan.provider, DamaskDockerProvisioner)
     arguments = plan.provider.get_run_arguments()
     assert "OMP_NUM_THREADS=1" in arguments
+    assert plan.provider.get_runtime_environment_variables() == {
+        "OMP_NUM_THREADS": "MATFLOW_RUN_NUM_THREADS"
+    }
+    command = plan.provider.get_command()
+    assert "MATFLOW_RUN_NUM_THREADS" in command
+    assert "'1'" in command or ":-1}" in command
     assert arguments[arguments.index("--network") + 1] == "none"
     assert (
         plan.provider.identity()["class"]
@@ -36,4 +42,5 @@ def test_damask_runtime_defaults_can_be_configured_explicitly():
     }
     implementation = DamaskDockerProvisioner(mf.app, "damask", {}, definition)
     assert implementation.get_environment_variables()["OMP_NUM_THREADS"] == "2"
+    assert implementation.get_runtime_environment_variables() == {}
     assert implementation.get_network() == "host"

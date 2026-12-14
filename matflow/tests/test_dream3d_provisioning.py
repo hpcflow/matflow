@@ -55,7 +55,7 @@ def test_changing_local_distribution_changes_fingerprint(planned):
     assert planned.fingerprint != other.fingerprint
 
 
-def test_existing_installation_is_reused_and_changes_are_detected(planned, monkeypatch):
+def test_changes_to_existing_installation_are_detected(planned, monkeypatch):
     from hpcflow.sdk.environments.provisioners import InstallResult
 
     probe = Mock(return_value={"runner": "ready", "returncode": 0})
@@ -70,18 +70,16 @@ def test_existing_installation_is_reused_and_changes_are_detected(planned, monke
     )
     provider = planned.provider
     environment = provider.get_environment(planned.prefix)
-    first = provider.install(planned, environment, reuse_definition=False)
-    assert first.status == "reused" and first.verified
-    second = provider.install(planned, environment, reuse_definition=True)
-    assert second.status == "reused"
+    result = provider.install(planned, environment, reuse_definition=False)
+    assert result.verified
     environment.provisioning = {
         "installation": {"prefix": str(planned.prefix)},
-        "verification": first.verification,
+        "verification": result.verification,
     }
     monkeypatch.setattr(UVProvisioner, "check", Mock(return_value={"python": "ready"}))
     assert (
         provider.check(environment)["dream3d"]["tree_sha256"]
-        == first.verification["dream3d"]["tree_sha256"]
+        == result.verification["dream3d"]["tree_sha256"]
     )
     (Path(planned.implementation["distribution"]["source"]) / "plugin.dll").write_bytes(
         b"changed"

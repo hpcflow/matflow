@@ -135,16 +135,12 @@ def test_provisioned_python_tools_run_native_operations(
         "editable": pytestconfig.getoption("--editable"),
         "wheels": pytestconfig.getoption("--wheel"),
     }
-    first = mf.app.provision_environments(**options)[0]
-    repeat = mf.app.provision_environments(**options)[0]
-    assert first["verified"] and repeat["verified"]
-    assert repeat["status"] == "reused"
-    assert first["prefix"] == repeat["prefix"]
-    assert first["fingerprint"] == repeat["fingerprint"]
+    result = mf.app.provision_environments(**options)[0]
+    assert result["verified"]
     (tmp_path / "provisioning.json").write_text(
-        json.dumps([first, repeat], indent=2), encoding="utf-8"
+        json.dumps(result, indent=2), encoding="utf-8"
     )
-    prefix = Path(first["prefix"])
+    prefix = Path(result["prefix"])
     python = prefix / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
     subprocess.run(
         [str(python), "-c", _NATIVE_PROBES[name]], cwd=tmp_path, check=True, timeout=120

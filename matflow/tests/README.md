@@ -1,49 +1,35 @@
 # Testing provisioned DAMASK environments
 
-Use the existing demo regression with a provisioning-capable HPCFlow checkout
-installed in your test runner. Install MatFlow and HPCFlow in editable mode using
-your normal development setup; the pytest fixture does not install the runner.
+Use the public provisioning CLI with a provisioning-capable HPCFlow installed.
+The following Bash example provisions the same DAMASK 3.1.0 solver and parser as
+demo CI, without modifying your usual MatFlow configuration:
 
-```console
-python -m pytest -p matflow.pytest_plugin matflow/tests/demo_workflows/test_demo_workflows.py::test_damask_input_files --demo-workflows --configure-python-env --provision-damask --editable /path/to/matflow --editable /path/to/hpcflow
+```bash
+config_dir=$(mktemp -d)
+matflow --config-dir "$config_dir" env provision damask_env --specifier version 3.1.0 --method docker
+matflow --config-dir "$config_dir" env provision damask_parse_env --specifier version 3.1.0
+source_file=$(matflow --config-dir "$config_dir" env info source_file -n damask_env)
+matflow test --file demo_workflows/test_demo_workflows.py --demo-workflows --configure-python-env --with-env-source "$source_file"
 ```
 
-The same options work with `matflow test`. Docker must be running Linux containers;
-initial provisioning needs network access. On Windows, if local PowerShell policy
-blocks workflow scripts, set `$env:PSExecutionPolicyPreference = 'Bypass'` in the
-terminal running pytest. This affects only that process and its children.
+Docker must be running Linux containers; initial provisioning needs network
+access. For development checkouts, add `--editable /path/to/matflow --editable
+/path/to/hpcflow` to the parser provisioning command. For release candidates,
+use repeatable `--wheel PATH` options instead and install the same wheels in the
+test runner before provisioning. Without overrides, provisioning uses the
+published MatFlow and HPCFlow versions matching the runner.
 
-The session fixture provisions Docker DAMASK 3.1.0 and its matching UV parser
-installation. The optional editable paths select development code in the parser;
-without them, it installs the exact submitting application/SDK versions from PyPI. It provisions each
-environment twice and checks verification, installation reuse, and duplicate
-registration before the existing workflow and stress-strain assertions run.
-Failures are test errors, not skips. Scientific reference data and tolerances are
-unchanged. Do not pass `--save-reference` when checking the regression.
+On Windows, if local PowerShell policy blocks workflow scripts, set
+`$env:PSExecutionPolicyPreference = 'Bypass'` in the terminal running pytest.
+This affects only that process and its children.
 
-By default, installations and JSON reports are kept under pytest's temporary
-base directory, alongside the generated workflow. Pass `--provisioning-root PATH`
-to retain installations and download caches between sessions; reports still go
-in the pytest temporary directory. Configuration uses the suite's existing
-isolated configuration fixture. Avoid supplying competing DAMASK definitions
-through `--with-env-source` when enabling provisioning.
+The test loads the supplied environments in its isolated config and checks the
+demo's stress-strain results. It does not install or reprovision software.
+Do not pass `--save-reference` when checking the regression.
 
-Without `--provision-damask`, the test continues using environments supplied via
-`--with-env-source` as before. Ordinary unit tests do not provision anything.
-
-The existing **Test demo workflows** GitHub Actions workflow accepts an optional
-`hpcflow-ref` when dispatched manually. Supply a pushed provisioning-capable SDK
-ref to run the same pytest path with both checkouts editable. Until that SDK is
-available on the normal release/development dependency, pull requests retain the
-existing environment setup. Once it is available, provisioning can become the
-default CI path without a separate runner script or duplicated scientific test.
-
-For a release candidate, replace editable overrides with repeatable `--wheel PATH`
-options pointing to candidate MatFlow/HPCFlow wheels. Install those same wheels in
-the runner first; application/version checks remain enabled. Third-party locks do
-not contain either application, so this also tests unpublished candidate versions.
-The normal release workflow runs this check before publication. SDK-bump PRs and
-manual SDK-ref demo runs build candidate wheels and exercise the same path.
+Demo CI builds a MatFlow wheel and, for a Git dependency or manual `hpcflow-ref`
+override, an HPCFlow wheel. Demo CI and the release gate pass those candidate
+wheels to the CLI and set `--root` outside pytest's uploaded directories.
 
 
 # Scientific Python provisioning checks
@@ -62,9 +48,9 @@ installations under the pytest temporary directory; keep large managed caches
 outside uploaded test artifacts. Configuration and reports are isolated by the
 existing fixtures. Ordinary unit tests do not provision or download software.
 
-For each new role, the tests provision twice, check verified reuse and stable
-installation identity, then launch the managed Python. Gmsh generates a small 2D
-mesh; the PyVista/VTK test writes a synthetic tetrahedral Exodus file and parses
+For each role, the tests provision once, check verification, then launch the
+managed Python. Gmsh generates a small 2D mesh; the PyVista/VTK test writes
+a synthetic tetrahedral Exodus file and parses
 its geometry through MatFlow's actual `parse_exodus` script. No renderer, GUI or
 Proteus process is launched. These are runtime/format smoke tests, not validation
 of full finite-element results. Native failures are test failures rather than

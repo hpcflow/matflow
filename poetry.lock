@@ -1552,7 +1552,7 @@ optional = false
 python-versions = ">=3.10,<3.14"
 groups = ["main"]
 files = []
-develop = true
+develop = false
 
 [package.dependencies]
 aiohttp = "^3.13.5"
@@ -1581,6 +1581,7 @@ rich = ">=15.0.0,<16.0.0"
 ruamel-yaml = "^0.18.17"
 scipy = {version = "^1.15.2", markers = "python_version >= \"3.10\""}
 termcolor = ">=1.1,<4.0"
+tomli = {version = ">=2,<3", markers = "python_version < \"3.11\""}
 typing-extensions = "^4.12.2"
 tzdata = ">=2025.2"
 tzlocal = ">=5.3,<6"
@@ -1593,8 +1594,10 @@ zstandard = "^0.25.0"
 test = ["pytest (>=9.0.3,<10.0)"]
 
 [package.source]
-type = "directory"
-url = "../hpcflow"
+type = "git"
+url = "https://github.com/hpcflow/hpcflow.git"
+reference = "feat/environment-provisioning"
+resolved_reference = "ec6bb0afa11e883245ca5953aae875804696d651"
 
 [[package]]
 name = "identify"
@@ -5049,6 +5052,7 @@ description = "A lil' TOML parser"
 optional = false
 python-versions = ">=3.8"
 groups = ["main", "dev", "test", "typecheck"]
+markers = "python_version == \"3.10\""
 files = [
     {file = "tomli-2.3.0-cp311-cp311-macosx_10_9_x86_64.whl", hash = "sha256:88bd15eb972f3664f5ed4b57c1634a97153b4bac4479dcb6a495f41921eb7f45"},
     {file = "tomli-2.3.0-cp311-cp311-macosx_11_0_arm64.whl", hash = "sha256:883b1c0d6398a6a9d29b508c331fa56adbcdff647f6ace4dfca0f50e90dfd0ba"},
@@ -5093,7 +5097,6 @@ files = [
     {file = "tomli-2.3.0-py3-none-any.whl", hash = "sha256:e95b1af3c5b07d9e643909b5abbec77cd9f1217e6d0bca72b0234736b9fb1f1b"},
     {file = "tomli-2.3.0.tar.gz", hash = "sha256:64be704a875d2a59753d80ee8a533c3fe183e3f06807ff7dc2232938ccb01549"},
 ]
-markers = {main = "extra == \"test\" and python_version == \"3.10\"", dev = "python_version == \"3.10\"", test = "python_version == \"3.10\"", typecheck = "python_version == \"3.10\""}
 
 [[package]]
 name = "tomlkit"
@@ -5745,4 +5748,4 @@ test = ["pytest"]
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.10,<3.14"
-content-hash = "45d579d99e505ef8e103ee752c6fef0315fbad5058fe2b21fc23420fe25ee6f5"
+content-hash = "e66df04ad4d154e58bb831b6679adcde693383eeeea462a4d2a58b81c48aaa3e"

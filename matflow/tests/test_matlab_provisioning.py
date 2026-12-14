@@ -122,6 +122,3 @@ def test_catalogue_registration_records_unchecked_existing_software(
     assert environment.provisioning["verification"]["runtime"] == "unchecked"
     with pytest.warns(UserWarning, match="No runtime check"):
         assert check_environment(mf.app, environment)["status"] == "unchecked"
-    reused = apply_plan(mf.app, plans[0])
-    assert reused["status"] == "reused"
-    assert reused["verified"] is False

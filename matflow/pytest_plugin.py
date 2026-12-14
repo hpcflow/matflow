@@ -64,11 +64,6 @@ def pytest_addoption(parser: pytest.Parser):
         help="Provision and smoke-test Gmsh/PyVista Python tools with --integration.",
     )
     parser.addoption(
-        "--provision-damask",
-        action="store_true",
-        help="Provision DAMASK 3.1.0 and its parser for the DAMASK demo regression.",
-    )
-    parser.addoption(
         "--editable",
         action="append",
         default=[],

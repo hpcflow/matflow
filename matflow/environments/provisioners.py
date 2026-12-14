@@ -35,15 +35,20 @@ from hpcflow.sdk.submission.shells import get_shell
 
 
 class DamaskDockerProvisioner(DockerProvisioner):
-    """Run the serial DAMASK image with deterministic OpenMP and network defaults."""
+    """Run DAMASK with workflow thread allocation and deterministic defaults."""
 
-    implementation_version = "2"
+    implementation_version = "3"
 
     def get_environment_variables(self) -> Mapping[str, str]:
         return {
-            "OMP_NUM_THREADS": "$MATFLOW_RUN_NUM_THREADS",
+            "OMP_NUM_THREADS": "1",
             **super().get_environment_variables(),
         }
+
+    def get_runtime_environment_variables(self) -> Mapping[str, str]:
+        if "OMP_NUM_THREADS" in self.definition.get("environment", {}):
+            return {}
+        return {"OMP_NUM_THREADS": "MATFLOW_RUN_NUM_THREADS"}
 
     def get_network(self) -> str | None:
         return self.definition.get("network", "none")

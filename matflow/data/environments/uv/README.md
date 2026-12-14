@@ -90,8 +90,11 @@ backend pulls an absent image, checks its digest/platform and runs its declared
 `--help` readiness check before registering `damask_grid`. It does not install Docker.
 
 Execution mounts the action's current directory at `/work`, disables container
-networking, removes the container afterwards and sets `OMP_NUM_THREADS=1`. The
-initial executable is serial/single-core. POSIX execution maps the invoking user's
+networking and removes the container afterwards. Submitted runs set
+`OMP_NUM_THREADS` from the workflow's `MATFLOW_RUN_NUM_THREADS`; when no thread
+allocation is supplied, the runtime default is 1. The host-side readiness check
+uses `OMP_NUM_THREADS=1`. The default is serial/single-core; workflow thread
+resources can request a different count. POSIX execution maps the invoking user's
 UID/GID to avoid creating root-owned workflow outputs. The image must remain
 available to the Docker daemon on each machine executing tasks; login-node checks
 are not compute-node verification. Docker-blocked clusters need a site-supported
@@ -128,12 +131,12 @@ are reflected without creating a new installation. Resolution records identify t
 as mutable development mode and include source paths, Git revisions and dirty status
 where available; they do not preserve the content of later edits or untracked files.
 
-The existing `test_damask_input_files` regression accepts `--provision-damask`
-and the editable source options directly through pytest. Its fixture provisions
-both DAMASK environments, verifies reuse, and then runs the existing scientific
-assertions. See the [test suite guide](../../../tests/README.md) for local and
-GitHub Actions usage. The test runner must already have a provisioning-capable SDK
-installed; the separate MTEX dependency/setup steps still apply.
+The `test_damask_input_files` regression consumes environments provisioned by
+`matflow env provision`. Pass any editable or wheel options to the provisioning
+CLI, then supply the environment source to the test with `--with-env-source`.
+See the [test suite guide](../../../tests/README.md) for local and GitHub Actions
+usage. The test runner must already have a provisioning-capable SDK installed;
+the separate MTEX dependency/setup steps still apply.
 
 Provisioning records are saved with each environment definition. Each submission
 embeds its selected environments and those records; `environment.provisioning`
