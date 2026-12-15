@@ -25,6 +25,14 @@ installations:
         requirements: uv/python.txt
         verify_application: true
         check_imports: [numpy, h5py, sklearn.gaussian_process, skops.io]
+      micromamba:
+        min_glibc: "2.28"
+        locks:
+          linux-64: conda/python-3.13.18-linux-64.lock
+          win-64: conda/python-3.13.18-win-64.lock
+          osx-arm64: conda/python-3.13.18-osx-arm64.lock
+        requirements: uv/python.txt
+        check_imports: [numpy, h5py, sklearn.gaussian_process, skops.io]
 
   gmsh-python-4.15.2:
     implementations:
@@ -35,6 +43,14 @@ installations:
         requirements: uv/gmsh.txt
         verify_application: true
         check_imports: [numpy, h5py, gmsh]
+      micromamba:
+        min_glibc: "2.28"
+        locks:
+          linux-64: conda/python-3.13.18-linux-64.lock
+          win-64: conda/python-3.13.18-win-64.lock
+          osx-arm64: conda/python-3.13.18-osx-arm64.lock
+        requirements: uv/gmsh.txt
+        check_imports: [numpy, h5py, gmsh]
 
   moose-processing-pyvista-0.49.3:
     implementations:
@@ -44,6 +60,14 @@ installations:
         python_versions: ["3.13", "3.12"]
         requirements: uv/moose-processing.txt
         verify_application: true
+        check_imports: [numpy, h5py, pyvista, pyvista.core.utilities, vtkmodules.vtkIOExodus]
+      micromamba:
+        min_glibc: "2.28"
+        locks:
+          linux-64: conda/python-3.13.18-linux-64.lock
+          win-64: conda/python-3.13.18-win-64.lock
+          osx-arm64: conda/python-3.13.18-osx-arm64.lock
+        requirements: uv/moose-processing.txt
         check_imports: [numpy, h5py, pyvista, pyvista.core.utilities, vtkmodules.vtkIOExodus]
 
   formable-python-0.1.22:
@@ -61,6 +85,20 @@ installations:
           - formable.tensile_test
           - formable.levenberg_marquardt
           - formable.yielding
+      micromamba:
+        min_glibc: "2.28"
+        locks:
+          linux-64: conda/python-3.13.18-linux-64.lock
+          win-64: conda/python-3.13.18-win-64.lock
+          osx-arm64: conda/python-3.13.18-osx-arm64.lock
+        requirements: uv/formable.txt
+        check_imports:
+          - numpy
+          - h5py
+          - formable
+          - formable.tensile_test
+          - formable.levenberg_marquardt
+          - formable.yielding
 
   defdap-python-1.3.1:
     implementations:
@@ -70,6 +108,14 @@ installations:
         python_versions: ["3.13", "3.12"]
         requirements: uv/defdap.txt
         verify_application: true
+        check_imports: [numpy, h5py, defdap.ebsd, defdap.hrdic, defdap.quat]
+      micromamba:
+        min_glibc: "2.28"
+        locks:
+          linux-64: conda/python-3.13.18-linux-64.lock
+          win-64: conda/python-3.13.18-win-64.lock
+          osx-arm64: conda/python-3.13.18-osx-arm64.lock
+        requirements: uv/defdap.txt
         check_imports: [numpy, h5py, defdap.ebsd, defdap.hrdic, defdap.quat]
 
   damask-python-3.1.0:
@@ -82,6 +128,14 @@ installations:
         verify_application: true
         check_imports: [numpy, h5py, damask, damask_parse]
         # Paired with damask version 3.1.0; locks damask-parse==0.6.2.
+      micromamba:
+        min_glibc: "2.28"
+        locks:
+          linux-64: conda/python-3.13.18-linux-64.lock
+          win-64: conda/python-3.13.18-win-64.lock
+          osx-arm64: conda/python-3.13.18-osx-arm64.lock
+        requirements: uv/damask-3.1.0.txt
+        check_imports: [numpy, h5py, damask, damask_parse]
 
   damask-python-3.0.0a7:
     implementations:
@@ -96,6 +150,14 @@ installations:
         # Lock-authoring constraints from the prototype:
         # damask==3.0.0a7.post0, numpy<2, and damask-parse==0.2.24.
         # The final lock must pin every dependency and include artifact hashes.
+      micromamba:
+        min_glibc: "2.28"
+        locks:
+          linux-64: conda/python-3.12.12-linux-64.lock
+          win-64: conda/python-3.12.12-win-64.lock
+          osx-arm64: conda/python-3.12.12-osx-arm64.lock
+        requirements: uv/damask-3.0.0a7.txt
+        check_imports: [numpy, h5py, damask, damask_parse]
 
   damask-python-3.0.0a3:
     implementations:
@@ -109,6 +171,14 @@ installations:
         check_imports: [numpy, h5py, damask, damask_parse]
         # Lock-authoring constraints from the prototype:
         # damask==3.0.0a3.post2, numpy<2, and damask-parse==0.2.24.
+      micromamba:
+        min_glibc: "2.28"
+        locks:
+          linux-64: conda/python-3.12.12-linux-64.lock
+          win-64: conda/python-3.12.12-win-64.lock
+          osx-arm64: conda/python-3.12.12-osx-arm64.lock
+        requirements: uv/damask-3.0.0a3.txt
+        check_imports: [numpy, h5py, damask, damask_parse]
 
 # Use unsuffixed names here; MatFlow accepts the legacy _env spelling in task
 # schemas and provisioning requests. Multiple roles may reference one installation.
@@ -201,6 +271,21 @@ environments:
           platform: linux/amd64
           executable: damask_grid
           verify_args: ["--help"]
+        micromamba:
+          type: damask-micromamba
+          platforms: [linux-x86_64, darwin-aarch64]
+          min_glibc: "2.28"
+          locks:
+            linux-64: conda/damask-grid-3.1.0-linux-64.lock
+            osx-arm64: conda/damask-grid-3.1.0-osx-arm64.lock
+          verify_application: false
+          check_commands: [[damask_grid, "--help"]]
+          executables:
+            - label: damask_grid
+              instances:
+                - command: damask_grid
+                  num_cores: 1
+                  parallel_mode: null
         apptainer:
           platforms: [linux]
           image: docker://damaskmultiphysics/damask-grid@sha256:f08b611a64d2254e2c3b5deb87653ac6e2e409d949fd0310b3d3491457d53042
@@ -227,6 +312,21 @@ environments:
           platform: linux/amd64
           executable: damask_grid
           verify_args: ["--help"]
+        micromamba:
+          type: damask-micromamba
+          platforms: [linux-x86_64, darwin-aarch64]
+          min_glibc: "2.28"
+          locks:
+            linux-64: conda/damask-grid-3.0.0a7-linux-64.lock
+            osx-arm64: conda/damask-grid-3.0.0a7-osx-arm64.lock
+          verify_application: false
+          check_commands: [[damask_grid, "--help"]]
+          executables:
+            - label: damask_grid
+              instances:
+                - command: damask_grid
+                  num_cores: 1
+                  parallel_mode: null
         apptainer:
           platforms: [linux]
           image: docker://eisenforschung/damask-grid@sha256:f4d800d72a6232d292777f6a6740170fb6a78e3d53900552170ba2f11acab7f9
@@ -269,3 +369,34 @@ environments:
           verify_args: ["--help"]
           environment:
             OMP_NUM_THREADS: "1"
+
+  julia:
+    # conda-forge only builds Julia for linux-64; Windows and macOS use the
+    # official julialang.org archives, verified against their SHA-256 checksums.
+    # Packages are locked by julia/Manifest.toml and installed in an isolated depot.
+    specifiers:
+      version: "1.13.4"
+    prefer: [micromamba, binary]
+    implementations:
+      micromamba:
+        type: julia-micromamba
+        platforms: [linux-x86_64]
+        min_glibc: "2.28"
+        locks:
+          linux-64: conda/julia-1.13.4-linux-64.lock
+        julia_project: julia
+        check_commands: [[julia, --startup-file=no, -e, using JSON3]]
+      binary:
+        type: julia-binary
+        platforms: [windows-x86_64, darwin-aarch64]
+        julia_project: julia
+        check_commands: [[julia, --startup-file=no, -e, using JSON3]]
+        distributions:
+          windows-x86_64:
+            source: https://julialang-s3.julialang.org/bin/winnt/x64/1.13/julia-1.13.4-win64.zip
+            sha256: ce956aa7c158be0e87be8b0857d950afab3b54e061e1b08f868087731d81417c
+            subdir: julia-1.13.4
+          darwin-aarch64:
+            source: https://julialang-s3.julialang.org/bin/mac/aarch64/1.13/julia-1.13.4-macaarch64.tar.gz
+            sha256: 8e58a1993ecbadb9a762a987eefa4e484b364a8560349609cc05e93287b9a8fe
+            subdir: julia-1.13.4

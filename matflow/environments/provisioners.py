@@ -5,8 +5,11 @@ from __future__ import annotations
 from dataclasses import asdict
 from textwrap import dedent
 from pathlib import Path
+import hashlib
 import os
 import json
+import platform
+import re
 import shlex
 import subprocess
 import tempfile
@@ -26,12 +29,15 @@ from hpcflow.sdk.environments.binaries import (
 from hpcflow.sdk.environments.provisioners import (
     EnvironmentProvisioner,
     DockerProvisioner,
+    MicromambaProvisioner,
     UVProvisioner,
     InstallResult,
     ProvisioningError,
 )
+from hpcflow.sdk.environments.provisioners.base import run_command
 from hpcflow.sdk.core.environment import Environment
 from hpcflow.sdk.submission.shells import get_shell
+from hpcflow.sdk.utils.files import remove_tree
 
 
 class DamaskDockerProvisioner(DockerProvisioner):
@@ -52,6 +58,337 @@ class DamaskDockerProvisioner(DockerProvisioner):
 
     def get_network(self) -> str | None:
         return self.definition.get("network", "none")
+
+
+class DamaskMicromambaProvisioner(MicromambaProvisioner):
+    """Run the native solver with the workflow's allocated thread count."""
+
+    def get_environment(self, prefix: Path | None = None) -> Environment:
+        environment = super().get_environment(prefix)
+        if self.app.config.default_shell == "bash":
+            threads = 'export OMP_NUM_THREADS="${MATFLOW_RUN_NUM_THREADS:-1}"'
+        else:
+            threads = (
+                "if ($env:MATFLOW_RUN_NUM_THREADS) "
+                "{ $env:OMP_NUM_THREADS = $env:MATFLOW_RUN_NUM_THREADS } "
+                "else { $env:OMP_NUM_THREADS = '1' }"
+            )
+        return self.app.Environment(
+            name=environment.name,
+            specifiers=environment.specifiers,
+            setup=[*(environment.setup or ()), threads],
+            setup_label=environment.setup_label,
+            executables=list(environment.executables),
+        )
+
+
+_JULIA_INSTANTIATE = "using Pkg; Pkg.offline(false); Pkg.instantiate(); Pkg.precompile()"
+
+
+def _shell_quote(shell: str, value: str) -> str:
+    return shlex.quote(value) if shell == "bash" else "'" + value.replace("'", "''") + "'"
+
+
+def _read_julia_project(
+    app: BaseApp, definition: Mapping[str, Any], specifiers: Mapping[str, str], source: str
+) -> dict[str, bytes]:
+    """Read the pinned Pkg project; Manifest.toml git-tree hashes are verified by Pkg."""
+    from hpcflow.sdk.environments import relative_source
+    from hpcflow.sdk.environments.catalogue import read_bytes
+
+    reference = definition.get("julia_project")
+    if not isinstance(reference, str) or not reference:
+        raise ValueError(
+            "julia_project must be a directory containing Project.toml and Manifest.toml."
+        )
+    files = {}
+    for name in ("Project.toml", "Manifest.toml"):
+        path = reference.rstrip("/") + "/" + name
+        files[name] = read_bytes(
+            app,
+            path if path.startswith("builtin://") else relative_source(source, path),
+        )
+    match = re.search(
+        rb'^julia_version = "([^"]+)"$', files["Manifest.toml"], flags=re.MULTILINE
+    )
+    if match is None:
+        raise ValueError("The Julia Manifest.toml must record its julia_version.")
+    expected = specifiers.get("version")
+    if expected is not None and match[1].decode() != expected:
+        raise ValueError(
+            f"The Julia Manifest.toml was resolved with Julia {match[1].decode()}, "
+            f"not {expected}."
+        )
+    return files
+
+
+def _julia_project_sha256(files: Mapping[str, bytes]) -> str:
+    digest = hashlib.sha256()
+    for name in sorted(files):
+        digest.update(name.encode() + b"\0" + hashlib.sha256(files[name]).digest())
+    return digest.hexdigest()
+
+
+def _julia_setup(shell: str, prefix: Path) -> list[str]:
+    """Isolate packages in the prefix depot, keeping Julia's bundled depots."""
+    variables = {
+        "JULIA_PROJECT": str(prefix / "julia-project"),
+        # A trailing separator appends the bundled depots, excluding ~/.julia.
+        "JULIA_DEPOT_PATH": str(prefix / "julia-depot") + os.pathsep,
+        "JULIA_LOAD_PATH": os.pathsep.join(["@", "@stdlib"]),
+        # Jobs use the installed project; provisioning re-enables Pkg's network use.
+        "JULIA_PKG_OFFLINE": "true",
+    }
+    if shell == "bash":
+        return [
+            f"export {key}={_shell_quote(shell, value)}"
+            for key, value in variables.items()
+        ]
+    return [
+        f"$env:{key} = {_shell_quote(shell, value)}" for key, value in variables.items()
+    ]
+
+
+def _julia_executables(app: BaseApp, command: str) -> list[Any]:
+    return [
+        app.Executable(
+            label=label,
+            instances=[
+                app.ExecutableInstance(
+                    command=command + suffix,
+                    num_cores=1,
+                    parallel_mode=None,
+                )
+            ],
+        )
+        for label, suffix in (
+            ("julia", " --startup-file=no"),
+            ("julia_script", ' --startup-file=no "<<script_path>>" <<args>>'),
+        )
+    ]
+
+
+def _validate_check_commands(definition: Mapping[str, Any]) -> None:
+    commands = definition.get("check_commands", [])
+    if not isinstance(commands, list) or any(
+        not isinstance(command, list)
+        or not command
+        or any(not isinstance(arg, str) or not arg for arg in command)
+        for command in commands
+    ):
+        raise ValueError("check_commands must be a list of nonempty argument lists.")
+
+
+def _install_julia_project(
+    app: BaseApp,
+    files: Mapping[str, bytes] | None,
+    prefix: Path,
+    setup: list[str],
+    root: Path,
+) -> None:
+    if files is None:
+        raise ProvisioningError("The Julia project was not prepared.")
+    project = prefix / "julia-project"
+    project.mkdir(parents=True, exist_ok=True)
+    for name, contents in files.items():
+        (project / name).write_bytes(contents)
+    run_command(
+        app, ["julia", "--startup-file=no", "-e", _JULIA_INSTANTIATE], setup, root
+    )
+
+
+class JuliaMicromambaProvisioner(MicromambaProvisioner):
+    """Julia from a conda lock, with a Pkg-locked project in an isolated depot."""
+
+    settings = MicromambaProvisioner.settings | {"julia_project"}
+    julia_project: dict[str, bytes] | None = None
+
+    def prepare(self, source: str, variables: Mapping[str, str]) -> bytes:
+        self.definition.setdefault("python_environment", False)
+        contents = super().prepare(source, variables)
+        self.julia_project = _read_julia_project(
+            self.app, self.definition, self.specifiers, source
+        )
+        return contents
+
+    def identity_definition(self) -> dict[str, Any]:
+        definition = super().identity_definition()
+        if self.julia_project is not None:
+            definition["julia_project_sha256"] = _julia_project_sha256(
+                self.julia_project
+            )
+        return definition
+
+    def get_environment(self, prefix: Path | None = None) -> Environment:
+        environment = super().get_environment(prefix)
+        assert prefix is not None
+        return self.app.Environment(
+            name=environment.name,
+            specifiers=environment.specifiers,
+            setup=[
+                *(environment.setup or ()),
+                *_julia_setup(self.app.config.default_shell, prefix),
+            ],
+            setup_label=environment.setup_label,
+            executables=[
+                *environment.executables,
+                *_julia_executables(self.app, "julia"),
+            ],
+        )
+
+    def finish_prefix(self, prefix: Path, environment: Environment, root: Path) -> None:
+        _install_julia_project(
+            self.app, self.julia_project, prefix, list(environment.setup or ()), root
+        )
+
+
+class JuliaBinaryProvisioner(EnvironmentProvisioner):
+    """Official checksum-pinned Julia binaries, with a Pkg-locked project."""
+
+    method = "binary"
+    settings = EnvironmentProvisioner.settings | {
+        "distributions",
+        "distribution",
+        "julia_project",
+        "check_commands",
+    }
+    julia_project: dict[str, bytes] | None = None
+
+    @staticmethod
+    def platform_key() -> str:
+        machine = platform.machine().lower()
+        machine = {"amd64": "x86_64", "arm64": "aarch64"}.get(machine, machine)
+        return f"{platform.system().lower()}-{machine}"
+
+    def prepare(self, source: str, variables: Mapping[str, str]) -> None:
+        super().prepare(source, variables)
+        distributions = self.definition.get("distributions")
+        if not isinstance(distributions, dict) or not distributions:
+            raise ValueError(
+                "Julia binaries need distributions keyed by platform, e.g. windows-x86_64."
+            )
+        key = self.platform_key()
+        if key not in distributions:
+            raise ValueError(f"No Julia binary distribution for {key}.")
+        self.definition["distribution"] = prepare_binary(distributions[key], source)
+        _validate_check_commands(self.definition)
+        self.julia_project = _read_julia_project(
+            self.app, self.definition, self.specifiers, source
+        )
+        return None
+
+    def identity_definition(self) -> dict[str, Any]:
+        # Only the selected platform's archive affects this installation.
+        definition = {
+            key: value
+            for key, value in super().identity_definition().items()
+            if key != "distributions"
+        }
+        if self.julia_project is not None:
+            definition["julia_project_sha256"] = _julia_project_sha256(
+                self.julia_project
+            )
+        return definition
+
+    def installation_prefix(self, root: Path, fingerprint: str) -> Path:
+        return root / "envs" / f"julia-{fingerprint}"
+
+    def _bin(self, prefix: Path) -> Path:
+        payload = prefix / "julia" / "payload"
+        return contained_path(payload, self.definition["distribution"]["subdir"]) / "bin"
+
+    def get_environment(self, prefix: Path | None = None) -> Environment:
+        if prefix is None:
+            raise ProvisioningError("Julia binaries need an installation prefix.")
+        shell = self.app.config.default_shell
+        if shell not in ("bash", "powershell"):
+            raise ProvisioningError("Julia provisioning supports Bash or PowerShell.")
+        directory = _shell_quote(shell, str(self._bin(prefix)))
+        path = (
+            f'export PATH={directory}:"$PATH"'
+            if shell == "bash"
+            else f"$env:PATH = {directory} + [IO.Path]::PathSeparator + $env:PATH"
+        )
+        return self.app.Environment(
+            name=self.name,
+            specifiers=self.specifiers,
+            setup=[*self.definition.get("setup", []), path, *_julia_setup(shell, prefix)],
+            setup_label="julia",
+            executables=_julia_executables(self.app, "julia"),
+        )
+
+    def _check_commands(self, environment: Environment, root: Path) -> None:
+        for command in self.definition.get("check_commands", []):
+            run_command(self.app, command, environment.setup or (), root)
+
+    def install(
+        self,
+        plan: ProvisionPlan,
+        environment: Environment,
+        *,
+        reuse_definition: bool,
+        uv_executable: str | Path | None = None,
+    ) -> InstallResult:
+        if plan.prefix is None or plan.record_root is None:
+            raise ProvisioningError("Incomplete Julia binary plan.")
+        prefix, managed = plan.prefix, plan.record_root
+        marker = prefix / ".hpcflow-provisioning.json"
+        distribution = self.definition["distribution"]
+        reuse = prefix.exists() or prefix.is_symlink()
+        if reuse:
+            try:
+                data = json.loads(marker.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                data = None
+            if (
+                prefix.is_symlink()
+                or not isinstance(data, dict)
+                or data.get("fingerprint") != plan.fingerprint
+                or data.get("method") != self.method
+            ):
+                raise ProvisioningError(
+                    f"Unrecognised environment at {prefix}; refusing to overwrite it."
+                )
+            record = verify_binary(prefix / "julia", distribution)
+        else:
+            try:
+                prefix.mkdir(parents=True)
+                _, record = install_binary(prefix / "julia", distribution, managed)
+                _install_julia_project(
+                    self.app,
+                    self.julia_project,
+                    prefix,
+                    list(environment.setup or ()),
+                    managed,
+                )
+                self._check_commands(environment, managed)
+                marker.write_text(
+                    json.dumps({"fingerprint": plan.fingerprint, "method": self.method})
+                    + "\n",
+                    encoding="utf-8",
+                    newline="\n",
+                )
+            except BaseException:
+                if (
+                    prefix.exists()
+                    and not prefix.is_symlink()
+                    and prefix.resolve().parent == (managed / "envs").resolve()
+                ):
+                    remove_tree(prefix)
+                raise
+        if reuse:
+            self._check_commands(environment, managed)
+        return InstallResult(
+            "reused" if reuse else "created",
+            True,
+            {"julia": record, "commands": self.definition.get("check_commands", [])},
+        )
+
+    def check(self, environment: Environment) -> dict[str, Any]:
+        prefix = Path((environment.provisioning or {})["installation"]["prefix"])
+        record = verify_binary(prefix / "julia", self.definition["distribution"])
+        self._check_commands(environment, prefix.parent.parent)
+        return {"julia": record, "commands": self.definition.get("check_commands", [])}
 
 
 class Dream3DProvisioner(UVProvisioner):

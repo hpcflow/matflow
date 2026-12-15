@@ -4,7 +4,10 @@ from hpcflow.sdk.config import ConfigOptions
 from matflow._version import __version__
 from matflow.environments.provisioners import (
     DamaskDockerProvisioner,
+    DamaskMicromambaProvisioner,
     Dream3DProvisioner,
+    JuliaBinaryProvisioner,
+    JuliaMicromambaProvisioner,
     MatlabProvisioner,
 )
 from matflow.encoders import get_encoders, get_decoders
@@ -43,7 +46,10 @@ app: sdk_app.App = sdk_app.App(
     workflows_dir="data.workflows",  # relative to root package
     env_implementation_classes={
         "damask-docker": DamaskDockerProvisioner,
+        "damask-micromamba": DamaskMicromambaProvisioner,
         "dream3d": Dream3DProvisioner,
+        "julia-binary": JuliaBinaryProvisioner,
+        "julia-micromamba": JuliaMicromambaProvisioner,
         "matlab-existing": MatlabProvisioner,
     },
     environment_name_suffix="_env",

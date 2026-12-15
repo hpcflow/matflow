@@ -1,0 +1,54 @@
+# Inputs for the explicit conda locks in this directory.
+# Regenerate with: python tools/update_conda_locks.py --micromamba PATH
+#
+# Each `environment` uses conda's environment.yml form (`channels` and
+# `dependencies`). Python packages belong in the paired `uv/` requirements
+# exports, not `pip:` entries here. Locks are written as `NAME-PLATFORM.lock`.
+
+schema_version: 1
+
+# Virtual packages assumed during solving: the oldest supported targets.
+overrides:
+  glibc: "2.28"
+  osx: "11.0"
+
+locks:
+  python-3.13.18:
+    platforms: [win-64, linux-64, osx-arm64]
+    environment:
+      channels: [conda-forge]
+      dependencies:
+        - python=3.13.18
+
+  python-3.12.12:
+    platforms: [win-64, linux-64, osx-arm64]
+    environment:
+      channels: [conda-forge]
+      dependencies:
+        - python=3.12.12
+
+  # conda-forge has no Windows DAMASK Grid build and no 3.0.0a3 solver.
+  damask-grid-3.1.0:
+    platforms: [linux-64, osx-arm64]
+    environment:
+      channels: [conda-forge]
+      dependencies:
+        - python=3.13.18
+        - damask-grid=3.1.0
+
+  damask-grid-3.0.0a7:
+    platforms: [linux-64, osx-arm64]
+    environment:
+      channels: [conda-forge]
+      dependencies:
+        - python=3.13.18
+        - damask-grid=3.0.0a7
+
+  # conda-forge builds Julia only for linux-64; other platforms use the
+  # checksum-pinned official binaries in catalogue.yaml.
+  julia-1.13.4:
+    platforms: [linux-64]
+    environment:
+      channels: [conda-forge]
+      dependencies:
+        - julia=1.13.4

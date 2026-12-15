@@ -3,7 +3,9 @@
 `catalogue.yaml` defines environment roles, version selectors and available
 implementations. Catalogue entries use unsuffixed names; legacy names ending in
 `_env` still work in task schemas and provisioning requests. The `uv/` directory
-contains Python dependency locks.
+contains Python dependency locks. The `conda/` directory contains explicit
+micromamba locks for those Python environments, selected DAMASK solvers and
+Julia; see [conda/README.md](conda/README.md).
 
 DAMASK solver versions 3.1.0, 3.0.0-alpha7 and 3.0.0-alpha3 offer Docker,
 Apptainer and Singularity implementations using the same pinned OCI source.
@@ -33,6 +35,32 @@ needed. MPI/multi-node launch policies are not configured by these definitions.
 
 Windows/macOS cannot provision SIF environments directly. Provision on the
 cluster. Submission checks run on the submission host, not on compute nodes.
+
+## Julia 1.13.4
+
+The `julia` environment provides `julia` and `julia_script` executables
+(for example `<<executable:julia>> script.jl`) with the packages locked in
+[`julia/Manifest.toml`](julia/Manifest.toml), currently JSON3. Linux x86-64
+uses the micromamba lock; Windows x86-64 and macOS Apple Silicon download the
+official julialang.org archive, which is checked against its SHA-256. Either way,
+provisioning copies the project into the installation, runs `Pkg.instantiate()`
+and `Pkg.precompile()` into a depot inside it, then checks `using JSON3`.
+
+```console
+matflow env provision julia
+```
+
+Jobs use that project and depot (`JULIA_PROJECT` and `JULIA_DEPOT_PATH`), not
+`~/.julia`, and set `JULIA_PKG_OFFLINE=true`, so they do not download packages.
+To change the packages, edit the project with the same Julia version and an
+empty temporary depot, then copy both `Project.toml` and `Manifest.toml` here:
+
+```console
+JULIA_DEPOT_PATH=/tmp/depot: julia --project=matflow/data/environments/julia -e 'using Pkg; Pkg.add("JSON3")'
+```
+
+Changing either file changes the installation fingerprint. The Manifest's
+`julia_version` must match the environment's `version` specifier.
 
 ## DREAM.3D 6.5.171
 
