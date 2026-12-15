@@ -18,20 +18,20 @@ def test_all_python_discovers_builtin_roles_without_native_tools():
     plans = plan_environments(mf.app, python_only=True)
     by_name = {plan.name: plan for plan in plans}
     assert {
-        "python_env",
-        "damask_parse_env",
-        "sklearn_env",
-        "formable_env",
-        "defdap_env",
-        "gmsh_env",
-        "moose_processing_env",
+        "python",
+        "damask_parse",
+        "sklearn",
+        "formable",
+        "defdap",
+        "gmsh",
+        "moose_processing",
     } <= by_name.keys()
-    assert {"dream_3D_env", "damask_env"}.isdisjoint(by_name)
+    assert {"dream_3D", "damask"}.isdisjoint(by_name)
     assert all(isinstance(plan.provider, UVProvisioner) for plan in plans)
     assert all(plan.provider.verify_application for plan in plans)
-    assert by_name["python_env"].prefix == by_name["sklearn_env"].prefix
-    assert by_name["damask_parse_env"].specifiers == {"version": "3.1.0"}
-    assert by_name["moose_processing_env"].specifiers == {"pyvista_version": "0.49.3"}
+    assert by_name["python"].prefix == by_name["sklearn"].prefix
+    assert by_name["damask_parse"].specifiers == {"version": "3.1.0"}
+    assert by_name["moose_processing"].specifiers == {"pyvista_version": "0.49.3"}
     for plan in plans:
         assert plan.requirements and b"--hash=sha256:" in plan.requirements
         environment = plan.provider.get_environment(plan.prefix)
@@ -43,18 +43,18 @@ def test_scientific_checks_cover_the_imports_used_by_task_scripts():
         mf.app, names=["gmsh_env", "sklearn_env", "moose_processing_env"]
     )
     by_name = {plan.name: plan for plan in plans}
-    assert "gmsh" in by_name["gmsh_env"].implementation["check_imports"]
+    assert "gmsh" in by_name["gmsh"].implementation["check_imports"]
     assert (
         "sklearn.gaussian_process"
-        in by_name["sklearn_env"].implementation["check_imports"]
+        in by_name["sklearn"].implementation["check_imports"]
     )
     assert (
         "pyvista.core.utilities"
-        in by_name["moose_processing_env"].implementation["check_imports"]
+        in by_name["moose_processing"].implementation["check_imports"]
     )
     assert (
         "vtkmodules.vtkIOExodus"
-        in by_name["moose_processing_env"].implementation["check_imports"]
+        in by_name["moose_processing"].implementation["check_imports"]
     )
 
 
@@ -156,6 +156,6 @@ def test_builtin_defaults_and_discovery_need_no_external_software():
     plans = plan_environments(mf.app, names=["damask_env", "damask_parse_env"])
     assert all(plan.specifiers["version"] == "3.1.0" for plan in plans)
     rows = describe_catalogue(mf.app)
-    assert any(row["name"] == "dream_3D_env" for row in rows)
-    for name in ["damask_env", "damask_parse_env"]:
+    assert any(row["name"] == "dream_3D" for row in rows)
+    for name in ["damask", "damask_parse"]:
         assert sum(row["default"] for row in rows if row["name"] == name) == 1

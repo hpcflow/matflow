@@ -19,6 +19,7 @@ installations:
   matflow-python:
     implementations:
       uv:
+        min_glibc: "2.28"
         python: "3.13.18"
         python_versions: ["3.13", "3.12"]
         requirements: uv/python.txt
@@ -28,6 +29,7 @@ installations:
   gmsh-python-4.15.2:
     implementations:
       uv:
+        min_glibc: "2.28"
         python: "3.13.18"
         python_versions: ["3.13", "3.12"]
         requirements: uv/gmsh.txt
@@ -37,6 +39,7 @@ installations:
   moose-processing-pyvista-0.49.3:
     implementations:
       uv:
+        min_glibc: "2.28"
         python: "3.13.18"
         python_versions: ["3.13", "3.12"]
         requirements: uv/moose-processing.txt
@@ -46,6 +49,7 @@ installations:
   formable-python-0.1.22:
     implementations:
       uv:
+        min_glibc: "2.28"
         python: "3.13.18"
         python_versions: ["3.13", "3.12"]
         requirements: uv/formable.txt
@@ -61,6 +65,7 @@ installations:
   defdap-python-1.3.1:
     implementations:
       uv:
+        min_glibc: "2.28"
         python: "3.13.18"
         python_versions: ["3.13", "3.12"]
         requirements: uv/defdap.txt
@@ -70,16 +75,18 @@ installations:
   damask-python-3.1.0:
     implementations:
       uv:
+        min_glibc: "2.28"
         python: "3.13.18"
         python_versions: ["3.13", "3.12"]
         requirements: uv/damask-3.1.0.txt
         verify_application: true
         check_imports: [numpy, h5py, damask, damask_parse]
-        # Paired with damask_env version 3.1.0; locks damask-parse==0.6.2.
+        # Paired with damask version 3.1.0; locks damask-parse==0.6.2.
 
   damask-python-3.0.0a7:
     implementations:
       uv:
+        min_glibc: "2.28"
         # The legacy parsers need NumPy < 2, which has no Python 3.13 wheels.
         python: "3.12.12"
         python_versions: ["3.12"]
@@ -93,6 +100,7 @@ installations:
   damask-python-3.0.0a3:
     implementations:
       uv:
+        min_glibc: "2.28"
         # The legacy parsers need NumPy < 2, which has no Python 3.13 wheels.
         python: "3.12.12"
         python_versions: ["3.12"]
@@ -102,10 +110,10 @@ installations:
         # Lock-authoring constraints from the prototype:
         # damask==3.0.0a3.post2, numpy<2, and damask-parse==0.2.24.
 
-# Names below match those used by existing task schemas. Installation identities
-# are separate from these names; multiple roles may reference one installation.
+# Use unsuffixed names here; MatFlow accepts the legacy _env spelling in task
+# schemas and provisioning requests. Multiple roles may reference one installation.
 environments:
-  matlab_env:
+  matlab:
     prefer: [existing]
     implementations:
       existing:
@@ -114,36 +122,36 @@ environments:
         mtex_path: "<<var:mtex_path[default=]>>"
         matlab_runtime_path: "<<var:matlab_runtime_path[default=]>>"
 
-  python_env:
+  python:
     installation: matflow-python
 
-  sklearn_env:
+  sklearn:
     specifiers:
       version: "1.10.0"
     installation: matflow-python
 
-  gmsh_env:
+  gmsh:
     specifiers:
       version: "4.15.2"
     installation: gmsh-python-4.15.2
 
-  moose_processing_env:
+  moose_processing:
     # Identifies the parser library, independently of the native Proteus version.
     specifiers:
       pyvista_version: "0.49.3"
     installation: moose-processing-pyvista-0.49.3
 
-  formable_env:
+  formable:
     specifiers:
       version: "0.1.22"
     installation: formable-python-0.1.22
 
-  defdap_env:
+  defdap:
     specifiers:
       version: "1.3.1"
     installation: defdap-python-1.3.1
 
-  damask_parse_env:
+  damask_parse:
     - default: true
       specifiers:
         version: "3.1.0"
@@ -155,13 +163,14 @@ environments:
         version: "3.0.0a3"
       installation: damask-python-3.0.0a3
 
-  dream_3D_env:
+  dream_3D:
     specifiers:
       version: "6.5.171"
     prefer: [uv]
     implementations:
       uv:
         type: dream3d
+        min_glibc: "2.28"
         windows_compatibility: WIN8RTM
         platforms: [windows-x86_64, linux-x86_64]
         python: "3.13.18"
@@ -175,7 +184,7 @@ environments:
           sha256: "<<var:dream3d_sha256[default=]>>"
           subdir: "<<var:dream3d_subdir[default=.]>>"
 
-  damask_env:
+  damask:
     # Solver labels follow existing task-schema conditions (3.0.0-alpha7).
     # Python-package selectors above use their PEP 440 forms (3.0.0a7).
     # Docker Hub tags were resolved to immutable digests on 2026-12-12.

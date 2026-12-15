@@ -1,14 +1,16 @@
 # Built-in environments
 
 `catalogue.yaml` defines environment roles, version selectors and available
-implementations. The `uv/` directory contains Python dependency locks.
+implementations. Catalogue entries use unsuffixed names; legacy names ending in
+`_env` still work in task schemas and provisioning requests. The `uv/` directory
+contains Python dependency locks.
 
 DAMASK solver versions 3.1.0, 3.0.0-alpha7 and 3.0.0-alpha3 offer Docker,
 Apptainer and Singularity implementations using the same pinned OCI source.
 Docker remains the default. On a Linux cluster, select explicitly:
 
 ```console
-matflow env provision --name damask_env --specifier version 3.1.0 --method apptainer
+matflow env provision damask --specifier version 3.1.0 --method apptainer
 ```
 
 Use `--method singularity` for sites providing that command. Both methods require
@@ -18,7 +20,7 @@ readiness command and records its SHA-256. Jobs use the local SIF without pulls.
 The image directory must be visible at the same path on compute nodes.
 
 A site selection manifest can use `prefer: [apptainer]` (or `[singularity]`) and
-`setup: ["module load apptainer"]` for `damask_env`. Use the actual module name
+`setup: ["module load apptainer"]` for `damask`. Use the actual module name
 provided by the site. Module setup runs for provisioning, checks and jobs.
 Choose a provisioning root on shared storage and configure temporary space and
 engine caches through site setup when needed for large image conversions.
@@ -40,7 +42,7 @@ DREAM.3D 6.5.171. BlueQuartz now supplies it on request:
 404. DREAM3D-NX is a separate successor; do not substitute its executable for
 PipelineRunner in these legacy task schemas.
 
-The `dream_3D_env` role uses `Dream3DProvisioner`: a managed native distribution
+The `dream_3D` role uses `Dream3DProvisioner`: a managed native distribution
 plus a UV Python environment containing MatFlow/HPCFlow and the scientific/parser
 lock. It provides both `dream_3D_runner` and `python_script`, as the existing
 tasks require. Python currently reuses the tested DAMASK 3.1 parser lock, which
@@ -49,7 +51,7 @@ also installs the DAMASK Python library.
 Import an extracted Windows installation:
 
 ```powershell
-matflow env provision --name dream_3D_env --var dream3d_source 'C:\software\DREAM3D-6.5.171-Win64'
+matflow env provision dream_3D --var dream3d_source 'C:\software\DREAM3D-6.5.171-Win64'
 ```
 
 Local directories are hashed during planning and reused in place; they must remain

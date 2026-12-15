@@ -46,6 +46,7 @@ app: sdk_app.App = sdk_app.App(
         "dream3d": Dream3DProvisioner,
         "matlab-existing": MatlabProvisioner,
     },
+    environment_name_suffix="_env",
     config_options=config_options,
     remote_import_dir="github://hpcflow:matflow-configs@main",
     data_manifest_dir="matflow.data.data_manifests",
