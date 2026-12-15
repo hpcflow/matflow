@@ -48,10 +48,21 @@ and `Pkg.precompile()` into a depot inside it, then checks `using JSON3`.
 
 ```console
 matflow env provision julia
+matflow env repl -n julia
+matflow env shell -n julia
 ```
 
-Jobs use that project and depot (`JULIA_PROJECT` and `JULIA_DEPOT_PATH`), not
-`~/.julia`, and set `JULIA_PKG_OFFLINE=true`, so they do not download packages.
+The REPL and shell use the same project and depot as jobs (`JULIA_PROJECT` and
+`JULIA_DEPOT_PATH`), not `~/.julia`, and both set `JULIA_PKG_OFFLINE=true`.
+In the Julia REPL, try `using JSON3` and use `exit()` to return to your shell.
+In the environment shell, run `julia`, try `using JSON3`, then type `exit` to
+return to your original shell. Python environments support
+`matflow env repl -n python` and `matflow env shell -n python`; bare `python`
+uses the managed interpreter. If a previously provisioned environment lacks
+the `repl` executable, repeat its original provisioning command with
+`--replace`. Inspect the managed environment in the REPL, but change its package
+list in the source project rather than installing packages into the managed copy.
+
 To change the packages, edit the project with the same Julia version and an
 empty temporary depot, then copy both `Project.toml` and `Manifest.toml` here:
 

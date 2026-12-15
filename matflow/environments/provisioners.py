@@ -90,7 +90,10 @@ def _shell_quote(shell: str, value: str) -> str:
 
 
 def _read_julia_project(
-    app: BaseApp, definition: Mapping[str, Any], specifiers: Mapping[str, str], source: str
+    app: BaseApp,
+    definition: Mapping[str, Any],
+    specifiers: Mapping[str, str],
+    source: str,
 ) -> dict[str, bytes]:
     """Read the pinned Pkg project; Manifest.toml git-tree hashes are verified by Pkg."""
     from hpcflow.sdk.environments import relative_source
@@ -149,7 +152,15 @@ def _julia_setup(shell: str, prefix: Path) -> list[str]:
     ]
 
 
-def _julia_executables(app: BaseApp, command: str) -> list[Any]:
+def _julia_executables(
+    app: BaseApp, command: str, *, include_repl: bool = True
+) -> list[Executable]:
+    commands = [
+        ("julia", " --startup-file=no"),
+        ("julia_script", ' --startup-file=no "<<script_path>>" <<args>>'),
+    ]
+    if include_repl:
+        commands.append(("repl", " --startup-file=no"))
     return [
         app.Executable(
             label=label,
@@ -161,10 +172,7 @@ def _julia_executables(app: BaseApp, command: str) -> list[Any]:
                 )
             ],
         )
-        for label, suffix in (
-            ("julia", " --startup-file=no"),
-            ("julia_script", ' --startup-file=no "<<script_path>>" <<args>>'),
-        )
+        for label, suffix in commands
     ]
 
 
@@ -214,9 +222,7 @@ class JuliaMicromambaProvisioner(MicromambaProvisioner):
     def identity_definition(self) -> dict[str, Any]:
         definition = super().identity_definition()
         if self.julia_project is not None:
-            definition["julia_project_sha256"] = _julia_project_sha256(
-                self.julia_project
-            )
+            definition["julia_project_sha256"] = _julia_project_sha256(self.julia_project)
         return definition
 
     def get_environment(self, prefix: Path | None = None) -> Environment:
@@ -232,7 +238,11 @@ class JuliaMicromambaProvisioner(MicromambaProvisioner):
             setup_label=environment.setup_label,
             executables=[
                 *environment.executables,
-                *_julia_executables(self.app, "julia"),
+                *_julia_executables(
+                    self.app,
+                    "julia",
+                    include_repl="repl" not in environment.executables.list_attrs(),
+                ),
             ],
         )
 
@@ -285,9 +295,7 @@ class JuliaBinaryProvisioner(EnvironmentProvisioner):
             if key != "distributions"
         }
         if self.julia_project is not None:
-            definition["julia_project_sha256"] = _julia_project_sha256(
-                self.julia_project
-            )
+            definition["julia_project_sha256"] = _julia_project_sha256(self.julia_project)
         return definition
 
     def installation_prefix(self, root: Path, fingerprint: str) -> Path:
@@ -627,6 +635,7 @@ class Dream3DProvisioner(UVProvisioner):
 
 if TYPE_CHECKING:
     from hpcflow.sdk.app import BaseApp
+    from hpcflow.sdk.core.environment import Executable
 
 
 class MatlabProvisioner(EnvironmentProvisioner):
@@ -769,39 +778,47 @@ def _build_matlab_environment(
         f"& {quote_ps(matlab_exe)} -batch \"addpath('<<script_dir>>'); "
         '<<script_name_no_ext>> <<args>>"'
     )
-    run_mtex_cmd_posix = dedent(f"""\
+    run_mtex_cmd_posix = dedent(
+        f"""\
         MTEX_DIR={shlex.quote(str(mtex_path))}
         while IFS= read -r -d '' dir; do
             MATLABPATH="${{dir}}:${{MATLABPATH:-}}"
         done < <(find "$MTEX_DIR" -type d ! -path '*/.git*' ! -path '*@*' ! -path '*private*' -print0)
         export MATLABPATH
         {shlex.quote(str(matlab_exe))} -softwareopengl -singleCompThread -batch "addpath('<<script_dir>>'); <<script_name_no_ext>> <<args>>"
-        """)
+        """
+    )
     compile_mtex_cmd_nt = (
         f"$mtex_path = {quote_ps(mtex_path)}\n"
         f'& {quote_ps(matlab_mcc)} -R -singleCompThread -m "<<script_path>>" <<args>> -o matlab_exe -a "$mtex_path/data" -a "$mtex_path/plotting/plotting_tools/colors.mat"'
     )
 
-    compile_mtex_cmd_posix = dedent(f"""\
+    compile_mtex_cmd_posix = dedent(
+        f"""\
         MTEX_DIR={shlex.quote(str(mtex_path))}
         MTEX_INCLUDE=()
         while IFS= read -r -d '' dir; do
             MTEX_INCLUDE+=(-I "$dir")
         done < <(find "$MTEX_DIR" -type d ! -path '*/.git*' ! -path '*@*' ! -path '*private*' ! -path '*data*' ! -path '*makeDoc*' ! -path '*templates*' ! -path '*nfft_openMP*' ! -path '*compatibility/*' -print0)
         {shlex.quote(str(matlab_mcc))} -R -singleCompThread -R -softwareopengl -m "<<script_path>>" <<args>> -o matlab_exe "${{MTEX_INCLUDE[@]}}" -a "$MTEX_DIR/data" -a "$MTEX_DIR/plotting/plotting_tools/colors.mat"
-        """)
+        """
+    )
 
     run_compiled_mtex_nt = R".\matlab_exe.exe <<args>>"
-    run_compiled_mtex_posix = dedent(f"""\
+    run_compiled_mtex_posix = dedent(
+        f"""\
         export MATLAB_RUNTIME={shlex.quote(str(matlab_runtime_path))}
         ./run_matlab_exe.sh "$MATLAB_RUNTIME" <<args>>
-        """)
+        """
+    )
 
     run_precompiled_mtex_nt = "& <<program_path>> <<args>>"
-    run_precompiled_mtex_posix = dedent(f"""\
+    run_precompiled_mtex_posix = dedent(
+        f"""\
         export MATLAB_RUNTIME={shlex.quote(str(matlab_runtime_path))}
         "<<program_path>>" "$MATLAB_RUNTIME" <<args>>
-        """)
+        """
+    )
 
     executables = []
 

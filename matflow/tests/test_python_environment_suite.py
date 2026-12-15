@@ -35,7 +35,7 @@ def test_all_python_discovers_builtin_roles_without_native_tools():
     for plan in plans:
         assert plan.requirements and b"--hash=sha256:" in plan.requirements
         environment = plan.provider.get_environment(plan.prefix)
-        assert {exe.label for exe in environment.executables} == {"python_script"}
+        assert {exe.label for exe in environment.executables} == {"python_script", "repl"}
 
 
 def test_scientific_checks_cover_the_imports_used_by_task_scripts():
@@ -45,8 +45,7 @@ def test_scientific_checks_cover_the_imports_used_by_task_scripts():
     by_name = {plan.name: plan for plan in plans}
     assert "gmsh" in by_name["gmsh"].implementation["check_imports"]
     assert (
-        "sklearn.gaussian_process"
-        in by_name["sklearn"].implementation["check_imports"]
+        "sklearn.gaussian_process" in by_name["sklearn"].implementation["check_imports"]
     )
     assert (
         "pyvista.core.utilities"

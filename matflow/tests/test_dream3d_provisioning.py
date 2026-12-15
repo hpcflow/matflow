@@ -33,6 +33,7 @@ def test_combines_python_and_native_executables_and_pins_source(planned):
     environment = planned.provider.get_environment(planned.prefix)
     assert {item.label for item in environment.executables} == {
         "python_script",
+        "repl",
         "dream_3D_runner",
     }
     assert len(planned.implementation["distribution"]["sha256"]) == 64

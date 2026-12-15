@@ -143,7 +143,14 @@ def test_julia_selects_platform_implementation(
     assert type(plan.provider) is provisioner
     assert len(plan.identity["definition"]["julia_project_sha256"]) == 64
     environment = plan.provider.get_environment(plan.prefix)
-    assert [item.label for item in environment.executables] == ["julia", "julia_script"]
+    assert [item.label for item in environment.executables] == [
+        "julia",
+        "julia_script",
+        "repl",
+    ]
+    assert environment.executables.get("repl").instances[0].command == (
+        environment.executables.get("julia").instances[0].command
+    )
     assert any("JULIA_DEPOT_PATH" in line for line in environment.setup)
     if provisioner is JuliaBinaryProvisioner:
         distribution = plan.implementation["distribution"]
@@ -164,7 +171,9 @@ def test_julia_manifest_must_match_version():
         )
 
 
-def test_julia_binary_installs_project_and_reuses(monkeypatch, tmp_path):
+def test_julia_binary_installs_project_and_reuses(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, modifiable_config
+) -> None:
     monkeypatch.setattr(micromamba.platform, "system", lambda: "Windows")
     monkeypatch.setattr(micromamba.platform, "machine", lambda: "AMD64")
     record = {"source_sha256": "a" * 64, "tree_sha256": "b" * 64}
@@ -183,8 +192,7 @@ def test_julia_binary_installs_project_and_reuses(monkeypatch, tmp_path):
     assert (first["status"], second["status"]) == ("created", "reused")
     project = Path(first["prefix"]) / "julia-project"
     assert (project / "Manifest.toml").read_bytes() == (
-        Path(provisioners.__file__).parents[1]
-        / "data/environments/julia/Manifest.toml"
+        Path(provisioners.__file__).parents[1] / "data/environments/julia/Manifest.toml"
     ).read_bytes()
     executed = [call.args[1] for call in commands.call_args_list]
     check = ["julia", "--startup-file=no", "-e", "using JSON3"]
