@@ -26,6 +26,23 @@ These can also be set and retrieved using the CLI or Python API.
 
             {{ app_package_name }} config set machine my-machine-name
 
+        To use a different immutable site-profile release without upgrading
+        MatFlow, override the profile directory:
+
+        .. code-block:: console
+
+            matflow config set site_profiles_dir https://raw.githubusercontent.com/hpcflow/matflow-sites/v2026.12.1/sites
+
+        This affects ``matflow setup`` only. Unset the override to return to the
+        release pinned by your MatFlow version:
+
+        .. code-block:: console
+
+            matflow config unset site_profiles_dir
+
+        Site metadata declares compatible MatFlow versions; ``matflow setup``
+        checks these requirements before applying the profile.
+
     .. tab-item:: Python API
 
         In the Python API, we can interact with the |app_name| configuration as below. Note that we must call :meth:`config.save <hpcflow.sdk.config.config.Config.save>` to make the config changes persistent, otherwise any changes made will only be temporary.
