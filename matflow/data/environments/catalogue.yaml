@@ -374,7 +374,7 @@ environments:
     # conda-forge only builds Julia for linux-64; Windows and macOS use the
     # official julialang.org archives, verified against their SHA-256 checksums.
     # Packages are locked by julia/Manifest.toml and installed in an isolated depot.
-    specifiers:
+    specifiers: &julia_version
       version: "1.13.4"
     prefer: [micromamba, binary]
     implementations:
@@ -391,7 +391,7 @@ environments:
         platforms: [windows-x86_64, darwin-aarch64]
         julia_project: julia
         check_commands: [[julia, --startup-file=no, -e, using JSON3]]
-        distributions:
+        distributions: &julia_distributions
           windows-x86_64:
             source: https://julialang-s3.julialang.org/bin/winnt/x64/1.13/julia-1.13.4-win64.zip
             sha256: ce956aa7c158be0e87be8b0857d950afab3b54e061e1b08f868087731d81417c
@@ -400,3 +400,22 @@ environments:
             source: https://julialang-s3.julialang.org/bin/mac/aarch64/1.13/julia-1.13.4-macaarch64.tar.gz
             sha256: 8e58a1993ecbadb9a762a987eefa4e484b364a8560349609cc05e93287b9a8fe
             subdir: julia-1.13.4
+
+  molly:
+    specifiers: *julia_version
+    prefer: [micromamba, binary]
+    implementations:
+      micromamba:
+        type: julia-micromamba
+        platforms: [linux-x86_64]
+        min_glibc: "2.28"
+        locks:
+          linux-64: conda/julia-1.13.4-linux-64.lock
+        julia_project: molly
+        check_commands: [[julia, --startup-file=no, -e, using Molly]]
+      binary:
+        type: julia-binary
+        platforms: [windows-x86_64, darwin-aarch64]
+        julia_project: molly
+        check_commands: [[julia, --startup-file=no, -e, using Molly]]
+        distributions: *julia_distributions

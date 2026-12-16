@@ -161,6 +161,30 @@ def test_julia_selects_platform_implementation(
         assert b"/julia-1.13.4-" in plan.requirements
 
 
+@pytest.mark.parametrize(
+    "system,machine", [("Linux", "x86_64"), ("Windows", "AMD64"), ("Darwin", "arm64")]
+)
+def test_molly_provisions_a_separate_julia_project(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, system: str, machine: str
+) -> None:
+    monkeypatch.setattr(micromamba.platform, "system", lambda: system)
+    monkeypatch.setattr(micromamba.platform, "machine", lambda: machine)
+    monkeypatch.setattr(
+        micromamba.MicromambaProvisioner, "_check_min_glibc", lambda self: None
+    )
+    julia, molly = plan_environments(mf.app, names=["julia", "molly"], root=tmp_path)
+    assert molly.method == julia.method
+    assert molly.prefix != julia.prefix
+    assert isinstance(
+        molly.provider, (JuliaMicromambaProvisioner, JuliaBinaryProvisioner)
+    )
+    assert molly.provider.julia_project is not None
+    assert b"[[deps.Molly]]" in molly.provider.julia_project["Manifest.toml"]
+    assert molly.implementation["check_commands"] == [
+        ["julia", "--startup-file=no", "-e", "using Molly"]
+    ]
+
+
 def test_julia_manifest_must_match_version():
     provider = JuliaBinaryProvisioner(
         mf.app, "julia", {"version": "1.12.0"}, {"julia_project": "julia"}

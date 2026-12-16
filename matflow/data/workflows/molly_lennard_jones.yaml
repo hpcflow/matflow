@@ -1,0 +1,26 @@
+doc:
+  - |
+    Run a tiny, deterministic CPU molecular dynamics simulation with Molly.jl.
+    Eight argon-like particles interact through a Lennard-Jones potential in a
+    periodic box. The workflow writes the total energy every ten steps to a CSV.
+    Provision the execution environment with `matflow env provision molly`.
+
+template_components:
+  command_files:
+    - label: molly_energy
+      name:
+        name: molly_energy.csv
+      doc: Step, time in picoseconds, and total energy in kilojoules per mole.
+  task_schemas:
+    - objective: simulate_lennard_jones
+      actions:
+        - environments:
+            any: molly
+          script: <<script:molly_lennard_jones.jl>>
+          script_exe: julia_script
+          output_files: [molly_energy]
+          requires_dir: true
+
+tasks:
+  - schema: simulate_lennard_jones
+    save_files: [molly_energy]

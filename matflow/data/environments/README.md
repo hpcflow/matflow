@@ -73,6 +73,25 @@ JULIA_DEPOT_PATH=/tmp/depot: julia --project=matflow/data/environments/julia -e 
 Changing either file changes the installation fingerprint. The Manifest's
 `julia_version` must match the environment's `version` specifier.
 
+## Molly molecular dynamics
+
+`molly` is a separate Julia 1.13.4 environment with [Molly.jl](https://juliamolsim.github.io/Molly.jl/stable/)
+1.0.1 locked in [`molly/Manifest.toml`](molly/Manifest.toml). Provisioning
+downloads and precompiles its dependencies and checks `using Molly`. Jobs
+use that environment's local project and depot in offline mode.
+
+```console
+matflow env provision molly
+matflow demo-workflow go molly_lennard_jones --wait
+```
+
+The single-threaded demo runs 100 velocity Verlet steps for eight particles in a
+periodic Lennard-Jones system. It saves `molly_energy.csv` with step, time in
+picoseconds, and total energy in kJ/mol. To explore the package interactively,
+run `matflow env repl -n molly`, then `using Molly`. To update the lock, use
+Julia 1.13.4 and a fresh depot as above, targeting the `molly/` project rather
+than `julia/`.
+
 ## DREAM.3D 6.5.171
 
 The final legacy release used by MatFlow's synthetic-generation tasks is

@@ -1,4 +1,6 @@
+import csv
 from functools import partial
+from pathlib import Path
 
 from matplotlib import pyplot as plt
 import pytest
@@ -19,6 +21,29 @@ from matflow.subset_simulation.subset_simulation import (
     weakest_link_performance_coarse,
     weakest_link_performance_fine,
 )
+
+
+@pytest.mark.demo_workflows
+def test_molly_lennard_jones(tmp_path: Path) -> None:
+    if not mf.envs.get_all(name="molly"):
+        pytest.skip("Provision molly and supply its registration with --with-env-source")
+
+    workflow = mf.make_demo_workflow("molly_lennard_jones", path=tmp_path)
+    workflow.submit(wait=True, add_to_known=False)
+
+    (run,) = workflow.get_all_EARs()
+    assert run.status is EARStatus.success
+    with Path(run.get("output_files.molly_energy")).open(
+        encoding="utf-8", newline=""
+    ) as file:
+        rows = list(csv.DictReader(file))
+    assert [int(row["step"]) for row in rows] == list(range(0, 101, 10))
+    assert [float(row["time_ps"]) for row in rows] == pytest.approx(
+        [step / 1000 for step in range(0, 101, 10)]
+    )
+    energies = [float(row["total_energy_kj_per_mol"]) for row in rows]
+    assert energies[0] == pytest.approx(-12.588537, abs=1e-5)
+    assert max(abs(energy - energies[0]) for energy in energies) < 1e-4
 
 
 @pytest.mark.demo_workflows
