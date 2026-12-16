@@ -56,8 +56,7 @@ app: sdk_app.App = sdk_app.App(
     config_options=config_options,
     remote_import_dir="github://hpcflow:matflow-configs@main",
     site_profiles_dir=(
-        "https://raw.githubusercontent.com/hpcflow/matflow-sites/"
-        "7bf3cdfb748de5f10962846bfdfcb5f286eed37b/sites"
+        "https://raw.githubusercontent.com/hpcflow/matflow-sites/v2026.12.0/sites"
     ),
     data_manifest_dir="matflow.data.data_manifests",
     data_dir="github://hpcflow:matflow-data@main/data",
