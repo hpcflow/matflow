@@ -28,7 +28,8 @@ Two executables are required:
 `defdap_env`
 ~~~~~~~~~~~~
 
-- The included DefDap scripts currently work only with DefDAP version 0.93.4 and up to Numpy version 1.23.5.
+- ``load_microstructure_EBSD`` requires DefDAP 1.x (tested with DefDAP 1.3.1 and Numpy 1.26.4).
+- ``load_microstructure_EBSD_DIC`` has not been ported to DefDAP 1.x yet. It requires DefDAP 0.93.x (0.93.4 with Numpy up to 1.23.5 was the documented combination), so it cannot share an environment with ``load_microstructure_EBSD``.
 
 `damask_parse`
 ~~~~~~~~~~~~~~
