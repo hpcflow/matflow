@@ -41,16 +41,40 @@ from hpcflow.sdk.submission.shells import get_shell
 from hpcflow.sdk.utils.files import remove_tree
 
 
+_DAMASK_BANNER_FIELDS = {
+    "Version": "version",
+    "PETSc version": "petsc_version",
+    "MPI standard": "mpi_standard",
+}
+_DAMASK_MPI_LIBRARY = re.compile(
+    r"(?P<library>Open MPI|MPICH|Intel\(R\) MPI Library)"
+    r"(?:\s+Version:?\s+|\s+v)(?P<version>\d+(?:\.\d+)+[^\s,]*)",
+    re.IGNORECASE,
+)
+
+
+def _parse_damask_banner(text: str) -> dict[str, str]:
+    # Kept independent of damask-parse so MatFlow does not depend on a task library.
+    info: dict[str, str] = {}
+    for line in text.splitlines():
+        line = line.strip()
+        label, _, value = line.partition(":")
+        if label in _DAMASK_BANNER_FIELDS and (value := value.strip()):
+            info.setdefault(_DAMASK_BANNER_FIELDS[label], value)
+        elif match := _DAMASK_MPI_LIBRARY.match(line):
+            info.setdefault("mpi_library", match["library"])
+            info.setdefault("mpi_version", match["version"])
+    return info
+
+
 def validate_damask_version(
     output: str, specifiers: Mapping[str, str]
 ) -> Mapping[str, Any]:
     """Compare the DAMASK_grid startup banner version with the selected solver."""
-    from damask_parse.utils import parse_damask_banner
-
     expected = specifiers.get("version")
     if not expected:
         raise ValueError("The DAMASK environment has no expected version selector.")
-    info = parse_damask_banner(output)
+    info = _parse_damask_banner(output)
     actual = info.get("version")
     if not actual:
         raise ValueError("DAMASK_grid --help did not report a DAMASK version.")

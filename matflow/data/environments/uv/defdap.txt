@@ -777,6 +777,7 @@ packaging==26.4 \
     --hash=sha256:c4b671c41ddb9bf26e543c37723610d28fb6bf7affc4da17cf048d419d2c062a
     # via
     #   lazy-loader
+    #   matflow-provisioning-locks
     #   matplotlib
     #   scikit-image
     #   skops

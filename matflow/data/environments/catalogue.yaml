@@ -127,7 +127,7 @@ installations:
         requirements: uv/damask-3.1.0.txt
         verify_application: true
         check_imports: [numpy, h5py, damask, damask_parse]
-        # Paired with damask version 3.1.0; locks damask-parse==0.6.2.
+        # Paired with damask version 3.1.0; locks damask-parse==0.7.0.
       micromamba:
         min_glibc: "2.28"
         locks:

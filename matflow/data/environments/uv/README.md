@@ -30,7 +30,7 @@ Gmsh/PyVista pins were selected from the published releases:
 [PyVista](https://pypi.org/project/pyvista/0.49.3/). The new locks passed real Windows
 provisioning/import checks, native mesh generation and synthetic Exodus parsing;
 Linux checks currently establish wheel availability, not native execution.
-- `damask-3.1.0.txt`: also DAMASK 3.1.0 and damask-parse 0.6.2, matching the stable solver.
+- `damask-3.1.0.txt`: also DAMASK 3.1.0 and damask-parse 0.7.0, matching the stable solver.
 - `damask-3.0.0a7.txt`: also DAMASK 3.0.0a7.post0 and damask-parse 0.2.24.
 - `damask-3.0.0a3.txt`: also DAMASK 3.0.0a3.post2 and damask-parse 0.2.24.
 

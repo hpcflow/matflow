@@ -21,7 +21,6 @@ matplotlib = "^3.7"
 typing-extensions = "^4.12.2"
 skops = "^0.13.0"
 hpcflow = {git = "https://github.com/hpcflow/hpcflow.git", branch = "feat/environment-provisioning"}
-damask-parse = {git = "https://github.com/LightForm-group/damask-parse.git", rev = "be52c1cf1a1635de32d497201d81fe8f33f833c8"}
 
 [tool.poetry.group.dev.dependencies]
 pylint = "^2.12.2"
