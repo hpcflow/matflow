@@ -55,6 +55,26 @@
       {{ app_package_name }} show --legend
 
 
+  Inspect Python environment versions
+  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+  Submissions created with ``--record-environment-versions`` capture installed
+  Python distributions once per jobscript. Inspect them with
+  ``show-env-versions``:
+
+  .. code-block:: console
+
+      {{ app_package_name }} workflow WORKFLOW_REF show-env-versions
+      {{ app_package_name }} workflow WORKFLOW_REF show-env-versions --run-id 12 --package "damask*,numpy"
+      {{ app_package_name }} workflow WORKFLOW_REF show-env-versions --run-id 12 --check-provisioning --dists
+
+  The first command summarizes captured environments. ``--package`` filters the
+  distribution list; ``--run-id`` selects the environment used by that run.
+  ``--check-provisioning`` compares versions and editable revisions with the
+  saved recipe, and reports packages not listed in the lock for isolated UV
+  environments. This does not constitute a complete installation-time snapshot.
+
+
   Cancel a workflow
   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 

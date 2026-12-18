@@ -1598,7 +1598,7 @@ test = ["pytest (>=9.0.3,<10.0)"]
 type = "git"
 url = "https://github.com/hpcflow/hpcflow.git"
 reference = "feat/environment-provisioning"
-resolved_reference = "2bc909d9a17b5db36f82ea9ad0f799f77ce432d0"
+resolved_reference = "61665092c4f35a5067bd8fdd238246517de0dbe9"
 
 [[package]]
 name = "identify"
