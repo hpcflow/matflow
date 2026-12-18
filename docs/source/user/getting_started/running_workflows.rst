@@ -58,8 +58,9 @@
   Inspect Python environment versions
   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-  Submissions created with ``--record-environment-versions`` capture installed
-  Python distributions once per jobscript. Inspect them with
+  By default, submissions capture installed Python distributions once per
+  jobscript (disable with ``--no-record-env-versions`` or the
+  ``record_env_versions`` config item). Inspect them with
   ``show-env-versions``:
 
   .. code-block:: console
