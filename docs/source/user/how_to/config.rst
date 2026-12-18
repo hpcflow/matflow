@@ -31,7 +31,7 @@ These can also be set and retrieved using the CLI or Python API.
 
         .. code-block:: console
 
-            matflow config set site_profiles_dir https://raw.githubusercontent.com/hpcflow/matflow-sites/v2026.12.3/sites
+            matflow config set site_profiles_dir https://raw.githubusercontent.com/hpcflow/matflow-sites/v2026.12.4/sites
 
         This affects ``matflow setup`` only. Unset the override to return to the
         release pinned by your MatFlow version:
