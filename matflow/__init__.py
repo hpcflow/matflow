@@ -9,6 +9,7 @@ from matflow.environments.provisioners import (
     JuliaBinaryProvisioner,
     JuliaMicromambaProvisioner,
     MatlabProvisioner,
+    validate_damask_version,
 )
 from matflow.encoders import get_encoders, get_decoders
 
@@ -52,6 +53,7 @@ app: sdk_app.App = sdk_app.App(
         "julia-micromamba": JuliaMicromambaProvisioner,
         "matlab-existing": MatlabProvisioner,
     },
+    env_check_validators={"damask-version": validate_damask_version},
     environment_name_suffix="_env",
     config_options=config_options,
     remote_import_dir="github://hpcflow:matflow-configs@main",

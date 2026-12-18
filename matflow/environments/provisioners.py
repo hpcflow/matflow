@@ -5,6 +5,7 @@ from __future__ import annotations
 from dataclasses import asdict
 from textwrap import dedent
 from pathlib import Path
+from packaging.version import InvalidVersion, Version
 import hashlib
 import os
 import json
@@ -38,6 +39,39 @@ from hpcflow.sdk.environments.provisioners.base import run_command
 from hpcflow.sdk.core.environment import Environment
 from hpcflow.sdk.submission.shells import get_shell
 from hpcflow.sdk.utils.files import remove_tree
+
+
+def validate_damask_version(
+    output: str, specifiers: Mapping[str, str]
+) -> Mapping[str, Any]:
+    """Compare the DAMASK_grid startup banner version with the selected solver."""
+    from damask_parse.utils import parse_damask_banner
+
+    expected = specifiers.get("version")
+    if not expected:
+        raise ValueError("The DAMASK environment has no expected version selector.")
+    info = parse_damask_banner(output)
+    actual = info.get("version")
+    if not actual:
+        raise ValueError("DAMASK_grid --help did not report a DAMASK version.")
+    try:
+        matches = Version(actual) == Version(expected)
+    except InvalidVersion as error:
+        raise ValueError(
+            f"Cannot compare DAMASK version {actual!r} with expected {expected!r}."
+        ) from error
+    if not matches:
+        raise ValueError(
+            f"Expected DAMASK {expected}, but DAMASK_grid reports {actual}."
+        )
+    return {
+        "damask_version": actual,
+        **{
+            key: info[key]
+            for key in ("mpi_library", "mpi_version", "mpi_standard", "petsc_version")
+            if key in info
+        },
+    }
 
 
 class DamaskDockerProvisioner(DockerProvisioner):

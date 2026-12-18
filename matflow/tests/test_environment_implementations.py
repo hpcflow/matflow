@@ -1,6 +1,8 @@
 """Application policies layered on the SDK's generic implementations."""
 
 from pathlib import Path
+import json
+from subprocess import CompletedProcess
 from unittest.mock import Mock
 
 import pytest
@@ -13,6 +15,7 @@ from matflow.environments.provisioners import (
     JuliaBinaryProvisioner,
     JuliaMicromambaProvisioner,
     _read_julia_project,
+    validate_damask_version,
 )
 from hpcflow.app import app as hf
 from hpcflow.sdk.environments.provisioners import (
@@ -42,10 +45,71 @@ def test_damask_policy_is_selected_from_the_catalogue(version):
         plan.provider.identity()["class"]
         == "matflow.environments.provisioners.DamaskDockerProvisioner"
     )
+    assert plan.provider.definition["verify_validator"] == "damask-version"
     generic = DockerProvisioner(hf, "other", {}, plan.implementation)
     assert "OMP_NUM_THREADS=1" not in generic.get_run_arguments()
     assert "--network" not in generic.get_run_arguments()
     assert "damask-docker" not in hf.env_implementation_classes
+
+
+def test_damask_version_check_parses_build_metadata_and_rejects_mismatch():
+    banner = (
+        " Version: 3.1.0\n"
+        " PETSc version: 3.24.4\n"
+        " Open MPI v5.0.10, package: Open MPI\n"
+        " MPI standard: 3.1\n"
+    )
+    assert validate_damask_version(banner, {"version": "3.1.0"}) == {
+        "damask_version": "3.1.0",
+        "mpi_library": "Open MPI",
+        "mpi_version": "5.0.10",
+        "mpi_standard": "3.1",
+        "petsc_version": "3.24.4",
+    }
+    with pytest.raises(ValueError, match="Expected DAMASK 3.1.0.*3.0.0"):
+        validate_damask_version(
+            banner.replace("3.1.0", "3.0.0"), {"version": "3.1.0"}
+        )
+    with pytest.raises(ValueError, match="did not report a DAMASK version"):
+        validate_damask_version("no version banner", {"version": "3.1.0"})
+
+
+def test_damask_docker_provisioning_validates_the_readiness_banner(monkeypatch):
+    from hpcflow.sdk.environments.provisioners import docker
+
+    plan = plan_environments(
+        mf.app,
+        names=["damask_env"],
+        requirements={"damask_env": {"version": "3.1.0"}},
+    )[0]
+    assert isinstance(plan.provider, DamaskDockerProvisioner)
+    image = plan.provider.definition["image"]
+    banner = (
+        " Version: 3.1.0\n"
+        " PETSc version: 3.24.4\n"
+        " Open MPI v5.0.10, package: Open MPI\n"
+        " MPI standard: 3.1\n"
+    )
+    results = iter(
+        [
+            json.dumps({"Version": "28.0"}),
+            json.dumps({
+                    "Os": "linux",
+                    "Architecture": "amd64",
+                    "Id": "sha256:image",
+                    "RepoDigests": [image],
+                }),
+            banner,
+        ]
+    )
+
+    def call(command, **kwargs):
+        return CompletedProcess(command, 0, next(results), "")
+
+    monkeypatch.setattr(docker, "_call", call)
+    _, report = plan.provider.provision_image()
+    assert report["version_check"]["result"]["damask_version"] == "3.1.0"
+    assert report["version_check"]["result"]["petsc_version"] == "3.24.4"
 
 
 def test_damask_runtime_defaults_can_be_configured_explicitly():
@@ -111,7 +175,9 @@ def test_damask_micromamba_selects_native_solver(
         "damask_grid"
     )
     assert any("MATFLOW_RUN_NUM_THREADS" in item for item in environment.setup)
-    assert plan.implementation["check_commands"] == [["damask_grid", "--help"]]
+    assert plan.implementation["check_commands"] == [
+        {"argv": ["damask_grid", "--help"], "validator": "damask-version"}
+    ]
 
 
 def test_damask_alpha3_has_no_micromamba_solver():
