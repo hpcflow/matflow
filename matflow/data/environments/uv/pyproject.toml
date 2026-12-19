@@ -46,10 +46,12 @@ damask-3-1-0 = ["damask==3.1.0", "damask-parse==0.7.0"]
 
 formable = ["formable==0.1.22"]
 defdap = ["defdap==1.3.1"]
+# MTEX needs NumPy >= 2, which the base lock only allows on Python 3.13.
+mtex = ["mtex[plot,io]==1.0.0; python_version >= \"3.13\""]
 
 gmsh = ["gmsh==4.15.2"]
 
 moose-processing = ["pyvista==0.49.3"]
 
 [tool.uv]
-conflicts = [[{ extra = "damask-a7" }, { extra = "damask-a3" }, { extra = "damask-3-1-0" }, { extra = "formable" }, { extra = "defdap" }, { extra = "gmsh" }, { extra = "moose-processing" }]]
+conflicts = [[{ extra = "damask-a7" }, { extra = "damask-a3" }, { extra = "damask-3-1-0" }, { extra = "formable" }, { extra = "defdap" }, { extra = "mtex" }, { extra = "gmsh" }, { extra = "moose-processing" }]]

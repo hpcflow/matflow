@@ -53,6 +53,7 @@ def main() -> None:
         "python.txt": None,
         "formable.txt": "formable",
         "defdap.txt": "defdap",
+        "mtex.txt": "mtex",
         "gmsh.txt": "gmsh",
         "moose-processing.txt": "moose-processing",
         "damask-3.1.0.txt": "damask-3-1-0",

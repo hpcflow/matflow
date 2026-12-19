@@ -16,12 +16,17 @@ Provisioning records the selected wheel filenames and SHA-256 hashes. Release
 validation supplies the locally built candidate wheel using `--wheel PATH`, so it
 does not require an unpublished release to exist on PyPI or embed its own hash.
 
-The eight exports have been checked for Windows x64 and Linux x64/glibc 2.28 wheel
-availability. A dependency lock alone does not establish full scientific compatibility.
+The existing exports have been checked for Windows x64 and Linux x64/glibc 2.28 wheel
+availability. The MTEX export has been provisioned and import-checked on Windows x64;
+Linux wheel availability and runtime validation remain to be checked. A dependency lock
+alone does not establish full scientific compatibility.
 
 - `python.txt`: third-party dependencies for application execution, NumPy 1.26.4 and HDF5 support.
 - `formable.txt`: also Formable 0.1.22, for tensile data and fitting tasks.
 - `defdap.txt`: also DefDAP 1.3.1, for EBSD/DIC processing tasks.
+- `mtex.txt`: also Python MTEX 1.0.0 with its `plot` and `io` extras, for the
+  `*_mtex_python` task schemas. Python 3.13 only: MTEX needs NumPy >= 2, which the
+  base lock allows only on 3.13, so its extra carries a `python_version` marker.
 - `gmsh.txt`: also Gmsh 4.15.2, for Python-driven mesh generation.
 - `moose-processing.txt`: also PyVista 0.49.3 and locked VTK, for Exodus parsing.
 
@@ -127,6 +132,8 @@ SDK-bump PR automation runs this tool after updating HPCFlow.
 ## Scientific Python environments
 
 `formable_env` and `defdap_env` retain the names used by existing task schemas.
+`mtex_env` (Python MTEX) is separate from `matlab_env`, which configures an
+existing MATLAB/MTEX toolbox installation.
 Their version specifiers identify the pinned library versions. Each has its own
 lock export and verifies the specific submodules used by its MatFlow task scripts,
 plus the matching application installation. These locks do not change the DAMASK

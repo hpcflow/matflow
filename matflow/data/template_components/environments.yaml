@@ -28,3 +28,6 @@
 
 # - name: defdap_env
 #   doc: For running DefDAP; a Python virtual environment.
+
+# - name: mtex_env
+#   doc: For running Python MTEX; a Python virtual environment.

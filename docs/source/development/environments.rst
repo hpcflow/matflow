@@ -14,6 +14,15 @@ Environments
 
 
 
+`mtex_env`
+~~~~~~~~~~
+
+* The ``*_mtex_python`` task schemas use the Python edition of MTEX, independently of
+  MATLAB and ``matlab_env``.
+* Provision it with ``matflow env provision mtex_env``. Its lock requires Python 3.13,
+  because MTEX 1.0.0 needs NumPy 2.
+
+
 `dream_3D_env`
 ~~~~~~~~~~~~~~
 

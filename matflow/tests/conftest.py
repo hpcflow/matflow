@@ -4,6 +4,7 @@ Configuration and standard fixtures for PyTest.
 
 from __future__ import annotations
 import copy
+import importlib.util
 import itertools
 from pathlib import Path
 import re
@@ -77,8 +78,10 @@ def isolated_app_config(tmp_path_factory, pytestconfig):
     mf.load_config(config_dir=new_config_dir, overrides=overrides)
 
     if pytestconfig.getoption("--configure-python-env"):
-        # for setting up a Python env using the currently active virtual/conda env:
-        mf.env_configure_python(use_current=True, save=True)
+        # for setting up a Python env using the currently active virtual/conda env;
+        # the Python MTEX schemas use `mtex_env`, so also provide that if possible:
+        names = ["mtex"] if importlib.util.find_spec("mtex") else None
+        mf.env_configure_python(names=names, use_current=True, save=True)
         mf.print_envs()
         mf.show_env(label="python")
 
@@ -140,21 +143,24 @@ def cli_runner():
     """Pytest fixture to ensure the current config directory and key are used when
     invoking the CLI."""
     runner = CliRunner()
-    common_args = [
-        "--config-dir",
-        str(mf.config.config_directory),
-        "--config-key",
-        mf.config.config_key,
-    ]
-
-    # to avoid warnings about config already loaded, we unload first (the CLI command
-    # will immediately reload it):
-    mf.unload_config()
+    config_dir = mf.config.config_directory
+    config_key = mf.config.config_key
+    common_args = ["--config-dir", str(config_dir), "--config-key", config_key]
 
     def invoke(args=None, cli=None, **kwargs):
+        # to avoid warnings about config already loaded, we unload first (the CLI
+        # command will reload it):
+        if mf.is_config_loaded:
+            mf.unload_config()
         all_args = common_args + (args or [])
         cli = cli or mf.app.cli
-        return runner.invoke(cli, args=all_args, **kwargs)
+        try:
+            return runner.invoke(cli, args=all_args, **kwargs)
+        finally:
+            # eager options (e.g. `--version`) exit before the config is reloaded;
+            # without this, later tests would lazily load the user's real config:
+            if not mf.is_config_loaded:
+                mf.load_config(config_dir=config_dir, config_key=config_key)
 
     return invoke
 

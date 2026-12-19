@@ -421,7 +421,7 @@
       environments:
         - scope:
             type: any
-          environment: python_env
+          environment: mtex_env
 
 - objective: sample_texture
   doc: >
@@ -459,7 +459,7 @@
       environments:
         - scope:
             type: any
-          environment: python_env
+          environment: mtex_env
 
 - objective: sample_texture
   doc: Extract the crystal orientations from an ODF material file.
@@ -784,7 +784,7 @@
       environments:
         - scope:
             type: any
-          environment: python_env
+          environment: mtex_env
       output_files: [mtex_pole_figures, mtex_IPF_key]
 
 - objective: visualise_orientations
@@ -811,7 +811,7 @@
       environments:
         - scope:
             type: any
-          environment: python_env
+          environment: mtex_env
       output_files: [mtex_inverse_pole_figures, mtex_IPF_key]
 
 - objective: visualise_multi_orientations
