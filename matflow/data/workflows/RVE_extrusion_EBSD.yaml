@@ -12,8 +12,9 @@ doc:
        grain map by ``scaling_factor``.
     2. ``generate_volume_element_extrusion``: extrudes the grain map ``depth`` voxels
        along z; ``image_axes`` sets which image axis becomes which model axis.
-    3. ``modify_VE_add_buffer_zones``: adds a stiff isotropic frame (``Ti_iso``) on the
-       x and y faces and a very soft ``Air`` layer on the z faces.
+    3. ``modify_VE_add_buffer_zones``: adds a very soft ``Air`` layer on the y and
+       z faces. The x faces have no buffer, so the load passes straight into the
+       EBSD region (the box is periodic along x).
     4. ``simulate_VE_loading_damask``: plane-strain loading with DAMASK's grid solver,
        followed by post-processing.
     5. ``visualise_VE_VTK`` (twice): VTK files of the volume element before and after
@@ -23,7 +24,12 @@ doc:
     - ``root_path`` and ``EBSD.filename``: an Oxford Instruments ``.crc``/``.cpr``
       map, given without the extension. It must be fully indexed (no zero-phase
       points). ``boundary_tol`` (degrees) and ``min_grain_size`` (EBSD pixels) control
-      grain finding; ``scaling_factor`` downsamples the map, which sets the model size.
+      grain finding.
+    - ``scaling_factor`` downsamples the grain map and so sets the model size. Choose the
+      smallest value that still leaves enough cells across the grains. The demo map is
+      1006 x 996 pixels with 659 grains: 0.5 gives about 3 million cells and 380 cells
+      per grain in the plane on average, 0.25 (used here) gives about 0.8 million and 95.
+      Grains are found on the full map before it is downsampled.
     - EBSD reference frame: orientations are converted with a 180° rotation about x,
       the usual Oxford Instruments convention (and a further -30° about z for hexagonal
       phases, to put x parallel to a1). Check this against your acquisition: if the
@@ -38,8 +44,12 @@ doc:
       match the test in image axes and keep z as the zero-strain axis (see below). The
       sign and size of ``target_def_grad_rate`` (or ``target_def_grad``) set tension
       or compression and the strain reached.
+    - Strain rate: the flow stress depends on it through ``n_sl``, the inverse of the
+      strain rate sensitivity (50 here, i.e. 0.02, typical of room temperature).
+      Loading five times faster raises the flow stress by about 3 %.
     - ``buffer_sizes`` and ``depth``: buffer thickness on each face and the extrusion
-      depth, in voxels.
+      depth, in voxels. A stiff elastic frame on the x faces is best avoided: it
+      restrains the sample sideways and adds transverse stress.
     - Resources: DAMASK's grid solver distributes the model along z, so the number of
       MPI processes (cores) must not exceed the number of cells in z, ``depth`` plus
       the two z buffers (8 + 2 + 2 = 12 here).
@@ -47,10 +57,9 @@ doc:
   - >
     The box is stretched along x, held at zero strain along z and left stress-free
     along y. The soft ``Air`` layers on the z faces let the EBSD region thin freely,
-    so the region itself is in uniaxial tension (in this demo the transverse stresses
-    stay below 1 % of the axial stress), but the solver does not have to satisfy a
-    zero-stress condition through the soft layer, which makes a uniaxial load case
-    converge very slowly.
+    so the region itself is, on average, in uniaxial tension, but the solver does not
+    have to satisfy a zero-stress condition through the soft layer, which makes a
+    uniaxial load case converge very slowly.
   - "**Outputs**"
   - |
     - ``VE_response`` from ``simulate_VE_loading_damask``:
@@ -59,7 +68,7 @@ doc:
         (``epsilon_U^2(F)``) of the EBSD phase at every increment, i.e. the
         stress-strain curve of the sample region only;
       - ``field_data``: stress, strain, orientation and displacement fields at
-        increments 10, 20 and 30, plus the grain and phase maps of the whole volume
+        increments 5, 10, 15 and 20, plus the grain and phase maps of the whole volume
         element (buffers included);
       - ``grain_data``: grain-averaged stress, strain and orientation at the same
         increments.
@@ -67,16 +76,20 @@ doc:
     - VTK files of the volume element from the two ``visualise_VE_VTK`` tasks.
     - Change the increments saved in ``VE_response_data``; the phase name used there
       must match ``phase_label``.
-  - "**Known issues**"
+  - "**Material parameters**"
   - >
-    The demo EBSD map is a cubic Ni-superalloy dataset but is simulated with hcp Ti
-    parameters, so the demo shows how the workflow runs, not how this material behaves
-    (hpcflow/matflow#641).
+    The ``Ni`` parameters (phenopowerlaw, one fcc slip family) were fitted for Inconel 718
+    by D. Hu (University of Manchester); see D. Hu, "Understanding plasticity and
+    deformation mechanisms in nickel base superalloys through in-situ loading experiments
+    using high resolution strain pattern analysis", PhD thesis, The University of
+    Manchester, 2023. ``n_sl`` has since been changed from 10 to 50, for room temperature.
+    The demo map is labelled only "Ni-superalloy", so the parameters suit the type of
+    material but were not fitted to this sample.
 tasks:
   - schema: load_microstructure_EBSD
     inputs:
       root_path: <<demo_data_file:defdap_small_dataset>>
-      scaling_factor: 0.5
+      scaling_factor: 0.25
       EBSD:
         filename: ebsd_data
         flip_vert: true # optional
@@ -88,15 +101,15 @@ tasks:
       depth: 8
       image_axes: ["y", "x"]
       homog_label: SX
-      phase_label: Ti
+      phase_label: Ni
 
   - schema: visualise_VE_VTK
 
   - schema: modify_VE_add_buffer_zones
     inputs:
-      buffer_sizes: [4, 4, 4, 4, 2, 2] # size of buffer on each face [-x, +x, -y, +y, -z, +z]
-      phase_ids: [1, 1, 1, 1, 2, 2] # phase of each buffer. Relative, so 1 is the first new phase and so on
-      phase_labels: ["Ti_iso", "Air"] # labels of the new phases
+      buffer_sizes: [0, 0, 4, 4, 2, 2] # size of buffer on each face [-x, +x, -y, +y, -z, +z]
+      phase_ids: [1, 1, 1, 1, 1, 1] # phase of each buffer. Relative, so 1 is the first new phase and so on
+      phase_labels: ["Air"] # labels of the new phases
       homog_label: SX
       order: ["z", "y", "x"] # order to add the zones, default [x, y, z]
 
@@ -105,8 +118,8 @@ tasks:
   - schema: simulate_VE_loading_damask
     inputs:
       load_case::plane_strain:
-        total_time: 30
-        num_increments: 30
+        total_time: 100
+        num_increments: 20
         target_def_grad_rate: 1.0e-4
         direction: xz # load along x, zero strain along z (Air-buffered faces), zero stress along y
       homogenization:
@@ -115,44 +128,26 @@ tasks:
             type: pass
           N_constituents: 1
       damask_phases:
-        Ti:
-          lattice: hP
-          c/a: 1.587
+        Ni:
+          lattice: cF
           mechanical:
             output: [F, F_p, P, O]
             elastic:
               type: Hooke
-              C_11: 160.0e9
-              C_12: 90.0e9
-              C_13: 66.0e9
-              C_33: 181.7e9
-              C_44: 46.5e9
+              C_11: 243.33e9
+              C_12: 156.7e9
+              C_44: 117.8e9
             plastic:
               type: phenopowerlaw
               output: [gamma_sl]
-              N_sl: [3, 3, 0, 12] # basal, prism, -, 1. pyr<c+a>
-              n_sl: 20
-              a_sl: 2
-              dot_gamma_0_sl: 0.001
-              xi_0_sl: [349.e+6, 150.e+6, 0.0, 1107.e+6] # C. Zambaldi et al.
-              xi_inf_sl: [568.e+6, 150.e+7, 0.0, 3420.e+6] # C. Zambaldi et al.
-              h_0_sl-sl: 15.e6
-              h_sl-sl: [+1.0,  1.0,  1.0,  1.0,  1.0,  1.0,  1.0,  1.0, -1.0, -1.0,
-                        -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0,  1.0,
-                        +1.0,  1.0,  1.0,  1.0,  1.0,  1.0,  1.0,  1.0,  1.0,  1.0,
-                        +1.0,  1.0,  1.0,  1.0,  1.0,  1.0,  1.0,  1.0,  1.0,  1.0,
-                        +1.0,  1.0,  1.0,  1.0,  1.0,  1.0] # unused entries are indicated by -1.0
-        Ti_iso:
-          lattice: cF
-          mechanical:
-            output: [F, P]
-            elastic:
-              type: Hooke
-              C_11: 175.5e9
-              C_12: 90.4e9
-              C_44: 42.55e9 # isotropic value: 0.5*(C_11-C_12)
-            plastic:
-              type: none
+              N_sl: [12] # {111}<110>
+              n_sl: 50 # 1/m, room-temperature rate sensitivity m = 0.02
+              a_sl: 0.4
+              dot_gamma_0_sl: 0.0001
+              xi_0_sl: [487.0e+6]
+              xi_inf_sl: [740.0e+6]
+              h_0_sl-sl: 700.0e+6
+              h_sl-sl: [1, 1, 1.4, 1.4, 1.4, 1.4, 1.4]
         Air:
           lattice: cF
           mechanical:
@@ -184,44 +179,48 @@ tasks:
         # Use for average quantities in a single phase, say average stress/strain at each step of sim
         phase_data:
           - field_name: sigma
-            phase_name: Ti
+            phase_name: Ni
             out_name: vol_avg_stress
             transforms: [mean_along_axes: 1]
           - field_name: epsilon_U^2(F)
-            phase_name: Ti
+            phase_name: Ni
             out_name: vol_avg_strain
             transforms: [mean_along_axes: 1]
         # Use to extract spatial data from (probably a subset of increments)
         field_data:
           - field_name: epsilon_U^2(F)
             increments:
-              - values: [10, 20, 30]
+              - values: [5, 10, 15, 20]
           - field_name: sigma
             increments:
-              - start: 10
-                stop: 30
-                step: 10
+              - start: 5
+                stop: 20
+                step: 5
           - field_name: O
             increments:
-              - values: [10, 20, 30]
+              - values: [5, 10, 15, 20]
           - field_name: u_n
             increments:
-              - values: [10, 20, 30]
+              - values: [5, 10, 15, 20]
           - field_name: grain # Grain mapping
           - field_name: phase # Phase mapping
         # Use to extract grain averaged data
         grain_data:
           - field_name: epsilon_U^2(F)
             increments:
-              - values: [10, 20, 30]
+              - values: [5, 10, 15, 20]
           - field_name: sigma
             increments:
-              - values: [10, 20, 30]
+              - values: [5, 10, 15, 20]
           - field_name: O
             increments:
-              - values: [10, 20, 30]
+              - values: [5, 10, 15, 20]
       damask_numerics:
-        grid:
-          itmin: 2
-          itmax: 100
-          derivative: FWBW_difference
+        # names for DAMASK 3.0 and later, which ignores the older ones without a warning
+        solver:
+          grid:
+            mechanical:
+              N_iter_min: 2
+              N_iter_max: 200
+            FFT:
+              derivative: FWBW_difference # converges much faster next to the soft Air
