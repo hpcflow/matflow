@@ -1,0 +1,24 @@
+doc:
+  - >
+    Demonstration of a task to sample a subset of orientations from a CRC file using
+    Python MTEX, and produce inverse pole figures of the sampled orientations. The
+    directory to which `CRC_file_path` points must also contain a CPR file with the same
+    file name stem.
+  - >
+    `sample_orientations` schemas pick a random subset of orientations from the EBSD
+    data, whereas `sample_texture` schemas first construct an ODF and then sample it.
+
+tasks:
+  - schema: sample_orientations_from_CRC_file_mtex_python
+    inputs:
+      CRC_file_path: <<demo_data_file:texture_Al_CRC>>/texture_Al.crc
+      EBSD_reference_frame_transformation: convertEuler2SpatialReferenceFrame
+      specimen_symmetry: "1"
+      EBSD_phase: Al
+      EBSD_rotation: null
+      num_orientations: 1000
+
+  - schema: visualise_orientations_inverse_pole_figure_mtex_python
+    inputs:
+      crystal_symmetry: cubic
+      use_contours: false
