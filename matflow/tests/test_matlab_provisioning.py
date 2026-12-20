@@ -27,7 +27,7 @@ def provider_for(installation):
     app, shell, matlab, mtex = installation
     provider = MatlabProvisioner(
         app,
-        "matlab_env",
+        "matlab",
         {},
         {
             "matlab_path": str(matlab),
@@ -73,7 +73,7 @@ def test_runtime_only_does_not_advertise_compilation_or_matlab(installation, tmp
     runtime = tmp_path / "runtime"
     runtime.mkdir()
     provider = MatlabProvisioner(
-        app, "matlab_env", {}, {"matlab_runtime_path": str(runtime)}
+        app, "matlab", {}, {"matlab_runtime_path": str(runtime)}
     )
     provider.prepare("builtin://catalogue.yaml", {})
     assert labels(provider.get_environment()) == {"run_precompiled_mtex"}
@@ -81,7 +81,7 @@ def test_runtime_only_does_not_advertise_compilation_or_matlab(installation, tmp
 
 def test_missing_executable_or_unpaired_mtex_is_rejected(installation):
     app, shell, matlab, mtex = installation
-    provider = MatlabProvisioner(app, "matlab_env", {}, {"matlab_path": str(matlab)})
+    provider = MatlabProvisioner(app, "matlab", {}, {"matlab_path": str(matlab)})
     with pytest.raises(ValueError, match="together"):
         provider.prepare("builtin://catalogue.yaml", {})
     (matlab / "bin" / ("matlab.exe" if shell == "powershell" else "matlab")).unlink()
@@ -111,14 +111,14 @@ def test_catalogue_registration_records_unchecked_existing_software(
     )
     plans = plan_environments(
         mf.app,
-        names=["matlab_env"],
+        names=["matlab"],
         variables={"matlab_runtime_path": str(runtime)},
         root=tmp_path / "managed",
     )
     result = apply_plan(mf.app, plans[0])
     assert result["status"] == "connected"
     assert result["verified"] is False
-    environment = mf.app.envs.get(name="matlab_env")
+    environment = mf.app.envs.get(name="matlab")
     assert environment.provisioning["verification"]["runtime"] == "unchecked"
     with pytest.warns(UserWarning, match="No runtime check"):
         assert check_environment(mf.app, environment)["status"] == "unchecked"

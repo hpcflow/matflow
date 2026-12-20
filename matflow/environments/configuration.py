@@ -27,7 +27,7 @@ def env_configure_dream3d(
 ) -> Environment:
     """Removed configurator; use the environment provisioning path."""
     raise NotImplementedError(
-        "env_configure_dream3d has been removed. Use matflow env provision dream_3D_env --var dream3d_source PATH_TO_DISTRIBUTION. Supply the distribution directory, not PipelineRunner itself; use --editable PATH for development dependencies."
+        "env_configure_dream3d has been removed. Use matflow env provision dream_3D --var dream3d_source PATH_TO_DISTRIBUTION. Supply the distribution directory, not PipelineRunner itself; use --editable PATH for development dependencies."
     )
 
 
@@ -54,7 +54,7 @@ def env_configure_matlab(
 ) -> Environment:
     """Removed configurator; use the environment provisioning path."""
     raise NotImplementedError(
-        "env_configure_matlab has been removed. Use matflow env provision matlab_env --var matlab_path MATLAB_DIRECTORY --var mtex_path MTEX_DIRECTORY, or --var matlab_runtime_path RUNTIME_DIRECTORY for Runtime-only use."
+        "env_configure_matlab has been removed. Use matflow env provision matlab --var matlab_path MATLAB_DIRECTORY --var mtex_path MTEX_DIRECTORY, or --var matlab_runtime_path RUNTIME_DIRECTORY for Runtime-only use."
     )
 
 
@@ -71,7 +71,7 @@ def env_configure_damask(
 ) -> Environment:
     """Removed configurator; use the environment provisioning path."""
     raise NotImplementedError(
-        "env_configure_damask has been removed. Use matflow env provision damask_env --specifier version VERSION, or matflow setup SITE. Use a custom catalogue for local Docker archives/SIFs, engine paths and run_args. Registry images must be digest-pinned; mutable image names are no longer supported by this configurator."
+        "env_configure_damask has been removed. Use matflow env provision damask --specifier version VERSION, or matflow setup SITE. For an existing SIF, use matflow env provision damask --method apptainer-sif (or singularity-sif) --var sif_path PATH. Use a custom catalogue for local Docker archives, engine paths and other container settings. Registry images must be digest-pinned; mutable image names are no longer supported by this configurator."
     )
 
 
@@ -170,7 +170,7 @@ def env_configure_moose(
     )
 
     new_env = mf.Environment(
-        name="moose_env",
+        name="moose",
         setup=setup,
         executables=executables,
         setup_label="moose",

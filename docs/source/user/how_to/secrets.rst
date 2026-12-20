@@ -90,7 +90,7 @@
 
     .. code-block:: yaml
 
-        - name: my_env
+        - name: analysis
           secrets:
             - MY_SECRET
           executables:

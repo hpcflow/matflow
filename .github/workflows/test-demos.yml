@@ -166,11 +166,11 @@ jobs:
           for wheel in "$RUNNER_TEMP/provisioning-wheels/"*.whl; do
             wheel_args+=(--wheel "$wheel")
           done
-          poetry run matflow --config-dir "$config_dir" env provision damask_env \
+          poetry run matflow --config-dir "$config_dir" env provision damask \
             --specifier version 3.1.0 --method docker --root "$root"
-          poetry run matflow --config-dir "$config_dir" env provision damask_parse_env \
+          poetry run matflow --config-dir "$config_dir" env provision damask_parse \
             --specifier version 3.1.0 --root "$root" "${wheel_args[@]}"
-          source_file=$(poetry run matflow --config-dir "$config_dir" env info source_file -n damask_env)
+          source_file=$(poetry run matflow --config-dir "$config_dir" env info source_file -n damask)
           test -f "$source_file"
           echo "env_source_file=$source_file" >> "$GITHUB_OUTPUT"
 

@@ -72,6 +72,40 @@ def test_damask_version_check_parses_build_metadata_and_rejects_mismatch():
         )
     with pytest.raises(ValueError, match="did not report a DAMASK version"):
         validate_damask_version("no version banner", {"version": "3.1.0"})
+    # Without a selector, the reported version is recorded but not compared.
+    assert validate_damask_version(banner, {})["damask_version"] == "3.1.0"
+
+
+@pytest.mark.parametrize(
+    "method, version",
+    [
+        ("singularity-sif", None),
+        ("apptainer-sif", "3.0.2"),
+        ("singularity-sif", "3.1.0"),
+        # Only the SIF variant accepts this version, so its preference applies.
+        (None, "3.0.2"),
+    ],
+)
+def test_damask_sif_variant_accepts_any_version_and_local_sif(
+    method, version, tmp_path, monkeypatch
+):
+    (tmp_path / "damask.sif").write_bytes(b"SIF")
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(micromamba.platform, "system", lambda: "Linux")
+    plan = plan_environments(
+        mf.app,
+        names=["damask"],
+        requirements={"damask": {"version": version}} if version else {},
+        variables={"sif_path": "damask.sif", "run_args": "--bind /scratch"},
+        method=method,
+        root=tmp_path / "managed",
+    )[0]
+    assert plan.specifiers == ({"version": version} if version else {})
+    assert plan.method == (method or "apptainer-sif")
+    definition = plan.provider.definition
+    assert definition["sif"]["source"] == str(tmp_path / "damask.sif")
+    assert definition["run_args"] == ["--bind", "/scratch"]
+    assert definition["verify_validator"] == "damask-version"
 
 
 def test_damask_docker_provisioning_validates_the_readiness_banner(monkeypatch):

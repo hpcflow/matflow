@@ -1,4 +1,4 @@
-"""MATLAB plotting regression; requires a configured matlab_env in integration runs."""
+"""MATLAB plotting regression; requires a configured matlab in integration runs."""
 from pathlib import Path
 
 import numpy as np

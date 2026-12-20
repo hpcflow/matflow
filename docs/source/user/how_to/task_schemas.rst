@@ -59,8 +59,8 @@ Sampling EBSD textures with Python MTEX
 The ``sample_texture_from_CTF_file_mtex_python`` and
 ``sample_texture_from_CRC_file_mtex_python`` schemas estimate an orientation density
 from one EBSD phase and sample ``num_orientations`` orientations from it. They require
-the Python edition of MTEX (``mtex>=1.0``) in ``mtex_env``; MATLAB is not needed.
-Provision it with ``matflow env provision mtex_env`` (Python 3.13 only).
+the Python edition of MTEX (``mtex>=1.0``) in ``mtex``; MATLAB is not needed.
+Provision it with ``matflow env provision mtex`` (Python 3.13 only).
 The existing ``*_mtex`` schemas still use MATLAB.
 
 .. code-block:: yaml
@@ -177,7 +177,7 @@ Plotting orientations with Python MTEX
 The ``visualise_orientations_pole_figure_mtex_python`` and
 ``visualise_orientations_inverse_pole_figure_mtex_python`` schemas are Python
 alternatives to the corresponding MATLAB ``*_mtex`` schemas. They require Python
-MTEX (``mtex>=1.0``) in ``mtex_env`` and pass inputs directly to the script,
+MTEX (``mtex>=1.0``) in ``mtex`` and pass inputs directly to the script,
 without JSON/HDF5 handoff files or an ``execution_mode`` input.
 
 For example, append these tasks after an orientation-sampling task:
@@ -241,7 +241,7 @@ An action command string, ``COMMAND_STRING``, determines what the action should 
             outputs: ...
             actions:
               - environments:
-                  any: python_env
+                  any: python
                 commands:
                   - command: COMMAND_STRING
 
@@ -255,7 +255,7 @@ An action command string, ``COMMAND_STRING``, determines what the action should 
                 outputs=...,
                 actions=[
                     hf.Action(
-                        environments=[hf.ActionEnvironment("python_env", scope="any")],
+                        environments=[hf.ActionEnvironment("python", scope="any")],
                         commands=[hf.Command("COMMAND_STRING")],
                     )
                 ]

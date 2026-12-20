@@ -23,7 +23,7 @@ template_components:
           environments:
             - scope:
                 type: any
-              environment: null_env
+              environment: 'null'
           commands:
             - command: echo "$((<<parameter:p1>> + 100))"
               stdout: <<parameter:p2>>
@@ -33,7 +33,7 @@ template_components:
           environments:
             - scope:
                 type: any
-              environment: null_env
+              environment: 'null'
           commands:
             - command: Write-Output ((<<parameter:p1>> + 100))
               stdout: <<parameter:p2>>

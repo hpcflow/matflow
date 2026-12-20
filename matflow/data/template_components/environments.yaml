@@ -1,8 +1,8 @@
-- name: null_env
+- name: 'null'
   specifiers:
     is_built_in: true
   doc: Default system environment with no special settings. Used for tests.
-# - name: python_env
+# - name: python
 #   executables:
 #     - label: python_script
 #       instances:
@@ -11,23 +11,23 @@
 #           parallel_mode: null
 #   doc: For running Python; a Python virtual environment. Needs numpy and h5py.
 
-# - name: damask_env
+# - name: damask
 #   doc: For running DAMASK.
 
-# - name: damask_parse_env
+# - name: damask_parse
 #   doc: For running damask_parse; a Python virtual environment.
 
-# - name: formable_env
+# - name: formable
 #   doc: For running formable; a Python virtual environment.
 
-# - name: matlab_env
+# - name: matlab
 #   doc: For running MATLAB and MTEX.
 
-# - name: dream_3D_env
+# - name: dream_3D
 #   doc: For running DREAM.3D
 
-# - name: defdap_env
+# - name: defdap
 #   doc: For running DefDAP; a Python virtual environment.
 
-# - name: mtex_env
+# - name: mtex
 #   doc: For running Python MTEX; a Python virtual environment.

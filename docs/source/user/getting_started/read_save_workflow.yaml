@@ -13,7 +13,7 @@ template_components:
           environments:
             - scope:
                 type: any
-              environment: python_env
+              environment: python
       outputs:
         - parameter: p3
     - objective: read_json_from_another_task
@@ -27,7 +27,7 @@ template_components:
           environments:
             - scope:
                 type: any
-              environment: python_env
+              environment: python
       outputs:
         - parameter: p4
     - objective: pass_mixed_from_another_task
@@ -44,7 +44,7 @@ template_components:
           environments:
             - scope:
                 type: any
-              environment: python_env
+              environment: python
       outputs:
         - parameter: p5
 

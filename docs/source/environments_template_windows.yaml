@@ -1,4 +1,4 @@
-- name: matlab_env
+- name: matlab
   executables:
     - label: run_mtex
       instances:
@@ -20,7 +20,7 @@
         - command: .\matlab_exe.exe <<args>>
           num_cores: 1
           parallel_mode: null
-- name: dream_3D_env
+- name: dream_3D
   executables:
     - label: dream_3D_runner
       instances:

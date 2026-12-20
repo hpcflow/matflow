@@ -6,9 +6,9 @@ demo CI, without modifying your usual MatFlow configuration:
 
 ```bash
 config_dir=$(mktemp -d)
-matflow --config-dir "$config_dir" env provision damask_env --specifier version 3.1.0 --method docker
-matflow --config-dir "$config_dir" env provision damask_parse_env --specifier version 3.1.0
-source_file=$(matflow --config-dir "$config_dir" env info source_file -n damask_env)
+matflow --config-dir "$config_dir" env provision damask --specifier version 3.1.0 --method docker
+matflow --config-dir "$config_dir" env provision damask_parse --specifier version 3.1.0
+source_file=$(matflow --config-dir "$config_dir" env info source_file -n damask)
 matflow test --file demo_workflows/test_demo_workflows.py --demo-workflows --configure-python-env --with-env-source "$source_file"
 ```
 

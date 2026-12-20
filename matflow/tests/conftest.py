@@ -79,7 +79,7 @@ def isolated_app_config(tmp_path_factory, pytestconfig):
 
     if pytestconfig.getoption("--configure-python-env"):
         # for setting up a Python env using the currently active virtual/conda env;
-        # the Python MTEX schemas use `mtex_env`, so also provide that if possible:
+        # the Python MTEX schemas use `mtex`, so also provide that if possible:
         names = ["mtex"] if importlib.util.find_spec("mtex") else None
         mf.env_configure_python(names=names, use_current=True, save=True)
         mf.print_envs()
@@ -105,12 +105,12 @@ def isolated_app_config(tmp_path_factory, pytestconfig):
 @pytest.fixture
 def require_matlab_env(isolated_app_config):
     """Run MATLAB regressions only when a real script environment was supplied."""
-    if not any(env.name == "matlab_env" for env in mf.envs):
+    if not mf.envs.get_all(name="matlab"):
         pytest.skip(
-            "MATLAB MTEX requires matlab_env; configure it with --with-env-source"
+            "MATLAB MTEX requires the matlab environment; use --with-env-source"
         )
     # A configured but invalid/ambiguous environment should still fail visibly.
-    mf.envs.get("matlab_env").executables.get("run_mtex")
+    mf.envs.get("matlab").executables.get("run_mtex")
 
 
 @pytest.fixture()

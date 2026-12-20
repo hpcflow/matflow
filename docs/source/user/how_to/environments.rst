@@ -15,7 +15,7 @@
 
     .. code-block:: yaml
 
-        - name: my_env
+        - name: analysis
           specifiers:
             version: 1.2.3-alpha
           executables:
@@ -27,7 +27,7 @@
                     start: 1
                     stop: 4
         
-    In this way, we can then also define another ``my_env`` environment with a different version specifier (or any other simple arbitrary key-value pairs).
+    In this way, we can then also define another ``analysis`` environment with a different version specifier (or any other simple arbitrary key-value pairs).
 
     Using environment specifiers within task schemas
     ################################################
@@ -35,7 +35,7 @@
     Environment specifiers within action environments
     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-    Environment specifiers can be used within task schema actions to tell {{ app_package_name }} to only use an environment that matches those specifiers. For example, in this YAML task schema definition, the sole action requires an environment named ``my_env``.
+    Environment specifiers can be used within task schema actions to tell {{ app_package_name }} to only use an environment that matches those specifiers. For example, in this YAML task schema definition, the sole action requires an environment named ``analysis``.
 
     .. code-block:: yaml
 
@@ -48,7 +48,7 @@
             - environments:
                 - scope:
                     type: any
-                  environment: my_env                    
+                  environment: analysis
               commands:
                 - command: echo "$((<<parameter:p1>> + 100))"
                   stdout: <<parameter:p2>>
@@ -67,7 +67,7 @@
                 - scope:
                     type: any
                   environment:
-                    name: my_env
+                    name: analysis
                     version: 1.2.3-alpha                        
               commands:
                 - command: echo "$((<<parameter:p1>> + 100))"
@@ -97,7 +97,7 @@
               environments:
                 - scope:
                     type: any
-                  environment: my_env
+                  environment: analysis
 
     In this example, the user might write their workflow template like this:
 
@@ -107,13 +107,13 @@
         tasks:
           - schema: my_task
             environments:
-              my_env:
+              analysis:
                 version: 1.2.3-alpha
             inputs:
               p1: 101
               p2: 201
             
-    ...in which case, the script's snippet function would receive an additional argument, ``env_spec``, with the value: ``{"name": "my_env", "version": "1.2.3-alpha"}``.
+    ...in which case, the script's snippet function would receive an additional argument, ``env_spec``, with the value: ``{"name": "analysis", "version": "1.2.3-alpha"}``.
 
     Environment specifiers within script paths
     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -133,14 +133,14 @@
             - environments:
                 - scope:
                     type: any
-                  environment: my_other_env
+                  environment: solver
               script: <<script:path/to/<<env:version>>/script.py>>                
               script_exe: python_script
 
     Defining environment presets
     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-    Task schemas may include an ``environment_presets`` block, which should be a mapping between environment preset names, and a block of environment specifiers to use for that preset. In the example below, we define three environment presets. The first one, with only an empty string as its name, will be used by default if no environment preset is selected by the user in their workflow template (using the task ``env_preset`` key). The other two presets are named `stable` and `latest`, and correspond to using different versions the the environment ``my_other_env``.
+    Task schemas may include an ``environment_presets`` block, which should be a mapping between environment preset names, and a block of environment specifiers to use for that preset. In the example below, we define three environment presets. The first one, with only an empty string as its name, will be used by default if no environment preset is selected by the user in their workflow template (using the task ``env_preset`` key). The other two presets are named `stable` and `latest`, and correspond to using different versions the the environment ``solver``.
 
     .. code-block:: yaml
 
@@ -153,18 +153,18 @@
             - environments:
                 - scope:
                     type: any
-                  environment: my_other_env
+                  environment: solver
               script: <<script:path/to/<<env:version>>/script.py>>                
               script_exe: python_script
           environment_presets:
             "":
-              my_other_env:
+              solver:
                 version: "1.2.2"
             stable:
-              my_other_env:
+              solver:
                 version: "1.2.2"
             latest:
-              my_other_env:
+              solver:
                 version: 1.2.3-alpha
 
     Selecting environment specifiers within workflow templates
@@ -182,14 +182,14 @@
             inputs:
               p1: 101
 
-    #. Using the ``environments`` key. This should be a block that maps environment names to specifiers that should be used when matching against the environments defined on the submit machine. For example, in the YAML workflow template below, we specify that for all actions of the ``my_other_task`` schema that require the ``my_other_env`` environment, we should choose the environment definition that has a ``version`` specifier set to ``"1.2.2"``.
+    #. Using the ``environments`` key. This should be a block that maps environment names to specifiers that should be used when matching against the environments defined on the submit machine. For example, in the YAML workflow template below, we specify that for all actions of the ``my_other_task`` schema that require the ``solver`` environment, we should choose the environment definition that has a ``version`` specifier set to ``"1.2.2"``.
 
        .. code-block:: yaml
 
           tasks:
             - schema: my_other_task
               environments:
-                my_other_env:
+                solver:
                   version: "1.2.2"
               inputs:
                 p1: 101
@@ -203,7 +203,7 @@
               resources:
                 any:
                   environments:
-                    my_other_env:
+                    solver:
                       version: "1.2.2"
               inputs:
                 p1: 101
@@ -225,7 +225,7 @@
        .. code-block:: yaml
  
            environments:
-             my_other_env:
+             solver:
                version: "1.2.2"              
            tasks:
              - schema: my_other_task
@@ -239,7 +239,7 @@
            resources:
              any:
                environments:
-                 my_other_env:
+                 solver:
                    version: "1.2.2"              
            tasks:
              - schema: my_other_task
@@ -271,7 +271,7 @@
             inputs:
               p1: 101 
             sequences:
-              - path: environments.my_other_env.version
+              - path: environments.solver.version
                 values: 
                   - "1.2.2"
                   - 1.2.3-alpha
@@ -284,7 +284,7 @@
             inputs:
               p1: 101 
             sequences:
-              - path: resources.any.environments.my_other_env.version
+              - path: resources.any.environments.solver.version
                 values: 
                   - "1.2.2"
                   - 1.2.3-alpha

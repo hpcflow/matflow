@@ -1,4 +1,4 @@
-name: temp_python_env
+name: temp_python
 # Any setup steps e.g. loading a module, activating a virtual environment can go here
 setup: source venv/bin/activate
 # There might be multiple executables in your environment

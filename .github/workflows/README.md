@@ -23,8 +23,8 @@ prepared artifact before running demos and Python MTEX integration tests.
 
 The Python MTEX checks install `mtex[plot,io]` into the test environment; with
 `--configure-python-env`, the test configuration then registers that interpreter
-as `mtex_env` as well as `python_env`. The MATLAB
-regressions require a real MATLAB/MTEX installation and a `matlab_env` providing
+as `mtex` as well as `python`. The MATLAB
+regressions require a real MATLAB/MTEX installation and a `matlab` providing
 `run_mtex`; they skip when that environment is absent. To run those locally:
 
 ```console

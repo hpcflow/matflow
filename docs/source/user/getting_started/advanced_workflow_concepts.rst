@@ -52,10 +52,10 @@
         - environments:
         - scope:
             type: processing
-            environment: damask_parse_env
+            environment: damask_parse
         - scope:
             type: main
-            environment: damask_env
+            environment: damask
 
   {{ app_name }} is then looking for a match within your environment definitions for the requested
   resources, and will run the command which matches those resources.

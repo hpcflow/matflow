@@ -1,4 +1,4 @@
-- name: damask_parse_env
+- name: damask_parse
   setup: |
     source /full/path/to/.venv/bin/activate
   executables:
@@ -10,7 +10,7 @@
         stop: 32
       parallel_mode: null
 
-- name: formable_env
+- name: formable
   setup: |
     source /full/path/to/.venv/bin/activate
   executables:
@@ -22,7 +22,7 @@
         stop: 32
       parallel_mode: null
 
-- name: defdap_env
+- name: defdap
   setup: |
     source /full/path/to/.venv/bin/activate
   executables:
@@ -34,7 +34,7 @@
         stop: 32
       parallel_mode: null
 
-- name: damask_env
+- name: damask
   setup: |
     module load mpi/intel-18.0/openmpi/4.1.0
     IMG_PATH=/full/path/to/DAMASK-docker-images/damask-grid_3.0.0-alpha7.sif
@@ -51,7 +51,7 @@
         stop: 32
       parallel_mode: null
 
-- name: matlab_env
+- name: matlab
   setup: |
     module load matlab/module/file/version
     MTEX_DIR=/full/path/to/toolboxes/mtex/mtex-6.0.0
@@ -83,7 +83,7 @@
       num_cores: 1
       parallel_mode: null
 
-- name: python_env
+- name: python
   executables:
   - label: python_script
     instances:
@@ -93,7 +93,7 @@
         stop: 32
       parallel_mode: null
 
-- name: dream_3D_env
+- name: dream_3D
   executables:
   - label: dream_3D_runner
     instances:
@@ -106,7 +106,7 @@
       num_cores: 1
       parallel_mode: null
 
-- name: cipher_env
+- name: cipher
   executables:
   - label: cipher
     instances:
@@ -114,7 +114,7 @@
       num_cores: 1
       parallel_mode: null
 
-- name: cipher_processing_env
+- name: cipher_processing
   setup: |
     source /full/path/to/.venv/bin/activate
   executables:

@@ -14,7 +14,7 @@ template_components:
           environments:
             - scope:
                 type: any
-              environment: python_env
+              environment: python
           script_exe: python_script
           script: <<script:/full/path/to/process_input_file.py>>
           save_files:
@@ -41,14 +41,14 @@ template_components:
           environments:
             - scope:
                 type: any
-              environment: python_env
+              environment: python
           requires_dir: true
         - script: <<script:/full/path/to/process_input_file.py>>
           script_exe: python_script
           environments:
             - scope:
                 type: any
-              environment: python_env
+              environment: python
           save_files:
             - processed_file
           requires_dir: true

@@ -27,7 +27,7 @@ template_components:
           script_data_out: direct
           script_exe: python_script
           environments:
-            - environment: python_env
+            - environment: python
     - objective: estimate_modulus
       inputs:
         - parameter: demo_strain
@@ -40,7 +40,7 @@ template_components:
           script_data_out: direct
           script_exe: python_script
           environments:
-            - environment: python_env
+            - environment: python
 
 tasks:
   - schema: elastic_response

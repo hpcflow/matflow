@@ -36,6 +36,28 @@ needed. MPI/multi-node launch policies are not configured by these definitions.
 Windows/macOS cannot provision SIF environments directly. Provision on the
 cluster. Submission checks run on the submission host, not on compute nodes.
 
+### Existing SIF files
+
+The `damask` entry's last variant provisions DAMASK from a SIF you already
+have, replacing `matflow env setup damask --singularity-sif`:
+
+```console
+matflow env provision damask --method apptainer-sif --var sif_path damask.sif --specifier version 3.1.0
+```
+
+Provisioning copies the SIF into managed storage under `--root`, records its
+SHA-256 and runs the image's runscript with `--help`. A relative `sif_path` is
+resolved against the current directory. The variant accepts any `version`
+specifier: when given, it is saved with the environment and must match the
+version DAMASK reports. Without it, the environment has no version specifier and
+the reported version is only recorded. Use `--method singularity-sif` on sites
+providing `singularity` instead. `--var run_args "..."` passes additional engine
+options, such as `--var run_args "--bind /scratch"`, to the provisioning check and
+jobs. Add `--in-place` to use the SIF where it is instead of copying it; the
+environment is then external, so the file is not checksummed and must stay at
+that path. Without `--method apptainer-sif` or `--method singularity-sif`, the fixed
+registry-image variants above are selected.
+
 ## Julia 1.13.4
 
 The `julia` environment provides `julia` and `julia_script` executables

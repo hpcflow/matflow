@@ -63,11 +63,11 @@ jobs:
         if [ -f matflow/data/environments/catalogue.yaml ]; then
           config_dir="$RUNNER_TEMP/provisioning-config"
           root="$RUNNER_TEMP/provisioning-installations"
-          poetry run matflow --config-dir "$config_dir" env provision damask_env \
+          poetry run matflow --config-dir "$config_dir" env provision damask \
             --specifier version 3.1.0 --method docker --root "$root"
-          poetry run matflow --config-dir "$config_dir" env provision damask_parse_env \
+          poetry run matflow --config-dir "$config_dir" env provision damask_parse \
             --specifier version 3.1.0 --root "$root" --wheel "$CANDIDATE_WHEEL"
-          source_file=$(poetry run matflow --config-dir "$config_dir" env info source_file -n damask_env)
+          source_file=$(poetry run matflow --config-dir "$config_dir" env info source_file -n damask)
           test -f "$source_file"
           poetry run matflow test --file demo_workflows/test_demo_workflows.py \
             --demo-workflows --configure-python-env --with-env-source "$source_file" \

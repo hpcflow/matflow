@@ -236,8 +236,8 @@ def test_unsupported_hexagonal_alignment_raises(dream3d_file: Path) -> None:
 
 @pytest.mark.integration
 def test_workflow_default_and_odf_opt_out(tmp_path: Path) -> None:
-    if not any(env.name == "dream_3D_env" for env in mf.envs):
-        pytest.skip("Requires a configured dream_3D_env.")
+    if not mf.envs.get_all(name="dream_3D"):
+        pytest.skip("Requires a configured dream_3D environment.")
     data = np.random.default_rng(42).normal(size=(100, 4))
     data /= np.linalg.norm(data, axis=1, keepdims=True)
     template = mf.WorkflowTemplate.from_YAML_string(

@@ -131,8 +131,8 @@ SDK-bump PR automation runs this tool after updating HPCFlow.
 
 ## Scientific Python environments
 
-`formable_env` and `defdap_env` retain the names used by existing task schemas.
-`mtex_env` (Python MTEX) is separate from `matlab_env`, which configures an
+Task schemas use `formable` and `defdap` for their respective Python stacks.
+`mtex` (Python MTEX) is separate from `matlab`, which configures an
 existing MATLAB/MTEX toolbox installation.
 Their version specifiers identify the pinned library versions. Each has its own
 lock export and verifies the specific submodules used by its MatFlow task scripts,
@@ -145,7 +145,7 @@ workflow or input-data format works. Full scientific workflow validation is sepa
 
 ## Docker solvers
 
-The parent catalogue defaults `damask_env` to Docker, with explicit version selectors:
+The parent catalogue defaults `damask` to Docker, with explicit version selectors:
 
 - `3.1.0`: the current stable release, using `damaskmultiphysics/damask-grid`.
 - `3.0.0-alpha7` and `3.0.0-alpha3`: legacy releases using
@@ -184,7 +184,7 @@ References: [UV locking/export](https://docs.astral.sh/uv/concepts/projects/sync
 The provisioning SDK branch adds explicit source overrides for development/CI:
 
 ```console
-matflow env provision damask_parse_env --specifier version 3.1.0 --editable /path/to/matflow --editable /path/to/hpcflow
+matflow env provision damask_parse --specifier version 3.1.0 --editable /path/to/matflow --editable /path/to/hpcflow
 ```
 
 Repeat `--editable PATH` for each Python project, including dependencies such as
@@ -276,10 +276,10 @@ into the current environment; it must already provide MatFlow and HPCFlow.
 Use positional names for a subset, with `--specifier KEY VALUE` to select a
 specific variant of a named environment.
 
-`sklearn_env` shares `matflow-python` with `python_env`; the base lock already pins
+`sklearn` shares `matflow-python` with `python`; the base lock already pins
 scikit-learn 1.10.0 through the application's dependencies. Its import checks
 include `sklearn.gaussian_process` and `skops.io`. The Gmsh and PyVista environments
-use dedicated extras and exports. `moose_processing_env` identifies its PyVista
+use dedicated extras and exports. `moose_processing` identifies its PyVista
 version via `pyvista_version`, not the Proteus solver version. `--all-python` does not
 provision native solvers or DREAM.3D. A successful import does not establish all
 scientific results or cluster shared-library availability.
@@ -292,7 +292,7 @@ installation paths or starting tools. `matflow env provision --info` reports the
 current default provisioning/UV/cache paths; `--root PATH` previews another root.
 Existing registrations may point elsewhere. Bare invocation prints help.
 
-Use positional names (`matflow env provision gmsh_env moose_processing_env`).
+Use positional names (`matflow env provision gmsh moose_processing`).
 Use `--source FILE_OR_URL` for a catalogue/selection manifest, and `--all` to
 explicitly select all its entries. The complete built-in catalogue includes native
 software requiring variables; `--all-python` is the Python-only path.

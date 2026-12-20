@@ -9,7 +9,7 @@
     - environments:
         - scope:
             type: any
-          environment: null_env
+          environment: 'null'
       abortable: true
       commands:
         - command: echo "$((<<parameter:p1>> + 100))"
@@ -35,7 +35,7 @@
     - environments:
         - scope:
             type: any
-          environment: python_env # null_env
+          environment: python # null
       abortable: true
       commands:
         - command: |
@@ -65,7 +65,7 @@
     - environments:
         - scope:
             type: any
-          environment: null_env
+          environment: 'null'
       abortable: true
       commands:
         - command: echo "$((<<parameter:p2>> + 100))"
@@ -82,7 +82,7 @@
     - environments:
         - scope:
             type: any
-          environment: null_env
+          environment: 'null'
       abortable: true
       commands:
         - command: Write-Output ((<<parameter:p2>> + 100))
@@ -99,7 +99,7 @@
 #     - environments:
 #         - scope:
 #             type: any
-#           environment: python_env
+#           environment: python
 #       input_file_generators:
 #         - input_file: t1_infile_1
 #           from_inputs: [p2]
@@ -122,7 +122,7 @@
 #     - environments:
 #         - scope:
 #             type: any
-#           environment: python_env
+#           environment: python
 #       input_file_generators:
 #         - input_file: my_file
 #           from_inputs: [p1]
@@ -154,7 +154,7 @@
       environments:
         - scope:
             type: any
-          environment: damask_parse_env
+          environment: damask_parse
 
 - objective: generate_volume_element
   doc: Generate a volume element from microstructure seeds using a Voronoi diagram.
@@ -182,7 +182,7 @@
       environments:
         - scope:
             type: any
-          environment: damask_parse_env
+          environment: damask_parse
 
 - objective: generate_volume_element
   doc: Generate the Fifty Grain tutorial volume element from its phase fields.
@@ -200,7 +200,7 @@
       environments:
         - scope:
             type: any
-          environment: damask_parse_env
+          environment: damask_parse
 
 - objective: visualise_VE
   doc: Visualise a volume element.
@@ -219,7 +219,7 @@
       environments:
         - scope:
             type: any
-          environment: damask_parse_env
+          environment: damask_parse
 
 - objective: sample_texture
   doc: >
@@ -255,7 +255,7 @@
       environments:
         - scope:
             type: any
-          environment: matlab_env
+          environment: matlab
       rules:
         - path: inputs.execution_mode
           condition:
@@ -269,7 +269,7 @@
       environments:
         - scope:
             type: any
-          environment: matlab_env
+          environment: matlab
       rules:
         - path: inputs.execution_mode
           condition:
@@ -283,7 +283,7 @@
       environments:
         - scope:
             type: any
-          environment: matlab_env
+          environment: matlab
       rules:
         - path: inputs.execution_mode
           condition:
@@ -297,7 +297,7 @@
       environments:
         - scope:
             type: any
-          environment: matlab_env
+          environment: matlab
       rules:
         - path: inputs.execution_mode
           condition:
@@ -338,7 +338,7 @@
       environments:
         - scope:
             type: any
-          environment: matlab_env
+          environment: matlab
       rules:
         - path: inputs.execution_mode
           condition:
@@ -352,7 +352,7 @@
       environments:
         - scope:
             type: any
-          environment: matlab_env
+          environment: matlab
       rules:
         - path: inputs.execution_mode
           condition:
@@ -366,7 +366,7 @@
       environments:
         - scope:
             type: any
-          environment: matlab_env
+          environment: matlab
       rules:
         - path: inputs.execution_mode
           condition:
@@ -380,7 +380,7 @@
       environments:
         - scope:
             type: any
-          environment: matlab_env
+          environment: matlab
       rules:
         - path: inputs.execution_mode
           condition:
@@ -421,7 +421,7 @@
       environments:
         - scope:
             type: any
-          environment: mtex_env
+          environment: mtex
 
 - objective: sample_texture
   doc: >
@@ -459,7 +459,7 @@
       environments:
         - scope:
             type: any
-          environment: mtex_env
+          environment: mtex
 
 - objective: sample_texture
   doc: Extract the crystal orientations from an ODF material file.
@@ -482,7 +482,7 @@
       environments:
         - scope:
             type: any
-          environment: matlab_env
+          environment: matlab
       rules:
         - path: inputs.execution_mode
           condition:
@@ -496,7 +496,7 @@
       environments:
         - scope:
             type: any
-          environment: matlab_env
+          environment: matlab
       rules:
         - path: inputs.execution_mode
           condition:
@@ -510,7 +510,7 @@
       environments:
         - scope:
             type: any
-          environment: matlab_env
+          environment: matlab
       rules:
         - path: inputs.execution_mode
           condition:
@@ -524,7 +524,7 @@
       environments:
         - scope:
             type: any
-          environment: matlab_env
+          environment: matlab
       rules:
         - path: inputs.execution_mode
           condition:
@@ -553,7 +553,7 @@
       environments:
         - scope:
             type: any
-          environment: matlab_env
+          environment: matlab
       rules:
         - path: inputs.execution_mode
           condition:
@@ -567,7 +567,7 @@
       environments:
         - scope:
             type: any
-          environment: matlab_env
+          environment: matlab
       rules:
         - path: inputs.execution_mode
           condition:
@@ -581,7 +581,7 @@
       environments:
         - scope:
             type: any
-          environment: matlab_env
+          environment: matlab
       rules:
         - path: inputs.execution_mode
           condition:
@@ -595,7 +595,7 @@
       environments:
         - scope:
             type: any
-          environment: matlab_env
+          environment: matlab
       rules:
         - path: inputs.execution_mode
           condition:
@@ -627,7 +627,7 @@
       environments:
         - scope:
             type: any
-          environment: matlab_env
+          environment: matlab
       rules:
         - path: inputs.execution_mode
           condition:
@@ -642,7 +642,7 @@
       environments:
         - scope:
             type: any
-          environment: matlab_env
+          environment: matlab
       output_files: [mtex_pole_figures, mtex_IPF_key]
       rules:
         - path: inputs.execution_mode
@@ -658,7 +658,7 @@
       environments:
         - scope:
             type: any
-          environment: matlab_env
+          environment: matlab
       output_files: [mtex_pole_figures, mtex_IPF_key]
       rules:
         - path: inputs.execution_mode
@@ -674,7 +674,7 @@
       environments:
         - scope:
             type: any
-          environment: matlab_env
+          environment: matlab
       output_files: [mtex_pole_figures, mtex_IPF_key]
       rules:
         - path: inputs.execution_mode
@@ -701,7 +701,7 @@
       environments:
         - scope:
             type: any
-          environment: matlab_env
+          environment: matlab
       rules:
         - path: inputs.execution_mode
           condition:
@@ -716,7 +716,7 @@
       environments:
         - scope:
             type: any
-          environment: matlab_env
+          environment: matlab
       output_files: [mtex_inverse_pole_figures, mtex_IPF_key]
       rules:
         - path: inputs.execution_mode
@@ -732,7 +732,7 @@
       environments:
         - scope:
             type: any
-          environment: matlab_env
+          environment: matlab
       output_files: [mtex_inverse_pole_figures, mtex_IPF_key]
       rules:
         - path: inputs.execution_mode
@@ -748,7 +748,7 @@
       environments:
         - scope:
             type: any
-          environment: matlab_env
+          environment: matlab
       output_files: [mtex_inverse_pole_figures, mtex_IPF_key]
       rules:
         - path: inputs.execution_mode
@@ -784,7 +784,7 @@
       environments:
         - scope:
             type: any
-          environment: mtex_env
+          environment: mtex
       output_files: [mtex_pole_figures, mtex_IPF_key]
 
 - objective: visualise_orientations
@@ -811,7 +811,7 @@
       environments:
         - scope:
             type: any
-          environment: mtex_env
+          environment: mtex
       output_files: [mtex_inverse_pole_figures, mtex_IPF_key]
 
 - objective: visualise_multi_orientations
@@ -836,7 +836,7 @@
       environments:
         - scope:
             type: any
-          environment: matlab_env
+          environment: matlab
       rules:
         - path: inputs.compile
           condition:
@@ -851,7 +851,7 @@
       environments:
         - scope:
             type: any
-          environment: matlab_env
+          environment: matlab
       output_files: [mtex_inverse_pole_figures, mtex_IPF_key]
       rules:
         - path: inputs.compile
@@ -867,7 +867,7 @@
       environments:
         - scope:
             type: any
-          environment: matlab_env
+          environment: matlab
       output_files: [mtex_inverse_pole_figures, mtex_IPF_key]
       rules:
         - path: inputs.compile
@@ -888,7 +888,7 @@
       environments:
         - scope:
             type: any
-          environment: python_env
+          environment: python
 
 - objective: define_p1
   doc: Test only.
@@ -924,7 +924,7 @@
       environments:
         - scope:
             type: any
-          environment: damask_parse_env
+          environment: damask_parse
 
 - objective: generate_load_cases
   doc: Generate a list of independent, identical uniaxial load cases.
@@ -951,7 +951,7 @@
       environments:
         - scope:
             type: any
-          environment: damask_parse_env
+          environment: damask_parse
 
 - objective: generate_load_cases
   doc: Generate monotonic random exponential deformation-gradient load cases.
@@ -986,7 +986,7 @@
       environments:
         - scope:
             type: any
-          environment: damask_parse_env
+          environment: damask_parse
 
 - objective: define_orientations
   inputs:
@@ -1039,10 +1039,10 @@
     - environments:
         - scope:
             type: processing
-          environment: damask_parse_env
+          environment: damask_parse
         - scope:
             type: main
-          environment: damask_env
+          environment: damask
       input_file_generators:
         - input_file: damask_geom_file
           from_inputs: [volume_element, initial_conditions]
@@ -1071,7 +1071,7 @@
           rules:
             - path: inputs.damask_numerics
               condition: { value.not_equal_to: null }
-            - path: resources.environments.damask_env.version
+            - path: resources.environments.damask.version
               default: true
               condition: { value.not_equal_to: 3.0.0-alpha7 }
         - command: <<executable:damask_grid>> --jobname geom_load --load load.yaml --geom geom.vti --material material.yaml
@@ -1080,14 +1080,14 @@
           rules:
             - path: inputs.damask_numerics
               condition: { value.equal_to: null }
-            - path: resources.environments.damask_env.version
+            - path: resources.environments.damask.version
               default: true
               condition: { value.not_equal_to: 3.0.0-alpha7 }
         - command: <<executable:damask_grid>> --load load.yaml --geom geom.vti
           stdout: stdout.log
           stderr: stderr.log
           rules:
-            - path: resources.environments.damask_env.version
+            - path: resources.environments.damask.version
               default: false
               condition: { value.equal_to: 3.0.0-alpha7 }
       output_file_parsers:
@@ -1149,10 +1149,10 @@
     - environments:
         - scope:
             type: processing
-          environment: damask_parse_env
+          environment: damask_parse
         - scope:
             type: main
-          environment: damask_env
+          environment: damask
       input_file_generators:
         - input_file: damask_geom_file # this actually writes all input files
           from_inputs:
@@ -1214,7 +1214,7 @@
     - environments:
         - scope:
             type: any
-          environment: formable_env
+          environment: formable
       script: <<script:formable/read_tensile_test_CSV.py>>
       script_data_in: direct
       script_data_out: direct
@@ -1250,7 +1250,7 @@
     - environments:
         - scope:
             type: any
-          environment: formable_env
+          environment: formable
       script: <<script:formable/fit_single_crystal_parameters.py>>
       script_data_in:
         VE_response: { format: direct, all_iterations: true }
@@ -1270,7 +1270,7 @@
     - environments:
         - scope:
             type: any
-          environment: damask_parse_env
+          environment: damask_parse
       script: <<script:damask/dump_all_yield_stresses.py>>
       script_data_in: direct
       script_data_out: direct
@@ -1299,7 +1299,7 @@
     - environments:
         - scope:
             type: any
-          environment: formable_env
+          environment: formable
       script: <<script:formable/fit_yield_function.py>>
       script_data_in: direct
       script_data_out: direct
@@ -1406,7 +1406,7 @@
 #       environments:
 #         - scope:
 #             type: any
-#           environment: null_env
+#           environment: 'null'
 
 # - objective: prepare_atoms_box
 #   doc: Prepare a box containing atoms using LAMPPS.
@@ -1417,7 +1417,7 @@
 #     - parameter: atoms
 #   actions:
 #     - environments:
-#         main: lammps_parse_env
+#         main: lammps_parse
 #       commands:
 #         - command: doSomething
 
@@ -1432,8 +1432,8 @@
 #     - parameter: optimised_atoms
 #   actions:
 #     - environments:
-#         main: lammps_env
-#         processing: lammps_parse_env
+#         main: lammps
+#         processing: lammps_parse
 #       input_files:
 #         lammps_atoms_file:
 #           from_inputs: [box, atoms]
@@ -1456,7 +1456,7 @@
 #     - environments:
 #         - scope:
 #             type: any
-#           environment: damask_parse_env
+#           environment: damask_parse
 #       commands:
 #         - command: <<executable:python_script>> <<script>> ??
 
@@ -1473,14 +1473,14 @@
 #         - scope:
 #             type: main
 #           environment:
-#             name: lammps_parse_env
+#             name: lammps_parse
 #             # lammps_version: 1.2 # a specifier
 #         - scope:
 #             type: input_file_generator
-#           environment: lammps_parse_env
+#           environment: lammps_parse
 #         - scope:
 #             type: output_file_parser
-#           environment: lammps_parse_env
+#           environment: lammps_parse
 #       commands:
 #         - command: doSomething <<parameter:number_atoms>>
 #       output_file_parsers:
@@ -1501,13 +1501,13 @@
 #     - environments:
 #         - scope:
 #             type: main
-#           environment: lammps_parse_env
+#           environment: lammps_parse
 #         - scope:
 #             type: input_file_generator
-#           environment: lammps_parse_env
+#           environment: lammps_parse
 #         - scope:
 #             type: output_file_parser
-#           environment: lammps_parse_env
+#           environment: lammps_parse
 #       commands:
 #         - command: doSomething <<parameter:number_atoms>>
 #       output_file_parsers:
@@ -1530,11 +1530,11 @@
 #         - scope:
 #             type: main
 #           environment:
-#             name: lammps_env
+#             name: lammps
 #             # lammps_version: 1.2
 #         - scope:
 #             type: processing
-#           environment: lammps_parse_env
+#           environment: lammps_parse
 #       input_file_generators:
 #         lammps_atoms_file:
 #           from_inputs: [box, atoms]
@@ -1561,7 +1561,7 @@
 #         - scope:
 #             type: any
 #           environment:
-#             name: damask_env
+#             name: damask
 #       input_file_generators:
 #         damask_load_file:
 #           from_inputs: [load_case]
@@ -1606,7 +1606,7 @@
     - environments:
         - scope:
             type: any
-          environment: dream_3D_env
+          environment: dream_3D
       input_file_generators:
         - input_file: dream_3D_pipeline
           from_inputs:
@@ -1656,7 +1656,7 @@
   actions:
     - environments:
         - scope: any
-          environment: dream_3D_env
+          environment: dream_3D
       input_file_generators:
         - input_file: precipitates_file
           from_inputs: [precipitates]
@@ -1700,7 +1700,7 @@
     - environments:
         - scope:
             type: any
-          environment: damask_parse_env
+          environment: damask_parse
       script: <<script:damask/generate_volume_element_extrusion.py>>
       script_data_in: direct
       script_data_out: direct
@@ -1725,7 +1725,7 @@
     - environments:
         - scope:
             type: any
-          environment: defdap_env
+          environment: defdap
       script: <<script:defdap/load_microstructure_EBSD_DIC.py>>
       script_data_in: direct
       script_data_out: direct
@@ -1745,7 +1745,7 @@
     - environments:
         - scope:
             type: any
-          environment: defdap_env
+          environment: defdap
       script: <<script:defdap/load_microstructure_EBSD.py>>
       script_data_in: direct
       script_data_out: direct
@@ -1768,7 +1768,7 @@
     - environments:
         - scope:
             type: any
-          environment: damask_parse_env
+          environment: damask_parse
       script: <<script:damask/add_VE_buffer_zones.py>>
       script_data_in: direct
       script_data_out: direct
@@ -1786,7 +1786,7 @@
     - environments:
         - scope:
             type: any
-          environment: damask_parse_env
+          environment: damask_parse
       script: <<script:damask/modify_VE_grid_size.py>>
       script_data_in: direct
       script_data_out: direct
@@ -1804,7 +1804,7 @@
     - environments:
         - scope:
             type: any
-          environment: damask_parse_env
+          environment: damask_parse
       script: <<script:damask/modify_VE_spread_orientations.py>>
       script_data_in: direct
       script_data_out: direct
@@ -1837,7 +1837,7 @@
       environments:
         - scope:
             type: any
-          environment: matlab_env
+          environment: matlab
       rules:
         - path: inputs.execution_mode
           condition:
@@ -1851,7 +1851,7 @@
       environments:
         - scope:
             type: any
-          environment: matlab_env
+          environment: matlab
       rules:
         - path: inputs.execution_mode
           condition:
@@ -1865,7 +1865,7 @@
       environments:
         - scope:
             type: any
-          environment: matlab_env
+          environment: matlab
       rules:
         - path: inputs.execution_mode
           condition:
@@ -1879,7 +1879,7 @@
       environments:
         - scope:
             type: any
-          environment: matlab_env
+          environment: matlab
       rules:
         - path: inputs.execution_mode
           condition:
@@ -1912,7 +1912,7 @@
       environments:
         - scope:
             type: any
-          environment: matlab_env
+          environment: matlab
       rules:
         - path: inputs.execution_mode
           condition:
@@ -1926,7 +1926,7 @@
       environments:
         - scope:
             type: any
-          environment: matlab_env
+          environment: matlab
       rules:
         - path: inputs.execution_mode
           condition:
@@ -1940,7 +1940,7 @@
       environments:
         - scope:
             type: any
-          environment: matlab_env
+          environment: matlab
       rules:
         - path: inputs.execution_mode
           condition:
@@ -1954,7 +1954,7 @@
       environments:
         - scope:
             type: any
-          environment: matlab_env
+          environment: matlab
       rules:
         - path: inputs.execution_mode
           condition:
@@ -1982,7 +1982,7 @@
       environments:
         - scope:
             type: any
-          environment: matlab_env
+          environment: matlab
       rules:
         - path: inputs.execution_mode
           condition:
@@ -1996,7 +1996,7 @@
       environments:
         - scope:
             type: any
-          environment: matlab_env
+          environment: matlab
       rules:
         - path: inputs.execution_mode
           condition:
@@ -2010,7 +2010,7 @@
       environments:
         - scope:
             type: any
-          environment: matlab_env
+          environment: matlab
       rules:
         - path: inputs.execution_mode
           condition:
@@ -2024,7 +2024,7 @@
       environments:
         - scope:
             type: any
-          environment: matlab_env
+          environment: matlab
       rules:
         - path: inputs.execution_mode
           condition:
@@ -2043,7 +2043,7 @@
     - environments:
         - scope:
             type: any
-          environment: damask_parse_env
+          environment: damask_parse
       script: <<script:damask/generate_volume_element_from_damask_input_files.py>>
       script_exe: python_script
       script_data_in: direct
@@ -2062,7 +2062,7 @@
       environments:
         - scope:
             type: any
-          environment: damask_parse_env
+          environment: damask_parse
 
 - objective: evaluate_yield_stress_limit_state
   inputs:
@@ -2078,7 +2078,7 @@
       environments:
         - scope:
             type: any
-          environment: damask_parse_env
+          environment: damask_parse
 
 - objective: collate_results
   inputs:
@@ -2149,7 +2149,7 @@
       environments:
         - scope:
             type: any
-          environment: damask_parse_env
+          environment: damask_parse
 
 - objective: initialise_markov_chains
   inputs:
@@ -2172,7 +2172,7 @@
       environments:
         - scope:
             type: any
-          environment: damask_parse_env
+          environment: damask_parse
 
 - objective: initialise_markov_chains
   method: ACS
@@ -2200,7 +2200,7 @@
       environments:
         - scope:
             type: any
-          environment: damask_parse_env
+          environment: damask_parse
 
 - objective: generate_next_state
   inputs:
@@ -2226,7 +2226,7 @@
       environments:
         - scope:
             type: any
-          environment: damask_parse_env
+          environment: damask_parse
 
 - objective: generate_next_state
   method: CS
@@ -2247,7 +2247,7 @@
       environments:
         - scope:
             type: any
-          environment: damask_parse_env
+          environment: damask_parse
 
 - objective: generate_next_state
   method: ACS
@@ -2269,7 +2269,7 @@
       environments:
         - scope:
             type: any
-          environment: damask_parse_env
+          environment: damask_parse
 
 - objective: increment_chain
   inputs:
@@ -2300,7 +2300,7 @@
       environments:
         - scope:
             type: any
-          environment: damask_parse_env
+          environment: damask_parse
 
 - objective: increment_chain_inner
   inputs:
@@ -2326,7 +2326,7 @@
       environments:
         - scope:
             type: any
-          environment: damask_parse_env
+          environment: damask_parse
 
 - objective: generate_volume_element
   method: from_voronoi_random_variates
@@ -2351,7 +2351,7 @@
       environments:
         - scope:
             type: any
-          environment: damask_parse_env
+          environment: damask_parse
 
 - objective: update_proposal
   inputs:
@@ -2381,7 +2381,7 @@
       environments:
         - scope:
             type: any
-          environment: damask_parse_env
+          environment: damask_parse
 
 - objective: dummy_pre_processor
   inputs:
@@ -2396,7 +2396,7 @@
       environments:
         - scope:
             type: any
-          environment: python_env
+          environment: python
 
 - objective: model_sum_x
   inputs:
@@ -2432,7 +2432,7 @@
       environments:
         - scope:
             type: any
-          environment: python_env
+          environment: python
 
 - objective: system_analysis_toy_model
   inputs:
@@ -2449,7 +2449,7 @@
       environments:
         - scope:
             type: any
-          environment: damask_parse_env
+          environment: damask_parse
 
 - objective: system_analysis_toy_model_max_random_walk
   inputs:
@@ -2466,7 +2466,7 @@
       environments:
         - scope:
             type: any
-          environment: damask_parse_env
+          environment: damask_parse
 
 - objective: system_analysis_toy_model_max_random_walk_coarse
   inputs:
@@ -2484,7 +2484,7 @@
       environments:
         - scope:
             type: any
-          environment: damask_parse_env
+          environment: damask_parse
 
 - objective: increment_sub_chain
   inputs:
@@ -2526,7 +2526,7 @@
       environments:
         - scope:
             type: any
-          environment: damask_parse_env
+          environment: damask_parse
 
 - objective: check_sub_chain
   inputs:
@@ -2551,7 +2551,7 @@
       environments:
         - scope:
             type: any
-          environment: damask_parse_env
+          environment: damask_parse
 
 - objective: increment_chain_RST
   inputs:
@@ -2595,7 +2595,7 @@
       environments:
         - scope:
             type: any
-          environment: damask_parse_env
+          environment: damask_parse
 
 - objective: system_analysis_DA_fine
   inputs:
@@ -2613,7 +2613,7 @@
       environments:
         - scope:
             type: any
-          environment: python_env
+          environment: python
 
 - objective: system_analysis_DA_coarse
   inputs:
@@ -2631,7 +2631,7 @@
       environments:
         - scope:
             type: any
-          environment: python_env
+          environment: python
 
 - objective: generate_phase_field_input
   method: from_random_voronoi
@@ -2659,7 +2659,7 @@
       script_data_out: direct
       environments:
         - scope: { type: any }
-          environment: cipher_processing_env
+          environment: cipher_processing
 
 - objective: generate_phase_field_input
   method: from_random_voronoi_with_orientations
@@ -2692,7 +2692,7 @@
       script_data_out: direct
       environments:
         - scope: { type: any }
-          environment: cipher_processing_env
+          environment: cipher_processing
 
 - objective: generate_phase_field_input
   method: from_volume_element
@@ -2726,7 +2726,7 @@
       script_data_out: direct
       environments:
         - scope: { type: any }
-          environment: cipher_processing_env
+          environment: cipher_processing
 
 - objective: generate_phase_field_input
   method: from_random_voronoi_with_orientations_gradient
@@ -2758,7 +2758,7 @@
       script_data_out: direct
       environments:
         - scope: { type: any }
-          environment: cipher_processing_env
+          environment: cipher_processing
 
 - objective: simulate_grain_growth
   inputs:
@@ -2784,10 +2784,10 @@
     - environments:
         - scope:
             type: main
-          environment: cipher_env
+          environment: cipher
         - scope:
             type: processing
-          environment: cipher_processing_env
+          environment: cipher_processing
       input_file_generators:
         - input_file: cipher_input_file
           from_inputs: [phase_field_input, separate_mapping_files]
@@ -2831,7 +2831,7 @@
       environments:
         - scope:
             type: any
-          environment: damask_parse_env
+          environment: damask_parse
 
 - objective: build_surrogate
   inputs:
@@ -2860,7 +2860,7 @@
     - environments:
         - scope:
             type: any
-          environment: sklearn_env
+          environment: sklearn
       script: <<script:surrogates/build_surrogate.py>>
       script_data_in: direct
       script_data_out: direct
@@ -2881,7 +2881,7 @@
     - environments:
         - scope:
             type: any
-          environment: sklearn_env
+          environment: sklearn
       script: <<script:surrogates/fit_surrogate.py>>
       script_data_in: direct
       script_data_out: direct
@@ -2904,7 +2904,7 @@
     - environments:
         - scope:
             type: any
-          environment: sklearn_env
+          environment: sklearn
       script: <<script:surrogates/perform_inference.py>>
       script_data_in: direct
       script_data_out: direct
@@ -2938,7 +2938,7 @@
     - parameter: gmsh_mesh_str
   actions:
     - environments:
-        any: gmsh_env
+        any: gmsh
       input_file_generators:
         - input_file: gmsh_geo_file
           from_inputs:
@@ -2958,8 +2958,8 @@
         outputs.gmsh_mesh_str: direct
       requires_dir: true
     - environments: # an action to convert the mesh file into an exodus file via a MOOSE run, for easier visalisation
-        any: moose_processing_env
-        main: moose_env
+        any: moose_processing
+        main: moose
       input_file_generators:
         - input_file: moose_input_file
           from_inputs: [_exodus_generation_input_deck]
@@ -2996,7 +2996,7 @@
     - parameter: gmsh_mesh_str
   actions:
     - environments:
-        any: gmsh_env
+        any: gmsh
       input_file_generators:
         - input_file: gmsh_geo_file
           from_inputs:
@@ -3033,8 +3033,8 @@
     - parameter: FE_response
   actions:
     - environments:
-        any: moose_processing_env
-        main: moose_env
+        any: moose_processing
+        main: moose
       input_file_generators:
         - # TODO: ideally this should be conditional on whether the input is sourced from
           # a non-default source, which is not currently possible to express, so for now,
@@ -3069,7 +3069,7 @@
     - parameter: SCF
   actions:
     - environments:
-        any: moose_processing_env
+        any: moose_processing
       script: <<script:moose/calculate_plate_SCF_2D.py>>
       script_exe: python_script
       script_data_in: direct
@@ -3088,7 +3088,7 @@
     - parameter: SCF_diff
   actions:
     - environments:
-        any: moose_processing_env
+        any: moose_processing
       script: <<script:moose/refine_plate_mesh_2D.py>>
       script_exe: python_script
       script_data_in:
@@ -3110,7 +3110,7 @@
     - parameter: plate_thick_layers
   actions:
     - environments:
-        any: moose_processing_env
+        any: moose_processing
       script: <<script:moose/refine_plate_mesh.py>>
       script_exe: python_script
       script_data_in: direct
@@ -3130,7 +3130,7 @@
       environments:
         - scope:
             type: any
-          environment: python_env
+          environment: python
 
 - objective: get_reference_data_toy_model
   inputs:
@@ -3146,7 +3146,7 @@
       environments:
         - scope:
             type: any
-          environment: python_env
+          environment: python
 
 - objective: perturb_parameters
   inputs:
@@ -3169,7 +3169,7 @@
       environments:
         - scope:
             type: any
-          environment: python_env
+          environment: python
 
 - objective: system_analysis_toy_model_2
   inputs:
@@ -3187,7 +3187,7 @@
       environments:
         - scope:
             type: any
-          environment: python_env
+          environment: python
 
 - objective: process_moose_parameters
   inputs:
@@ -3204,7 +3204,7 @@
       environments:
         - scope:
             type: any
-          environment: python_env
+          environment: python
 
 - objective: process_moose_response
   inputs:
@@ -3219,7 +3219,7 @@
       environments:
         - scope:
             type: any
-          environment: python_env
+          environment: python
 
 - objective: lm_fit
   inputs:
@@ -3245,7 +3245,7 @@
       environments:
         - scope:
             type: any
-          environment: python_env
+          environment: python
 
 - objective: collate_CP_data
   inputs:
@@ -3262,7 +3262,7 @@
       script_data_out: direct
       script_pass_workflow: true
       environments:
-        any: python_env
+        any: python
 
 - objective: create_DIC_ROI
   implementation: pyvale
@@ -3281,7 +3281,7 @@
       environments:
         - scope:
             type: any
-          environment: pyvale_env
+          environment: pyvale
 
 - objective: run_DIC
   doc: Run digital image correlation on two images
@@ -3335,7 +3335,7 @@
       environments:
         - scope:
             type: any
-          environment: pyvale_env
+          environment: pyvale
       output_file_parsers:
         DIC_results:
           from_files: [pyvale_dic_result_files]
@@ -3356,7 +3356,7 @@
       environments:
         - scope:
             type: any
-          environment: damask_parse_env
+          environment: damask_parse
 
 - objective: simulate_VE_loading
   method: openfoam_circle_squash
@@ -3382,10 +3382,10 @@
     - environments:
         - scope:
             type: processing
-          environment: openfoam_env
+          environment: openfoam
         - scope:
             type: main
-          environment: openfoam_env
+          environment: openfoam
       input_file_generators:
         - input_file: open_foam_phase_bool_files
           from_inputs: [phase_field_data, boundary_field]
@@ -3445,10 +3445,10 @@
     - environments:
         - scope:
             type: processing
-          environment: openfoam_env
+          environment: openfoam
         - scope:
             type: main
-          environment: openfoam_env
+          environment: openfoam
       input_file_generators:
         - input_file: open_foam_phase_bool_files
           from_inputs: [phase_field_data, boundary_field]

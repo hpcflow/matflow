@@ -13,7 +13,7 @@ doc:
     `<<template:gmsh/<<parameter:geometry_name>>>>`), like we currently support with
     environment specifiers (`<<script:path/to/<<env:version>>/script.py>>`).
   - |
-    Note: the `gmsh_env` environment should be a Python environment (with a `python_script`
+    Note: the `gmsh` environment should be a Python environment (with a `python_script`
     executable) that has `gmsh` installed (from PyPI or Conda).
 
 template_components:
@@ -54,7 +54,7 @@ template_components:
         - parameter: gmsh_mesh_str
       actions:
         - environments:
-            any: gmsh_env
+            any: gmsh
           input_file_generators:
             - input_file: gmsh_geo_file
               from_inputs:

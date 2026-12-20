@@ -70,16 +70,18 @@ def _parse_damask_banner(text: str) -> dict[str, str]:
 def validate_damask_version(
     output: str, specifiers: Mapping[str, str]
 ) -> Mapping[str, Any]:
-    """Compare the DAMASK_grid startup banner version with the selected solver."""
+    """Compare the DAMASK_grid startup banner version with the selected solver.
+
+    Without a ``version`` specifier, the reported version is recorded without
+    comparison.
+    """
     expected = specifiers.get("version")
-    if not expected:
-        raise ValueError("The DAMASK environment has no expected version selector.")
     info = _parse_damask_banner(output)
     actual = info.get("version")
     if not actual:
         raise ValueError("DAMASK_grid --help did not report a DAMASK version.")
     try:
-        matches = Version(actual) == Version(expected)
+        matches = not expected or Version(actual) == Version(expected)
     except InvalidVersion as error:
         raise ValueError(
             f"Cannot compare DAMASK version {actual!r} with expected {expected!r}."
@@ -704,6 +706,7 @@ class MatlabProvisioner(EnvironmentProvisioner):
     """
 
     method = "existing"
+    managed = False
     settings = EnvironmentProvisioner.settings | {
         "matlab_path",
         "matlab_runtime_path",
@@ -961,7 +964,7 @@ def _build_matlab_environment(
         )
 
     new_env = app.Environment(
-        name="matlab_env",
+        name="matlab",
         setup=setup,
         executables=executables,
         setup_label="matlab",

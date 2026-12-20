@@ -407,6 +407,26 @@ environments:
           verify_validator: damask-version
           environment:
             OMP_NUM_THREADS: "1"
+    # An existing SIF file, replacing `matflow env setup damask --singularity-sif`:
+    #   matflow env provision damask --method apptainer-sif --var sif_path FILE
+    # A --specifier version value is saved with the environment and must match the
+    # version DAMASK_grid reports; without one, the reported version is recorded.
+    # --var run_args "..." adds engine options, like the old --option.
+    - accept_specifiers: [version]
+      prefer: [apptainer-sif, singularity-sif]
+      implementations:
+        apptainer-sif: &damask_sif
+          platforms: [linux]
+          sif:
+            source: "<<var:sif_path>>"
+          platform: linux/amd64
+          executable: damask_grid
+          verify_args: ["--help"]
+          verify_validator: damask-version
+          run_args: "<<var:run_args[default=]>>"
+          environment:
+            OMP_NUM_THREADS: "1"
+        singularity-sif: *damask_sif
 
   julia:
     # conda-forge only builds Julia for linux-64; Windows and macOS use the
