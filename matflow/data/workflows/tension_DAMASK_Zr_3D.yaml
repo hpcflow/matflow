@@ -1,31 +1,36 @@
 doc:
   - >
-    Run a single DAMASK simulation of Zirconium with mechanical loading,
-    using a plane strain loadcase.
-    The grid size in the z direction is 30 voxels.
+    Run a single DAMASK simulation of uniaxial tension along y of a Zirconium
+    alloy volume element read from a 3D EBSD (DREAM3D) file. The grains, their
+    orientations and phase come from the DREAM3D file. The map is 31 x 31 x 10
+    cells. Soft "Air" layers, 3 cells thick, are added on the x and z faces so
+    those surfaces are free; there is no buffer along y, the loading direction,
+    so the grains carry the load. The model is 37 x 31 x 16 cells.
+  - >
+    Running DAMASK in parallel: DAMASK divides the grid along z into equal
+    slabs, one per MPI process, and every process must get at least one
+    slab. For 16 cells along z, use 1, 2, 3, 4, 6, 8 or 16 cores.
 tasks:
-- schema: damask_geom_file_from_dream3D
+- schema: generate_volume_element_from_dream3D_file
   inputs:
     dream_3D_hdf5_file_path: <<demo_data_file:3D_EBSD_example_data>>/Experimental_example.dream3d
-- schema: generate_rve_from_damask_input_files
-  inputs:
-    material_path: <<demo_data_file:Zr_cooling_data>>/material_example.yaml
 - schema: modify_VE_add_buffer_zones
   inputs:
-    buffer_sizes: [10,10, 10,10, 10,10]
+    # Air on the x and z faces (free surfaces); none at the y ends (load path).
+    buffer_sizes: [3, 3, 0, 0, 3, 3] # cells on each face [-x, +x, -y, +y, -z, +z]
     homog_label: SX
-    phase_ids: [1,1,1,1,1,1]
-    phase_labels: ['Zr-buffer']
+    phase_ids: [1, 1, 1, 1, 1, 1] # relative: 1 is the first new phase
+    phase_labels: ['Air']
     order: ['z', 'y', 'x']
 - schema: visualise_VE_VTK
 - schema: simulate_VE_loading_damask
   inputs:
-    load_case::plane_strain:
+    load_case::uniaxial:
       total_time: 100
       num_increments: 800
-      direction: yx
+      direction: y
       target_def_grad_rate: 1.0e-3
-      dump_frequency: 1
+      dump_frequency: 50
     homogenization:
       SX:
         mechanical: {type: pass}
@@ -49,29 +54,32 @@ tasks:
             xi_inf_sl: [568000000.0, 1500000000.0, 0.0, 3420000000.0]
             h_0_sl-sl: [200000000.0, 200000000.0, 0.0, 200000000.0]
             h_sl-sl: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
-      Zr-buffer:
-        lattice: hP
-        c/a: 1.593
-        rho: 6436.7 # Kg/m3   # https://www-pub.iaea.org/MTCD/publications/PDF/te_1496_web.pdf
-        thermal:
-          output: [T]
-          K_11: 22.0
-          K_33: 22.0
-          C_p: 270.0
-          source:
-          - {type: dissipation, kappa: 0.9}
-          - type: externalheat
-            f: [-1.064e7, -1.064e7]
-            t: [0, 1000]
+      Air:
+        lattice: cF
         mechanical:
-          output: [F, P, O]
-          eigen:
-          - {type: thermalexpansion, Alpha_11: 5.5e-06, Alpha_33: 1.08e-05}
-          elastic: {type: Hooke, C_11: 143.4e9, C_12: 72.8e9, C_13: 65.3e9, C_33: 164.8e9, C_44: 32.0e9}
+          output: [F, P]
+          elastic:
+            type: Hooke
+            C_11: 1e8
+            C_12: 1e6
+            C_44: 49.5e6 # isotropic value: 0.5*(C_11-C_12)
+          plastic:
+            type: isotropic
+            output: [xi, gamma]
+            xi_0: 0.3e6
+            xi_inf: 0.6e6
+            dot_gamma_0: 0.001
+            n: 5
+            M: 3
+            h_0: 1e6
+            a: 2
+            dilatation: true
     damask_numerics:
-      grid:
-        itmin: 2
-        itmax: 100
+      solver:
+        grid:
+          mechanical:
+            N_iter_min: 2
+            N_iter_max: 100
     VE_response_data:
       phase_data:
       - field_name: F

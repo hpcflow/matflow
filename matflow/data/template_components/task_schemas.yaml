@@ -3341,18 +3341,27 @@
           from_files: [pyvale_dic_result_files]
           script: <<script:pyvale/extract_dic_result.py>>
 
-- objective: damask_geom_file_from_dream3D
+- objective: generate_volume_element
+  method: from_dream3D_file
+  doc: >
+    Make a volume element from a segmented DREAM3D file (e.g. 3D EBSD): one material per
+    grain (feature), renumbered from zero, with the grain's orientation and phase name from
+    the file's grain-wise data. The orientations are converted from the grain-wise Euler
+    angles as damask.ConfigMaterial.load_DREAM3D does. Group and dataset names default to
+    DREAM3D's usual ones.
   inputs:
     - parameter: dream_3D_hdf5_file_path
+    - parameter: homog_label
+      default_value: SX
+    - parameter: dream_3D_feature_data_group
+      default_value: CellFeatureData
   outputs:
-    - parameter: geom_path
-  save_files: [damask_geom_file]
+    - parameter: volume_element
   actions:
-    - script: <<script:damask/write_geom_from_dream_3D.py>>
+    - script: <<script:damask/generate_volume_element_from_dream_3D_file.py>>
       script_exe: python_script
       script_data_in: direct
       script_data_out: direct
-      output_files: [damask_geom_file]
       environments:
         - scope:
             type: any
