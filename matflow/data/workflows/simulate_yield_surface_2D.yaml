@@ -2,19 +2,24 @@ doc:
   - >
     This workflow uses DAMASK full-field crystal plasticity simulations to generate
     yield surfaces for an aluminium material with different strong textures.
+  - >
+    For each texture, the load cases are uniaxial tension along x, which is the reference
+    for the yield surface, and 64 plane-stress load cases with strain rates around the
+    perimeter of a square. The yield surfaces are calculated and plotted by the tutorial
+    notebook `simulate_yield_surface_2D.ipynb` in the documentation.
 
 tasks:
   - schema: generate_microstructure_seeds_from_random
     inputs:
       VE_size: [1, 1, 1]
-      num_grains: 1024
+      num_grains: 256
       phase_label: Al
 
   - schema: sample_texture_from_model_ODF_mtex
     inputs:
       crystal_symmetry: cubic
       specimen_symmetry: orthorhombic
-      num_orientations: 1024
+      num_orientations: 256
       ODF_components:
         - type: unimodal
           component_fraction: 1.0
@@ -38,39 +43,48 @@ tasks:
   - schema: generate_volume_element_from_voronoi
     inputs:
       homog_label: SX
-      VE_grid_size: [64, 64, 64]
-      scale_morphology: [1, 0.8, 0.48]
+      VE_grid_size: [32, 32, 32]
 
   - schema: visualise_VE_VTK
 
   - schema: define_load_case
-    inputs:
-      load_case:
-        steps:
-          - total_time: 80
+    element_sets:
+      # uniaxial tension along x: the reference for the yield surface
+      - inputs:
+          load_case::uniaxial:
+            direction: x
+            total_time: 80
             num_increments: 400
-            target_def_grad_rate:
-              - [0.0, 0.0, "x"]
-              - [0.0, 0.0, "x"]
-              - [0.0, 0.0, "x"]
-            stress:
-              - ["x", "x", 0.0]
-              - ["x", "x", 0.0]
-              - ["x", "x", 0.0]
-            dump_frequency: 1
-    sequences:
-      - path: inputs.load_case.steps.0.target_def_grad_rate.0.0
-        values::from_rectangle:
-          start: [-0.0002, -0.0002]
-          stop: [+0.0002, +0.0002]
-          num: [17, 17]
-          coord: 0
-      - path: inputs.load_case.steps.0.target_def_grad_rate.1.1
-        values::from_rectangle:
-          start: [-0.0002, -0.0002]
-          stop: [+0.0002, +0.0002]
-          num: [17, 17]
-          coord: 1
+            target_def_grad_rate: 0.0002
+            dump_frequency: 5
+      # plane stress (z-normal), with strain rates around the perimeter of a square
+      - inputs:
+          load_case:
+            steps:
+              - total_time: 80
+                num_increments: 400
+                target_def_grad_rate:
+                  - [0.0, 0.0, "x"]
+                  - [0.0, 0.0, "x"]
+                  - [0.0, 0.0, "x"]
+                stress:
+                  - ["x", "x", 0.0]
+                  - ["x", "x", 0.0]
+                  - ["x", "x", 0.0]
+                dump_frequency: 5
+        sequences:
+          - path: inputs.load_case.steps.0.target_def_grad_rate.0.0
+            values::from_rectangle:
+              start: [-0.0002, -0.0002]
+              stop: [+0.0002, +0.0002]
+              num: [17, 17]
+              coord: 0
+          - path: inputs.load_case.steps.0.target_def_grad_rate.1.1
+            values::from_rectangle:
+              start: [-0.0002, -0.0002]
+              stop: [+0.0002, +0.0002]
+              num: [17, 17]
+              coord: 1
 
   - schema: simulate_VE_loading_damask
     nesting_order:
@@ -87,7 +101,7 @@ tasks:
         Al:
           lattice: cF
           mechanical:
-            output: [F, P, F_e, F_p, L_p, O]
+            output: [F, P, F_p]
             elastic:
               type: Hooke
               C_11: 107.3e+9
@@ -102,7 +116,6 @@ tasks:
               h_0_sl-sl: 912.2e+6 # come from 60C results
               h_sl-sl: [1, 1, 1.4, 1.4, 1.4, 1.4, 1.4]
               n_sl: 20
-              output: [xi_sl]
               xi_0_sl: [138.2e+6]
               xi_inf_sl: [300.9e+6]
       damask_post_processing:
